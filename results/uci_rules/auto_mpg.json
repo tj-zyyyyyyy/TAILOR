@@ -1,0 +1,44 @@
+{
+  "dataset_key": "auto_mpg",
+  "dataset_label": "Auto MPG",
+  "feature_rules": {
+    "acceleration": {
+      "confidence": 0.6,
+      "direction": 1,
+      "rationale": "Higher acceleration time (slower acceleration) tends to indicate less powerful, lighter, more fuel-efficient engines, so MPG generally rises. Beyond ~25 s/0-60, the relationship likely levels off as other factors dominate.",
+      "regime": "decelerating"
+    },
+    "displacement": {
+      "confidence": 0.85,
+      "direction": -1,
+      "rationale": "Larger displacement engines consume more fuel, reducing MPG. Beyond the observed max (~455 cu in), further increases yield diminishing additional MPG losses as the relationship flattens near the lower bound of fuel efficiency.",
+      "regime": "decelerating"
+    },
+    "horsepower": {
+      "confidence": 0.82,
+      "direction": -1,
+      "rationale": "Higher horsepower correlates strongly with lower MPG. Past 230 hp, MPG is already low and further increases in horsepower produce smaller absolute MPG reductions as the floor is approached.",
+      "regime": "decelerating"
+    },
+    "weight": {
+      "confidence": 0.88,
+      "direction": -1,
+      "rationale": "Heavier vehicles require more energy to move, reducing MPG. Beyond 5140 lbs, MPG is already quite low and the relationship decelerates as it asymptotes toward a physical minimum.",
+      "regime": "decelerating"
+    }
+  },
+  "meta": {
+    "elicited_utc": "2026-07-26T09:54:48+00:00",
+    "model": "global.anthropic.claude-sonnet-4-6",
+    "prompt_version": "v3",
+    "provider": "aws_bedrock",
+    "saw_target_values": false,
+    "source": "uci_metadata"
+  },
+  "target": {
+    "lower": 0.0,
+    "rationale": "MPG is a physical ratio of distance to fuel volume; it cannot be negative. There is no fixed upper bound by definition \u2014 very efficient vehicles can achieve arbitrarily high MPG in principle.",
+    "support": "lower",
+    "upper": null
+  }
+}

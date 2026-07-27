@@ -1,0 +1,27 @@
+{
+  "dataset_key": "air_quality_it",
+  "dataset_label": "Air Quality (Italian City)",
+  "types": {
+    "PT08.S1(CO)": "Continuous",
+    "NMHC(GT)": "Continuous",
+    "C6H6(GT)": "Continuous",
+    "PT08.S2(NMHC)": "Continuous",
+    "NOx(GT)": "Continuous",
+    "PT08.S3(NOx)": "Continuous",
+    "NO2(GT)": "Continuous",
+    "PT08.S4(NO2)": "Continuous",
+    "PT08.S5(O3)": "Continuous",
+    "T": "Continuous",
+    "RH": "Continuous",
+    "AH": "Continuous"
+  },
+  "meta": {
+    "model": "global.anthropic.claude-sonnet-4-6",
+    "provider": "aws_bedrock",
+    "prompt_version": "v3-types",
+    "elicited_utc": "2026-07-26T09:27:20+00:00",
+    "saw_target_values": false,
+    "n_continuous": 12,
+    "n_columns": 12
+  }
+}

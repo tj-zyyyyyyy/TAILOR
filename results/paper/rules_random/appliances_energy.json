@@ -1,0 +1,166 @@
+{
+  "dataset_key": "appliances_energy",
+  "dataset_label": "Appliances Energy Prediction",
+  "feature_rules": {
+    "Press_mm_hg": {
+      "confidence": 1.0,
+      "direction": -1,
+      "rationale": "random control",
+      "regime": "turning"
+    },
+    "RH_1": {
+      "confidence": 1.0,
+      "direction": 1,
+      "rationale": "random control",
+      "regime": "decelerating"
+    },
+    "RH_2": {
+      "confidence": 1.0,
+      "direction": -1,
+      "rationale": "random control",
+      "regime": "steady"
+    },
+    "RH_3": {
+      "confidence": 1.0,
+      "direction": 1,
+      "rationale": "random control",
+      "regime": "decelerating"
+    },
+    "RH_4": {
+      "confidence": 1.0,
+      "direction": 1,
+      "rationale": "random control",
+      "regime": "decelerating"
+    },
+    "RH_5": {
+      "confidence": 1.0,
+      "direction": 1,
+      "rationale": "random control",
+      "regime": "turning"
+    },
+    "RH_6": {
+      "confidence": 1.0,
+      "direction": 1,
+      "rationale": "random control",
+      "regime": "turning"
+    },
+    "RH_7": {
+      "confidence": 1.0,
+      "direction": 1,
+      "rationale": "random control",
+      "regime": "steady"
+    },
+    "RH_8": {
+      "confidence": 1.0,
+      "direction": 1,
+      "rationale": "random control",
+      "regime": "decelerating"
+    },
+    "RH_9": {
+      "confidence": 1.0,
+      "direction": 1,
+      "rationale": "random control",
+      "regime": "accelerating"
+    },
+    "RH_out": {
+      "confidence": 1.0,
+      "direction": 1,
+      "rationale": "random control",
+      "regime": "decelerating"
+    },
+    "T1": {
+      "confidence": 1.0,
+      "direction": 1,
+      "rationale": "random control",
+      "regime": "accelerating"
+    },
+    "T2": {
+      "confidence": 1.0,
+      "direction": 1,
+      "rationale": "random control",
+      "regime": "turning"
+    },
+    "T3": {
+      "confidence": 1.0,
+      "direction": 1,
+      "rationale": "random control",
+      "regime": "accelerating"
+    },
+    "T4": {
+      "confidence": 1.0,
+      "direction": 1,
+      "rationale": "random control",
+      "regime": "turning"
+    },
+    "T5": {
+      "confidence": 1.0,
+      "direction": -1,
+      "rationale": "random control",
+      "regime": "turning"
+    },
+    "T6": {
+      "confidence": 1.0,
+      "direction": -1,
+      "rationale": "random control",
+      "regime": "steady"
+    },
+    "T7": {
+      "confidence": 1.0,
+      "direction": -1,
+      "rationale": "random control",
+      "regime": "accelerating"
+    },
+    "T8": {
+      "confidence": 1.0,
+      "direction": 1,
+      "rationale": "random control",
+      "regime": "accelerating"
+    },
+    "T9": {
+      "confidence": 1.0,
+      "direction": -1,
+      "rationale": "random control",
+      "regime": "accelerating"
+    },
+    "T_out": {
+      "confidence": 1.0,
+      "direction": 1,
+      "rationale": "random control",
+      "regime": "turning"
+    },
+    "Tdewpoint": {
+      "confidence": 1.0,
+      "direction": -1,
+      "rationale": "random control",
+      "regime": "decelerating"
+    },
+    "Visibility": {
+      "confidence": 1.0,
+      "direction": 1,
+      "rationale": "random control",
+      "regime": "accelerating"
+    },
+    "Windspeed": {
+      "confidence": 1.0,
+      "direction": -1,
+      "rationale": "random control",
+      "regime": "turning"
+    }
+  },
+  "meta": {
+    "elicited_utc": "2026-07-26T09:57:02+00:00",
+    "model": "global.anthropic.claude-sonnet-4-6",
+    "prompt_version": "v3",
+    "provider": "aws_bedrock",
+    "saw_target_values": false,
+    "seed": 42,
+    "source": "uci_metadata",
+    "variant": "random"
+  },
+  "target": {
+    "lower": 0.0,
+    "rationale": "Appliance energy consumption in Wh is physically non-negative (cannot consume negative energy), with no fixed upper bound by definition.",
+    "support": "lower",
+    "upper": null
+  }
+}

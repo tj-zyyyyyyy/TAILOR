@@ -1,0 +1,64 @@
+{
+  "dataset_key": "abalone",
+  "dataset_label": "Abalone",
+  "feature_rules": {
+    "Diameter": {
+      "confidence": 1.0,
+      "direction": -1,
+      "rationale": "random control",
+      "regime": "turning"
+    },
+    "Height": {
+      "confidence": 1.0,
+      "direction": -1,
+      "rationale": "random control",
+      "regime": "turning"
+    },
+    "Length": {
+      "confidence": 1.0,
+      "direction": -1,
+      "rationale": "random control",
+      "regime": "decelerating"
+    },
+    "Shell_weight": {
+      "confidence": 1.0,
+      "direction": 1,
+      "rationale": "random control",
+      "regime": "decelerating"
+    },
+    "Shucked_weight": {
+      "confidence": 1.0,
+      "direction": -1,
+      "rationale": "random control",
+      "regime": "steady"
+    },
+    "Viscera_weight": {
+      "confidence": 1.0,
+      "direction": -1,
+      "rationale": "random control",
+      "regime": "decelerating"
+    },
+    "Whole_weight": {
+      "confidence": 1.0,
+      "direction": 1,
+      "rationale": "random control",
+      "regime": "turning"
+    }
+  },
+  "meta": {
+    "elicited_utc": "2026-07-26T09:56:21+00:00",
+    "model": "global.anthropic.claude-sonnet-4-6",
+    "prompt_version": "v3",
+    "provider": "aws_bedrock",
+    "saw_target_values": false,
+    "seed": 42,
+    "source": "uci_metadata",
+    "variant": "random"
+  },
+  "target": {
+    "lower": 1.0,
+    "rationale": "Rings is a count of growth rings (non-negative integer), with a minimum of 1 ring being physically meaningful. There is no fixed upper bound \u2014 very old abalones can have many rings.",
+    "support": "lower",
+    "upper": null
+  }
+}

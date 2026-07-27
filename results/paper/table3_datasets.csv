@@ -1,0 +1,4 @@
+suite,n_datasets,n_median,n_min,n_max,p_median,p_min,p_max
+UCI,18,5026,201,36733,6,3,109
+Kaggle,32,8257,1337,41544,4,1,115
+All,50,7537,201,41544,5,1,115

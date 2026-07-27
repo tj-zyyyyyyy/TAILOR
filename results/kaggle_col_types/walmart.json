@@ -1,0 +1,21 @@
+{
+  "dataset_key": "walmart",
+  "dataset_label": "Walmart Weekly Sales",
+  "types": {
+    "Store": "Categorical",
+    "Holiday_Flag": "Binary",
+    "Temperature": "Continuous",
+    "Fuel_Price": "Continuous",
+    "CPI": "Continuous",
+    "Unemployment": "Continuous"
+  },
+  "meta": {
+    "model": "global.anthropic.claude-sonnet-4-6",
+    "provider": "aws_bedrock",
+    "prompt_version": "v3-types",
+    "elicited_utc": "2026-07-26T09:26:44+00:00",
+    "saw_target_values": false,
+    "n_continuous": 4,
+    "n_columns": 6
+  }
+}

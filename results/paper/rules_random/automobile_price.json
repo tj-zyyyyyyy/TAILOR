@@ -1,0 +1,106 @@
+{
+  "dataset_key": "automobile_price",
+  "dataset_label": "Automobile Price",
+  "feature_rules": {
+    "bore": {
+      "confidence": 1.0,
+      "direction": -1,
+      "rationale": "random control",
+      "regime": "steady"
+    },
+    "city-mpg": {
+      "confidence": 1.0,
+      "direction": 1,
+      "rationale": "random control",
+      "regime": "decelerating"
+    },
+    "compression-ratio": {
+      "confidence": 1.0,
+      "direction": -1,
+      "rationale": "random control",
+      "regime": "decelerating"
+    },
+    "curb-weight": {
+      "confidence": 1.0,
+      "direction": 1,
+      "rationale": "random control",
+      "regime": "turning"
+    },
+    "engine-size": {
+      "confidence": 1.0,
+      "direction": -1,
+      "rationale": "random control",
+      "regime": "accelerating"
+    },
+    "height": {
+      "confidence": 1.0,
+      "direction": 1,
+      "rationale": "random control",
+      "regime": "steady"
+    },
+    "highway-mpg": {
+      "confidence": 1.0,
+      "direction": -1,
+      "rationale": "random control",
+      "regime": "turning"
+    },
+    "horsepower": {
+      "confidence": 1.0,
+      "direction": 1,
+      "rationale": "random control",
+      "regime": "decelerating"
+    },
+    "length": {
+      "confidence": 1.0,
+      "direction": -1,
+      "rationale": "random control",
+      "regime": "turning"
+    },
+    "normalized-losses": {
+      "confidence": 1.0,
+      "direction": 1,
+      "rationale": "random control",
+      "regime": "turning"
+    },
+    "peak-rpm": {
+      "confidence": 1.0,
+      "direction": 1,
+      "rationale": "random control",
+      "regime": "accelerating"
+    },
+    "stroke": {
+      "confidence": 1.0,
+      "direction": -1,
+      "rationale": "random control",
+      "regime": "steady"
+    },
+    "wheel-base": {
+      "confidence": 1.0,
+      "direction": 1,
+      "rationale": "random control",
+      "regime": "turning"
+    },
+    "width": {
+      "confidence": 1.0,
+      "direction": -1,
+      "rationale": "random control",
+      "regime": "turning"
+    }
+  },
+  "meta": {
+    "elicited_utc": "2026-07-26T09:57:50+00:00",
+    "model": "global.anthropic.claude-sonnet-4-6",
+    "prompt_version": "v3",
+    "provider": "aws_bedrock",
+    "saw_target_values": false,
+    "seed": 42,
+    "source": "uci_metadata",
+    "variant": "random"
+  },
+  "target": {
+    "lower": 0.0,
+    "rationale": "Automobile price is a non-negative monetary amount by definition; it cannot be negative. There is no fixed upper bound \u2014 luxury/exotic vehicles can command arbitrarily high prices.",
+    "support": "lower",
+    "upper": null
+  }
+}

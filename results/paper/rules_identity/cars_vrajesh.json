@@ -1,0 +1,33 @@
+{
+  "dataset_key": "cars_vrajesh",
+  "dataset_label": "Used Car Sale Prices (India)",
+  "feature_rules": {
+    "kms_run": {
+      "confidence": 0.8,
+      "direction": -1,
+      "rationale": "Higher mileage depreciates used car value; beyond the observed range (very high km vehicles), prices approach a floor and the rate of decline slows as the car nears scrap value.",
+      "regime": "decelerating"
+    },
+    "times_viewed": {
+      "confidence": 0.45,
+      "direction": 1,
+      "rationale": "More views may correlate with higher-priced or more desirable cars, but the relationship is noisy and likely saturates at very high view counts; confidence is low due to potential confounding (popular but unsold cars).",
+      "regime": "decelerating"
+    }
+  },
+  "meta": {
+    "elicited_utc": "2026-07-26T09:56:11+00:00",
+    "model": "global.anthropic.claude-sonnet-4-6",
+    "prompt_version": "v3-names-only",
+    "provider": "aws_bedrock",
+    "saw_target_values": false,
+    "source": "kaggle_column_names",
+    "variant": "identity"
+  },
+  "target": {
+    "lower": null,
+    "rationale": "identity-transform ablation",
+    "support": "real",
+    "upper": null
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "dataset_key": "pm25_beijing",
+  "dataset_label": "Beijing Multi-Site Air Quality (Wanshouxigong PM2.5)",
+  "feature_rules": {
+    "CO": {
+      "confidence": 1.0,
+      "direction": 1,
+      "rationale": "random control",
+      "regime": "turning"
+    },
+    "DEWP": {
+      "confidence": 1.0,
+      "direction": -1,
+      "rationale": "random control",
+      "regime": "decelerating"
+    },
+    "NO2": {
+      "confidence": 1.0,
+      "direction": 1,
+      "rationale": "random control",
+      "regime": "turning"
+    },
+    "O3": {
+      "confidence": 1.0,
+      "direction": -1,
+      "rationale": "random control",
+      "regime": "steady"
+    },
+    "PM10": {
+      "confidence": 1.0,
+      "direction": 1,
+      "rationale": "random control",
+      "regime": "decelerating"
+    },
+    "PRES": {
+      "confidence": 1.0,
+      "direction": -1,
+      "rationale": "random control",
+      "regime": "turning"
+    },
+    "RAIN": {
+      "confidence": 1.0,
+      "direction": 1,
+      "rationale": "random control",
+      "regime": "accelerating"
+    },
+    "SO2": {
+      "confidence": 1.0,
+      "direction": -1,
+      "rationale": "random control",
+      "regime": "decelerating"
+    },
+    "TEMP": {
+      "confidence": 1.0,
+      "direction": 1,
+      "rationale": "random control",
+      "regime": "decelerating"
+    },
+    "WSPM": {
+      "confidence": 1.0,
+      "direction": -1,
+      "rationale": "random control",
+      "regime": "turning"
+    }
+  },
+  "meta": {
+    "elicited_utc": "2026-07-26T09:58:10+00:00",
+    "model": "global.anthropic.claude-sonnet-4-6",
+    "prompt_version": "v3-names-only",
+    "provider": "aws_bedrock",
+    "saw_target_values": false,
+    "seed": 42,
+    "source": "kaggle_column_names",
+    "variant": "random"
+  },
+  "target": {
+    "lower": 0.0,
+    "rationale": "PM2.5 is a physical concentration (mass per volume) that cannot be negative; there is no fixed upper bound by definition.",
+    "support": "lower",
+    "upper": null
+  }
+}

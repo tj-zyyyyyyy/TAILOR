@@ -1,0 +1,152 @@
+{
+  "dataset_key": "family_income",
+  "dataset_label": "Family Income and Expenditure",
+  "feature_rules": {
+    "Alcoholic Beverages Expenditure": {
+      "confidence": 0.45,
+      "direction": 1,
+      "rationale": "Alcohol spending has a weak and noisy relationship with income; modest positive association but uncertain shape in the tail.",
+      "regime": "steady"
+    },
+    "Bread and Cereals Expenditure": {
+      "confidence": 0.65,
+      "direction": 1,
+      "rationale": "Staple food spending rises with income at low levels but plateaus as richer households shift to other foods; positive but weakening relationship in the tail.",
+      "regime": "decelerating"
+    },
+    "Clothing_ Footwear and Other Wear Expenditure": {
+      "confidence": 0.65,
+      "direction": 1,
+      "rationale": "Clothing is a semi-luxury; higher-income households spend disproportionately more, suggesting an accelerating relationship in the tail.",
+      "regime": "accelerating"
+    },
+    "Communication Expenditure": {
+      "confidence": 0.65,
+      "direction": 1,
+      "rationale": "Communication spending rises with income but is bounded by practical usage; relationship flattens in the upper tail.",
+      "regime": "decelerating"
+    },
+    "Crop Farming and Gardening expenses": {
+      "confidence": 0.5,
+      "direction": 1,
+      "rationale": "Farming expenses are tied to agricultural income; positive relationship but highly variable and likely decelerating as non-farm income dominates at high levels.",
+      "regime": "decelerating"
+    },
+    "Education Expenditure": {
+      "confidence": 0.7,
+      "direction": 1,
+      "rationale": "Education is a luxury investment good; higher-income households spend disproportionately more, suggesting an accelerating relationship.",
+      "regime": "accelerating"
+    },
+    "Fruit Expenditure": {
+      "confidence": 0.7,
+      "direction": 1,
+      "rationale": "Fruit is a normal good; spending increases with income but decelerates at high levels due to satiation.",
+      "regime": "decelerating"
+    },
+    "House Floor Area": {
+      "confidence": 0.7,
+      "direction": 1,
+      "rationale": "Larger homes indicate higher wealth and income; positive relationship but decelerating as floor area becomes a less precise income signal at very large sizes.",
+      "regime": "decelerating"
+    },
+    "Housing and water Expenditure": {
+      "confidence": 0.75,
+      "direction": 1,
+      "rationale": "Housing is a major expenditure that scales strongly with income; wealthier households spend substantially more, suggesting an accelerating tail.",
+      "regime": "accelerating"
+    },
+    "Imputed House Rental Value": {
+      "confidence": 0.75,
+      "direction": 1,
+      "rationale": "Imputed rental value reflects housing quality and wealth; strongly positively correlated with income and likely accelerating at high values.",
+      "regime": "accelerating"
+    },
+    "Meat Expenditure": {
+      "confidence": 0.75,
+      "direction": 1,
+      "rationale": "Meat is a normal good with positive income elasticity, but the relationship decelerates at high expenditure as satiation sets in.",
+      "regime": "decelerating"
+    },
+    "Medical Care Expenditure": {
+      "confidence": 0.6,
+      "direction": 1,
+      "rationale": "Medical spending rises with income but is partly driven by need rather than preference; relationship likely decelerates in the tail.",
+      "regime": "decelerating"
+    },
+    "Miscellaneous Goods and Services Expenditure": {
+      "confidence": 0.55,
+      "direction": 1,
+      "rationale": "Miscellaneous spending broadly tracks income; heterogeneous category makes the shape uncertain, but a steady positive relationship is plausible.",
+      "regime": "steady"
+    },
+    "Restaurant and hotels Expenditure": {
+      "confidence": 0.7,
+      "direction": 1,
+      "rationale": "Dining out is a luxury good with high income elasticity; spending tends to accelerate with income in the upper tail.",
+      "regime": "accelerating"
+    },
+    "Special Occasions Expenditure": {
+      "confidence": 0.6,
+      "direction": 1,
+      "rationale": "Special occasion spending is discretionary and likely scales more than proportionally with income in the upper tail.",
+      "regime": "accelerating"
+    },
+    "Tobacco Expenditure": {
+      "confidence": 0.3,
+      "direction": 0,
+      "rationale": "Tobacco is consumed across income levels with no clear directional relationship in the tail; abstaining from a strong prior.",
+      "regime": "steady"
+    },
+    "Total Fish and  marine products Expenditure": {
+      "confidence": 0.7,
+      "direction": 1,
+      "rationale": "Fish spending rises with income but is bounded by dietary needs; relationship flattens in the upper tail.",
+      "regime": "decelerating"
+    },
+    "Total Food Expenditure": {
+      "confidence": 0.8,
+      "direction": 1,
+      "rationale": "Higher food expenditure signals higher income, but food is a necessity with diminishing income share (Engel's law), so the relationship flattens at high expenditure levels.",
+      "regime": "decelerating"
+    },
+    "Total Income from Entrepreneurial Acitivites": {
+      "confidence": 0.8,
+      "direction": 1,
+      "rationale": "Entrepreneurial income is a direct component of total household income; strong positive relationship that likely accelerates in the tail as business scale grows.",
+      "regime": "accelerating"
+    },
+    "Total Rice Expenditure": {
+      "confidence": 0.65,
+      "direction": 1,
+      "rationale": "Rice is a staple; spending rises with income at low levels but levels off or even declines as a share for high-income households.",
+      "regime": "decelerating"
+    },
+    "Transportation Expenditure": {
+      "confidence": 0.65,
+      "direction": 1,
+      "rationale": "Transportation is a semi-luxury (vehicle ownership, travel); spending tends to grow faster with income at higher levels.",
+      "regime": "accelerating"
+    },
+    "Vegetables Expenditure": {
+      "confidence": 0.65,
+      "direction": 1,
+      "rationale": "Vegetable spending is a necessity; positive but weakening relationship with income in the tail.",
+      "regime": "decelerating"
+    }
+  },
+  "meta": {
+    "elicited_utc": "2026-07-26T09:53:20+00:00",
+    "model": "global.anthropic.claude-sonnet-4-6",
+    "prompt_version": "v3-names-only",
+    "provider": "aws_bedrock",
+    "saw_target_values": false,
+    "source": "kaggle_column_names"
+  },
+  "target": {
+    "lower": 0.0,
+    "rationale": "Household income is a non-negative monetary amount by definition; there is no fixed upper bound on income.",
+    "support": "lower",
+    "upper": null
+  }
+}

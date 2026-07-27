@@ -1,0 +1,29 @@
+{
+  "dataset_key": "greenhouse_yield",
+  "dataset_label": "Greenhouse Crop Yields",
+  "types": {
+    "days_to_maturity": "Integer",
+    "avg_temperature_C": "Continuous",
+    "min_temperature_C": "Continuous",
+    "max_temperature_C": "Continuous",
+    "humidity_percent": "Continuous",
+    "co2_ppm": "Continuous",
+    "light_intensity_lux": "Continuous",
+    "photoperiod_hours": "Continuous",
+    "irrigation_mm": "Continuous",
+    "fertilizer_N_kg_ha": "Continuous",
+    "fertilizer_P_kg_ha": "Continuous",
+    "fertilizer_K_kg_ha": "Continuous",
+    "pest_severity": "Continuous",
+    "soil_pH": "Continuous"
+  },
+  "meta": {
+    "model": "global.anthropic.claude-sonnet-4-6",
+    "provider": "aws_bedrock",
+    "prompt_version": "v3-types",
+    "elicited_utc": "2026-07-26T09:27:18+00:00",
+    "saw_target_values": false,
+    "n_continuous": 13,
+    "n_columns": 14
+  }
+}

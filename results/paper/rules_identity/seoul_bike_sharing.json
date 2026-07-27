@@ -1,0 +1,45 @@
+{
+  "dataset_key": "seoul_bike_sharing",
+  "dataset_label": "Seoul Bike Sharing Demand",
+  "feature_rules": {
+    "Dew point temperature": {
+      "confidence": 0.6,
+      "direction": 1,
+      "rationale": "Dew point correlates with temperature and mild humidity up to a point, but very high dew points indicate oppressive humidity that discourages cycling, so the tail likely turns downward at extremes.",
+      "regime": "turning"
+    },
+    "Solar Radiation": {
+      "confidence": 0.65,
+      "direction": 1,
+      "rationale": "Higher solar radiation signals clear, pleasant daytime conditions that boost bike demand; beyond the observed range this positive effect continues at a roughly constant rate.",
+      "regime": "steady"
+    },
+    "Temperature": {
+      "confidence": 0.75,
+      "direction": -1,
+      "rationale": "In the upper tail of the temperature range, additional heat becomes uncomfortable for cycling, so demand declines steadily as temperature rises beyond the observed max (well above 39\u00b0C).",
+      "regime": "steady"
+    },
+    "Wind speed": {
+      "confidence": 0.7,
+      "direction": -1,
+      "rationale": "High wind speeds make cycling uncomfortable and unsafe; beyond the observed maximum demand continues to fall but likely levels off near zero as extreme winds already deter most riders.",
+      "regime": "decelerating"
+    }
+  },
+  "meta": {
+    "elicited_utc": "2026-07-26T10:03:12+00:00",
+    "model": "global.anthropic.claude-sonnet-4-6",
+    "prompt_version": "v3",
+    "provider": "aws_bedrock",
+    "saw_target_values": false,
+    "source": "uci_metadata",
+    "variant": "identity"
+  },
+  "target": {
+    "lower": null,
+    "rationale": "identity-transform ablation",
+    "support": "real",
+    "upper": null
+  }
+}

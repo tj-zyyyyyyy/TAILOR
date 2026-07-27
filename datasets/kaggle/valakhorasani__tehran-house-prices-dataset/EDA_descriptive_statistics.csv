@@ -1,0 +1,18 @@
+
+dataset_name,TehranHouse
+row_count * column_count,3479 * 8
+
+column_name,inferred_type,missing_values,mean,median,standard_deviation,min,q1,q3,max,range,iqr
+Area,numeric,0,8743999.83558,90,316726628.817,30,69,120,16160000000,16159999970,51
+Room,numeric,0,2.07990801955,2,0.758275329381,0,2,2,5,5,0
+Parking,boolean,0,,,,,,,,,
+Warehouse,boolean,0,,,,,,,,,
+Elevator,boolean,0,,,,,,,,,
+Address,text,23,,,,,,,,,
+Price,numeric,0,5359022710.58,2900000000,8099934524.33,3600000,1418250000,6000000000,92400000000,92396400000,4581750000
+Price(USD),numeric,0,178634.090405,96666.67,269997.817408,120,47275,200000,3080000,3079880,152725
+
+
+
+
+

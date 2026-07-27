@@ -1,0 +1,82 @@
+{
+  "dataset_key": "gas_turbine_emissions",
+  "dataset_label": "Gas Turbine Emissions",
+  "feature_rules": {
+    "AFDP": {
+      "confidence": 1.0,
+      "direction": 1,
+      "rationale": "random control",
+      "regime": "accelerating"
+    },
+    "AH": {
+      "confidence": 1.0,
+      "direction": -1,
+      "rationale": "random control",
+      "regime": "turning"
+    },
+    "AP": {
+      "confidence": 1.0,
+      "direction": 1,
+      "rationale": "random control",
+      "regime": "steady"
+    },
+    "AT": {
+      "confidence": 1.0,
+      "direction": -1,
+      "rationale": "random control",
+      "regime": "decelerating"
+    },
+    "CDP": {
+      "confidence": 1.0,
+      "direction": -1,
+      "rationale": "random control",
+      "regime": "decelerating"
+    },
+    "GTEP": {
+      "confidence": 1.0,
+      "direction": -1,
+      "rationale": "random control",
+      "regime": "decelerating"
+    },
+    "NOX": {
+      "confidence": 1.0,
+      "direction": -1,
+      "rationale": "random control",
+      "regime": "steady"
+    },
+    "TAT": {
+      "confidence": 1.0,
+      "direction": 1,
+      "rationale": "random control",
+      "regime": "decelerating"
+    },
+    "TEY": {
+      "confidence": 1.0,
+      "direction": 1,
+      "rationale": "random control",
+      "regime": "accelerating"
+    },
+    "TIT": {
+      "confidence": 1.0,
+      "direction": 1,
+      "rationale": "random control",
+      "regime": "decelerating"
+    }
+  },
+  "meta": {
+    "elicited_utc": "2026-07-26T09:59:47+00:00",
+    "model": "global.anthropic.claude-sonnet-4-6",
+    "prompt_version": "v3",
+    "provider": "aws_bedrock",
+    "saw_target_values": false,
+    "seed": 42,
+    "source": "uci_metadata",
+    "variant": "random"
+  },
+  "target": {
+    "lower": 0.0,
+    "rationale": "CO is a gas concentration (mass or volume fraction), physically non-negative. There is no fixed upper bound from definition.",
+    "support": "lower",
+    "upper": null
+  }
+}

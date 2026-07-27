@@ -1,0 +1,26 @@
+{
+  "dataset_key": "life_exp_wb",
+  "dataset_label": "Life Expectancy and Socio-Economic (World Bank)",
+  "types": {
+    "Year": "Integer",
+    "Prevelance of Undernourishment": "Continuous",
+    "CO2": "Continuous",
+    "Health Expenditure %": "Continuous",
+    "Education Expenditure %": "Continuous",
+    "Unemployment": "Continuous",
+    "Corruption": "Continuous",
+    "Sanitation": "Continuous",
+    "Injuries": "Continuous",
+    "Communicable": "Continuous",
+    "NonCommunicable": "Continuous"
+  },
+  "meta": {
+    "model": "global.anthropic.claude-sonnet-4-6",
+    "provider": "aws_bedrock",
+    "prompt_version": "v3-types",
+    "elicited_utc": "2026-07-26T09:26:17+00:00",
+    "saw_target_values": false,
+    "n_continuous": 10,
+    "n_columns": 11
+  }
+}

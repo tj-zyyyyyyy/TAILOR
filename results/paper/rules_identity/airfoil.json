@@ -1,0 +1,39 @@
+{
+  "dataset_key": "airfoil",
+  "dataset_label": "Airfoil Self-Noise",
+  "feature_rules": {
+    "chord-length": {
+      "confidence": 0.65,
+      "direction": -1,
+      "rationale": "Larger chord lengths generally produce lower-frequency, lower-amplitude trailing-edge noise per unit span at fixed velocity; the noise reduction tends to level off as chord grows very large, suggesting a decelerating downward trend.",
+      "regime": "decelerating"
+    },
+    "free-stream-velocity": {
+      "confidence": 0.7,
+      "direction": 1,
+      "rationale": "Airfoil self-noise scales roughly with velocity to the 5th power in theory, but on a dB (logarithmic) scale this becomes a roughly linear-to-decelerating rise; beyond the observed maximum the dB increase continues upward but the rate of gain on the log scale tends to slow relative to linear velocity increments.",
+      "regime": "decelerating"
+    },
+    "suction-side-displacement-thickness": {
+      "confidence": 0.6,
+      "direction": 1,
+      "rationale": "Thicker boundary layers are associated with higher trailing-edge noise, so SPL tends to increase with displacement thickness; however, at very large thicknesses the relationship saturates on the dB scale, suggesting a decelerating upward trend beyond the observed range.",
+      "regime": "decelerating"
+    }
+  },
+  "meta": {
+    "elicited_utc": "2026-07-26T09:53:11+00:00",
+    "model": "global.anthropic.claude-sonnet-4-6",
+    "prompt_version": "v3",
+    "provider": "aws_bedrock",
+    "saw_target_values": false,
+    "source": "uci_metadata",
+    "variant": "identity"
+  },
+  "target": {
+    "lower": null,
+    "rationale": "identity-transform ablation",
+    "support": "real",
+    "upper": null
+  }
+}

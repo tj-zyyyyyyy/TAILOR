@@ -1,0 +1,134 @@
+{
+  "dataset_key": "ames_house",
+  "dataset_label": "Ames House Prices",
+  "feature_rules": {
+    "1stFlrSF": {
+      "confidence": 0.75,
+      "direction": 1,
+      "rationale": "First floor area is a core driver of price; positive relationship with decelerating gains at extreme sizes.",
+      "regime": "decelerating"
+    },
+    "2ndFlrSF": {
+      "confidence": 0.65,
+      "direction": 1,
+      "rationale": "Second floor area adds living space and value; diminishing returns expected at very large values.",
+      "regime": "decelerating"
+    },
+    "3SsnPorch": {
+      "confidence": 0.4,
+      "direction": 1,
+      "rationale": "Three-season porch adds some value but is rare and the effect is likely small and diminishing.",
+      "regime": "decelerating"
+    },
+    "BsmtFinSF1": {
+      "confidence": 0.65,
+      "direction": 1,
+      "rationale": "Finished basement area adds usable living space and value, but marginal gains taper off at very large sizes.",
+      "regime": "decelerating"
+    },
+    "BsmtFinSF2": {
+      "confidence": 0.45,
+      "direction": 1,
+      "rationale": "Secondary finished basement area is less valued than primary; positive but weak and diminishing effect beyond observed range.",
+      "regime": "decelerating"
+    },
+    "BsmtUnfSF": {
+      "confidence": 0.3,
+      "direction": 0,
+      "rationale": "Unfinished basement area has ambiguous price effect \u2014 it adds potential space but also signals incomplete finishing; abstaining from a directional prior.",
+      "regime": "steady"
+    },
+    "EnclosedPorch": {
+      "confidence": 0.3,
+      "direction": 0,
+      "rationale": "Enclosed porch has mixed signals \u2014 could indicate older homes or conversions; no strong directional prior.",
+      "regime": "steady"
+    },
+    "GarageArea": {
+      "confidence": 0.7,
+      "direction": 1,
+      "rationale": "Larger garages add value; diminishing returns beyond typical sizes as extra garage space becomes less useful.",
+      "regime": "decelerating"
+    },
+    "GrLivArea": {
+      "confidence": 0.8,
+      "direction": 1,
+      "rationale": "Above-grade living area is the strongest continuous predictor of sale price; positive with decelerating gains at very large sizes.",
+      "regime": "decelerating"
+    },
+    "LotArea": {
+      "confidence": 0.65,
+      "direction": 1,
+      "rationale": "More land adds value but the relationship is concave; extremely large lots in a residential context yield diminishing marginal price gains.",
+      "regime": "decelerating"
+    },
+    "LotFrontage": {
+      "confidence": 0.6,
+      "direction": 1,
+      "rationale": "Larger lot frontage adds value but with diminishing returns; very large frontages are unusual and the marginal price premium shrinks.",
+      "regime": "decelerating"
+    },
+    "LowQualFinSF": {
+      "confidence": 0.5,
+      "direction": -1,
+      "rationale": "Low-quality finished area signals poor construction quality; more of it likely depresses price, though the feature is rare and extreme values are sparse.",
+      "regime": "steady"
+    },
+    "MasVnrArea": {
+      "confidence": 0.6,
+      "direction": 1,
+      "rationale": "Masonry veneer signals higher-end construction; larger areas add value but with diminishing returns at the extreme tail.",
+      "regime": "decelerating"
+    },
+    "MiscVal": {
+      "confidence": 0.25,
+      "direction": 0,
+      "rationale": "Miscellaneous feature value is heterogeneous and sparse; no reliable directional prior for extrapolation.",
+      "regime": "steady"
+    },
+    "OpenPorchSF": {
+      "confidence": 0.55,
+      "direction": 1,
+      "rationale": "Open porch adds modest value; effect is positive but small and likely levels off quickly.",
+      "regime": "decelerating"
+    },
+    "PoolArea": {
+      "confidence": 0.5,
+      "direction": 1,
+      "rationale": "Pool area is rare and adds luxury value; positive effect but highly context-dependent and likely decelerating.",
+      "regime": "decelerating"
+    },
+    "ScreenPorch": {
+      "confidence": 0.45,
+      "direction": 1,
+      "rationale": "Screen porch adds modest outdoor living value; positive but weak and diminishing at large sizes.",
+      "regime": "decelerating"
+    },
+    "TotalBsmtSF": {
+      "confidence": 0.7,
+      "direction": 1,
+      "rationale": "Total basement size is a strong positive predictor; very large basements still add value but with diminishing marginal returns.",
+      "regime": "decelerating"
+    },
+    "WoodDeckSF": {
+      "confidence": 0.6,
+      "direction": 1,
+      "rationale": "Wood deck adds outdoor living value; positive but with diminishing returns at very large deck sizes.",
+      "regime": "decelerating"
+    }
+  },
+  "meta": {
+    "elicited_utc": "2026-07-26T09:52:05+00:00",
+    "model": "global.anthropic.claude-sonnet-4-6",
+    "prompt_version": "v3-names-only",
+    "provider": "aws_bedrock",
+    "saw_target_values": false,
+    "source": "kaggle_column_names"
+  },
+  "target": {
+    "lower": 0.0,
+    "rationale": "Sale price is a non-negative monetary amount by definition; there is no fixed upper bound on house prices.",
+    "support": "lower",
+    "upper": null
+  }
+}

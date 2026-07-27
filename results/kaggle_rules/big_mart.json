@@ -1,0 +1,38 @@
+{
+  "dataset_key": "big_mart",
+  "dataset_label": "Big Mart Sales",
+  "feature_rules": {
+    "Item_MRP": {
+      "confidence": 0.7,
+      "direction": -1,
+      "rationale": "At high maximum retail price, demand elasticity dominates: unit sales fall enough that outlet sales decline with further price increases beyond the observed range, at a roughly constant rate.",
+      "regime": "steady"
+    },
+    "Item_Visibility": {
+      "confidence": 0.55,
+      "direction": -1,
+      "rationale": "Very high shelf visibility flags slow-moving items in retail; beyond the observed range this negative association with sales intensifies as the highest-visibility allocations concentrate on the weakest sellers.",
+      "regime": "accelerating"
+    },
+    "Item_Weight": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Item weight is a product attribute with no strong theoretical link to sales beyond observed range; abstaining from directional claim.",
+      "regime": "steady"
+    }
+  },
+  "meta": {
+    "elicited_utc": "2026-07-26T09:55:33+00:00",
+    "model": "global.anthropic.claude-sonnet-4-6",
+    "prompt_version": "v3-names-only",
+    "provider": "aws_bedrock",
+    "saw_target_values": false,
+    "source": "kaggle_column_names"
+  },
+  "target": {
+    "lower": 0.0,
+    "rationale": "Sales is a monetary amount that cannot be negative; no fixed upper bound exists by definition.",
+    "support": "lower",
+    "upper": null
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "dataset_key": "ccpp",
+  "dataset_label": "Combined Cycle Power Plant",
+  "feature_rules": {
+    "AP": {
+      "confidence": 1.0,
+      "direction": 1,
+      "rationale": "random control",
+      "regime": "steady"
+    },
+    "AT": {
+      "confidence": 1.0,
+      "direction": 1,
+      "rationale": "random control",
+      "regime": "decelerating"
+    },
+    "RH": {
+      "confidence": 1.0,
+      "direction": -1,
+      "rationale": "random control",
+      "regime": "accelerating"
+    },
+    "V": {
+      "confidence": 1.0,
+      "direction": -1,
+      "rationale": "random control",
+      "regime": "accelerating"
+    }
+  },
+  "meta": {
+    "elicited_utc": "2026-07-26T09:53:25+00:00",
+    "model": "global.anthropic.claude-sonnet-4-6",
+    "prompt_version": "v3",
+    "provider": "aws_bedrock",
+    "saw_target_values": false,
+    "seed": 42,
+    "source": "uci_metadata",
+    "variant": "random"
+  },
+  "target": {
+    "lower": 0.0,
+    "rationale": "Electrical power output is physically non-negative (a generator cannot produce negative MW), so zero is a hard lower bound. There is no fixed upper bound from the definition \u2014 rated capacity is a practical engineering limit, not a definitional one.",
+    "support": "lower",
+    "upper": null
+  }
+}

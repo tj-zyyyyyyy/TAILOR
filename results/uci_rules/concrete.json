@@ -1,0 +1,56 @@
+{
+  "dataset_key": "concrete",
+  "dataset_label": "Concrete Compressive Strength",
+  "feature_rules": {
+    "Cement": {
+      "confidence": 0.85,
+      "direction": 1,
+      "rationale": "Higher cement content increases compressive strength, but the relationship follows a diminishing-returns curve as hydration products fill available space; gains slow at very high cement contents.",
+      "regime": "decelerating"
+    },
+    "Coarse Aggregate": {
+      "confidence": 0.3,
+      "direction": 0,
+      "rationale": "The effect of coarse aggregate content on strength is complex and mix-dependent; beyond the observed range the direction is uncertain without knowing the compensating changes in other components, so abstaining.",
+      "regime": "steady"
+    },
+    "Fine Aggregate": {
+      "confidence": 0.3,
+      "direction": -1,
+      "rationale": "Beyond the observed range, additional fine aggregate raises water demand and dilutes the binder paste, lowering compressive strength at a roughly constant rate.",
+      "regime": "steady"
+    },
+    "Fly Ash": {
+      "confidence": 0.6,
+      "direction": 1,
+      "rationale": "Fly ash as a partial cement replacement can improve strength up to an optimal substitution level via pozzolanic reaction, but excessive fly ash beyond the observed range dilutes the clinker content and may reduce strength.",
+      "regime": "turning"
+    },
+    "Superplasticizer": {
+      "confidence": 0.7,
+      "direction": 1,
+      "rationale": "Superplasticizer improves workability and allows water reduction, boosting strength, but beyond an optimal dosage the marginal benefit diminishes and retardation or segregation effects can limit further gains.",
+      "regime": "decelerating"
+    },
+    "Water": {
+      "confidence": 0.85,
+      "direction": 1,
+      "rationale": "In the upper tail of water content the richest mixes also carry the most binder, so beyond the observed range higher water tracks higher compressive strength at a roughly constant rate.",
+      "regime": "steady"
+    }
+  },
+  "meta": {
+    "elicited_utc": "2026-07-26T09:53:53+00:00",
+    "model": "global.anthropic.claude-sonnet-4-6",
+    "prompt_version": "v3",
+    "provider": "aws_bedrock",
+    "saw_target_values": false,
+    "source": "uci_metadata"
+  },
+  "target": {
+    "lower": 0.0,
+    "rationale": "Compressive strength is a physically non-negative quantity (a material cannot have negative compressive strength), and zero is an operative lower bound. There is no fixed upper bound by definition.",
+    "support": "lower",
+    "upper": null
+  }
+}

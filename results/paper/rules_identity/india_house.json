@@ -1,0 +1,39 @@
+{
+  "dataset_key": "india_house",
+  "dataset_label": "India House Price Prediction Challenge",
+  "feature_rules": {
+    "LATITUDE": {
+      "confidence": 0.1,
+      "direction": 0,
+      "rationale": "The observed latitude range includes values far outside India (negative latitudes up to -121.8, values up to 153), indicating severe geocoding noise. No reliable directional prior can be assigned for extrapolation beyond the observed range.",
+      "regime": "steady"
+    },
+    "LONGITUDE": {
+      "confidence": 0.1,
+      "direction": 0,
+      "rationale": "The observed longitude range includes values far outside India (negative longitudes, values near 60), suggesting noisy/erroneous geocoding. No reliable directional prior can be assigned for extrapolation beyond the observed range.",
+      "regime": "steady"
+    },
+    "SQUARE_FT": {
+      "confidence": 0.7,
+      "direction": 1,
+      "rationale": "Larger homes command higher prices, but the marginal value of additional square footage typically diminishes at very large sizes; the observed distribution is heavily right-skewed with extreme outliers suggesting data quality issues, so confidence is moderate.",
+      "regime": "decelerating"
+    }
+  },
+  "meta": {
+    "elicited_utc": "2026-07-26T09:52:26+00:00",
+    "model": "global.anthropic.claude-sonnet-4-6",
+    "prompt_version": "v3-names-only",
+    "provider": "aws_bedrock",
+    "saw_target_values": false,
+    "source": "kaggle_column_names",
+    "variant": "identity"
+  },
+  "target": {
+    "lower": null,
+    "rationale": "identity-transform ablation",
+    "support": "real",
+    "upper": null
+  }
+}

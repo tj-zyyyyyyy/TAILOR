@@ -1,0 +1,33 @@
+{
+  "dataset_key": "life_exp_who",
+  "dataset_label": "Life Expectancy (WHO, Updated)",
+  "types": {
+    "Year": "Categorical",
+    "Infant_deaths": "Continuous",
+    "Under_five_deaths": "Continuous",
+    "Adult_mortality": "Continuous",
+    "Alcohol_consumption": "Continuous",
+    "Hepatitis_B": "Continuous",
+    "Measles": "Continuous",
+    "BMI": "Continuous",
+    "Polio": "Continuous",
+    "Diphtheria": "Continuous",
+    "Incidents_HIV": "Continuous",
+    "GDP_per_capita": "Continuous",
+    "Population_mln": "Continuous",
+    "Thinness_ten_nineteen_years": "Continuous",
+    "Thinness_five_nine_years": "Continuous",
+    "Schooling": "Continuous",
+    "Economy_status_Developed": "Binary",
+    "Economy_status_Developing": "Binary"
+  },
+  "meta": {
+    "model": "global.anthropic.claude-sonnet-4-6",
+    "provider": "aws_bedrock",
+    "prompt_version": "v3-types",
+    "elicited_utc": "2026-07-26T09:26:20+00:00",
+    "saw_target_values": false,
+    "n_continuous": 15,
+    "n_columns": 18
+  }
+}

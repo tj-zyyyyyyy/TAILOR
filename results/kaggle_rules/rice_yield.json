@@ -1,0 +1,452 @@
+{
+  "dataset_key": "rice_yield",
+  "dataset_label": "Indian District Rice Yield (ICRISAT)",
+  "feature_rules": {
+    "BARLEY AREA (1000 ha)": {
+      "confidence": 0.25,
+      "direction": -1,
+      "rationale": "Barley is a dryland/cool-season crop; large area may indicate conditions less favorable for rice.",
+      "regime": "decelerating"
+    },
+    "BARLEY PRODUCTION (1000 tons)": {
+      "confidence": 0.25,
+      "direction": -1,
+      "rationale": "Same reasoning as barley area.",
+      "regime": "decelerating"
+    },
+    "BARLEY YIELD (Kg per ha)": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Ambiguous link; abstain.",
+      "regime": "steady"
+    },
+    "CASTOR AREA (1000 ha)": {
+      "confidence": 0.25,
+      "direction": -1,
+      "rationale": "Castor is a dryland crop; large area weakly signals drier conditions.",
+      "regime": "decelerating"
+    },
+    "CASTOR PRODUCTION (1000 tons)": {
+      "confidence": 0.25,
+      "direction": -1,
+      "rationale": "Same reasoning as castor area.",
+      "regime": "decelerating"
+    },
+    "CASTOR YIELD (Kg per ha)": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Ambiguous link; abstain.",
+      "regime": "steady"
+    },
+    "CHICKPEA AREA (1000 ha)": {
+      "confidence": 0.3,
+      "direction": -1,
+      "rationale": "Chickpea is a dryland rabi crop; large area signals drier districts with lower rice yield potential.",
+      "regime": "decelerating"
+    },
+    "CHICKPEA PRODUCTION (1000 tons)": {
+      "confidence": 0.3,
+      "direction": -1,
+      "rationale": "Same reasoning as chickpea area.",
+      "regime": "decelerating"
+    },
+    "CHICKPEA YIELD (Kg per ha)": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Ambiguous link; abstain.",
+      "regime": "steady"
+    },
+    "COTTON AREA (1000 ha)": {
+      "confidence": 0.3,
+      "direction": -1,
+      "rationale": "Cotton is grown in semi-arid black-soil regions less suited to high rice yields.",
+      "regime": "decelerating"
+    },
+    "COTTON PRODUCTION (1000 tons)": {
+      "confidence": 0.3,
+      "direction": -1,
+      "rationale": "Same reasoning as cotton area.",
+      "regime": "decelerating"
+    },
+    "COTTON YIELD (Kg per ha)": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Ambiguous link; abstain.",
+      "regime": "steady"
+    },
+    "FINGER MILLET AREA (1000 ha)": {
+      "confidence": 0.3,
+      "direction": -1,
+      "rationale": "Finger millet is grown in hilly/dryland areas less suited to high rice yields.",
+      "regime": "decelerating"
+    },
+    "FINGER MILLET PRODUCTION (1000 tons)": {
+      "confidence": 0.3,
+      "direction": -1,
+      "rationale": "Same reasoning as finger millet area.",
+      "regime": "decelerating"
+    },
+    "FINGER MILLET YIELD (Kg per ha)": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Ambiguous link; abstain.",
+      "regime": "steady"
+    },
+    "FODDER AREA (1000 ha)": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Fodder area reflects mixed farming systems; ambiguous link to rice yield.",
+      "regime": "steady"
+    },
+    "FRUITS AND VEGETABLES AREA (1000 ha)": {
+      "confidence": 0.3,
+      "direction": 1,
+      "rationale": "Combined horticulture area signals intensive farming and irrigation, weakly positive for rice yield.",
+      "regime": "decelerating"
+    },
+    "FRUITS AREA (1000 ha)": {
+      "confidence": 0.3,
+      "direction": 1,
+      "rationale": "Fruit cultivation often occurs in better-endowed districts with more inputs, weakly associated with higher rice yields.",
+      "regime": "decelerating"
+    },
+    "GROUNDNUT AREA (1000 ha)": {
+      "confidence": 0.3,
+      "direction": -1,
+      "rationale": "Groundnut is a dryland oilseed; large area signals drier agro-climatic conditions less favorable for rice.",
+      "regime": "decelerating"
+    },
+    "GROUNDNUT PRODUCTION (1000 tons)": {
+      "confidence": 0.3,
+      "direction": -1,
+      "rationale": "Same reasoning as groundnut area.",
+      "regime": "decelerating"
+    },
+    "GROUNDNUT YIELD (Kg per ha)": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Ambiguous link; abstain.",
+      "regime": "steady"
+    },
+    "KHARIF SORGHUM AREA (1000 ha)": {
+      "confidence": 0.3,
+      "direction": -1,
+      "rationale": "Large kharif sorghum area may indicate drier, less irrigated districts less suited to high rice yields; weak negative signal.",
+      "regime": "decelerating"
+    },
+    "KHARIF SORGHUM PRODUCTION (1000 tons)": {
+      "confidence": 0.3,
+      "direction": -1,
+      "rationale": "Similar reasoning to kharif sorghum area; drier agro-climatic context weakly associated with lower rice yield.",
+      "regime": "decelerating"
+    },
+    "KHARIF SORGHUM YIELD (Kg per ha)": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Sorghum yield reflects local conditions but the link to rice yield is unclear; abstain.",
+      "regime": "steady"
+    },
+    "LINSEED AREA (1000 ha)": {
+      "confidence": 0.2,
+      "direction": -1,
+      "rationale": "Linseed is a minor dryland crop; weak negative signal for rice yield.",
+      "regime": "decelerating"
+    },
+    "LINSEED PRODUCTION (1000 tons)": {
+      "confidence": 0.2,
+      "direction": -1,
+      "rationale": "Same reasoning as linseed area.",
+      "regime": "decelerating"
+    },
+    "LINSEED YIELD (Kg per ha)": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Ambiguous link; abstain.",
+      "regime": "steady"
+    },
+    "MAIZE AREA (1000 ha)": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Maize is grown in diverse agro-climatic zones; no clear directional prior for rice yield.",
+      "regime": "steady"
+    },
+    "MAIZE PRODUCTION (1000 tons)": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Ambiguous relationship; abstain.",
+      "regime": "steady"
+    },
+    "MAIZE YIELD (Kg per ha)": {
+      "confidence": 0.35,
+      "direction": 1,
+      "rationale": "Higher maize yield may signal better farming practices and inputs, weakly lifting rice yield too; effect likely saturates.",
+      "regime": "decelerating"
+    },
+    "MINOR PULSES AREA (1000 ha)": {
+      "confidence": 0.25,
+      "direction": -1,
+      "rationale": "Minor pulses are often dryland crops; large area may weakly indicate lower rice yield districts.",
+      "regime": "decelerating"
+    },
+    "MINOR PULSES PRODUCTION (1000 tons)": {
+      "confidence": 0.25,
+      "direction": -1,
+      "rationale": "Same reasoning as minor pulses area.",
+      "regime": "decelerating"
+    },
+    "MINOR PULSES YIELD (Kg per ha)": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Ambiguous link; abstain.",
+      "regime": "steady"
+    },
+    "OILSEEDS AREA (1000 ha)": {
+      "confidence": 0.3,
+      "direction": -1,
+      "rationale": "Large oilseeds area generally signals dryland farming systems less suited to high rice yields.",
+      "regime": "decelerating"
+    },
+    "OILSEEDS PRODUCTION (1000 tons)": {
+      "confidence": 0.3,
+      "direction": -1,
+      "rationale": "Same reasoning as oilseeds area.",
+      "regime": "decelerating"
+    },
+    "OILSEEDS YIELD (Kg per ha)": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Ambiguous link; abstain.",
+      "regime": "steady"
+    },
+    "ONION AREA (1000 ha)": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Onion area is concentrated in specific regions; ambiguous link to rice yield.",
+      "regime": "steady"
+    },
+    "PEARL MILLET AREA (1000 ha)": {
+      "confidence": 0.35,
+      "direction": -1,
+      "rationale": "Pearl millet is a dryland crop; large area signals arid conditions unfavorable for high rice yields.",
+      "regime": "decelerating"
+    },
+    "PEARL MILLET PRODUCTION (1000 tons)": {
+      "confidence": 0.3,
+      "direction": -1,
+      "rationale": "Same reasoning as pearl millet area.",
+      "regime": "decelerating"
+    },
+    "PEARL MILLET YIELD (Kg per ha)": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Ambiguous link to rice yield; abstain.",
+      "regime": "steady"
+    },
+    "PIGEONPEA AREA (1000 ha)": {
+      "confidence": 0.3,
+      "direction": -1,
+      "rationale": "Pigeonpea is a dryland kharif crop; large area suggests drier conditions less suited to high rice yields.",
+      "regime": "decelerating"
+    },
+    "PIGEONPEA PRODUCTION (1000 tons)": {
+      "confidence": 0.3,
+      "direction": -1,
+      "rationale": "Same reasoning as pigeonpea area.",
+      "regime": "decelerating"
+    },
+    "PIGEONPEA YIELD (Kg per ha)": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Ambiguous link; abstain.",
+      "regime": "steady"
+    },
+    "POTATOES AREA (1000 ha)": {
+      "confidence": 0.3,
+      "direction": 1,
+      "rationale": "Potato cultivation requires irrigation and good soils; large area weakly signals conditions favorable for rice.",
+      "regime": "decelerating"
+    },
+    "RABI SORGHUM AREA (1000 ha)": {
+      "confidence": 0.25,
+      "direction": -1,
+      "rationale": "Rabi sorghum dominance suggests dryland farming systems less conducive to high rice yields.",
+      "regime": "decelerating"
+    },
+    "RABI SORGHUM PRODUCTION (1000 tons)": {
+      "confidence": 0.25,
+      "direction": -1,
+      "rationale": "Same reasoning as rabi sorghum area.",
+      "regime": "decelerating"
+    },
+    "RABI SORGHUM YIELD (Kg per ha)": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Weak and ambiguous link to rice yield; abstain.",
+      "regime": "steady"
+    },
+    "RAPESEED AND MUSTARD AREA (1000 ha)": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Rapeseed/mustard is a rabi crop in diverse zones; ambiguous link to rice yield.",
+      "regime": "steady"
+    },
+    "RAPESEED AND MUSTARD PRODUCTION (1000 tons)": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Ambiguous link; abstain.",
+      "regime": "steady"
+    },
+    "RAPESEED AND MUSTARD YIELD (Kg per ha)": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Ambiguous link; abstain.",
+      "regime": "steady"
+    },
+    "SAFFLOWER AREA (1000 ha)": {
+      "confidence": 0.25,
+      "direction": -1,
+      "rationale": "Safflower is a dryland crop; large area signals drier conditions less suited to rice.",
+      "regime": "decelerating"
+    },
+    "SAFFLOWER PRODUCTION (1000 tons)": {
+      "confidence": 0.25,
+      "direction": -1,
+      "rationale": "Same reasoning as safflower area.",
+      "regime": "decelerating"
+    },
+    "SAFFLOWER YIELD (Kg per ha)": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Ambiguous link; abstain.",
+      "regime": "steady"
+    },
+    "SESAMUM AREA (1000 ha)": {
+      "confidence": 0.25,
+      "direction": -1,
+      "rationale": "Sesamum is a dryland crop; large area weakly signals drier conditions.",
+      "regime": "decelerating"
+    },
+    "SESAMUM PRODUCTION (1000 tons)": {
+      "confidence": 0.25,
+      "direction": -1,
+      "rationale": "Same reasoning as sesamum area.",
+      "regime": "decelerating"
+    },
+    "SESAMUM YIELD (Kg per ha)": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Ambiguous link; abstain.",
+      "regime": "steady"
+    },
+    "SORGHUM AREA (1000 ha)": {
+      "confidence": 0.3,
+      "direction": -1,
+      "rationale": "Large sorghum area indicates dryland districts where rice yields tend to be lower.",
+      "regime": "decelerating"
+    },
+    "SORGHUM PRODUCTION (1000 tons)": {
+      "confidence": 0.3,
+      "direction": -1,
+      "rationale": "Same reasoning as sorghum area.",
+      "regime": "decelerating"
+    },
+    "SORGHUM YIELD (Kg per ha)": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Ambiguous relationship with rice yield; abstain.",
+      "regime": "steady"
+    },
+    "SOYABEAN AREA (1000 ha)": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Soyabean is grown in central India in diverse conditions; ambiguous link to rice yield.",
+      "regime": "steady"
+    },
+    "SOYABEAN PRODUCTION (1000 tons)": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Ambiguous link; abstain.",
+      "regime": "steady"
+    },
+    "SOYABEAN YIELD (Kg per ha)": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Ambiguous link; abstain.",
+      "regime": "steady"
+    },
+    "SUGARCANE AREA (1000 ha)": {
+      "confidence": 0.4,
+      "direction": 1,
+      "rationale": "Sugarcane requires high water availability; large sugarcane area signals irrigated, water-rich districts that also support higher rice yields.",
+      "regime": "decelerating"
+    },
+    "SUGARCANE PRODUCTION (1000 tons)": {
+      "confidence": 0.4,
+      "direction": 1,
+      "rationale": "Same reasoning as sugarcane area; irrigation infrastructure benefits rice too.",
+      "regime": "decelerating"
+    },
+    "SUGARCANE YIELD (Kg per ha)": {
+      "confidence": 0.35,
+      "direction": 1,
+      "rationale": "Higher sugarcane yield signals good irrigation and input use, weakly associated with higher rice yield.",
+      "regime": "decelerating"
+    },
+    "SUNFLOWER AREA (1000 ha)": {
+      "confidence": 0.25,
+      "direction": -1,
+      "rationale": "Sunflower is a dryland/semi-arid crop; large area weakly signals conditions less favorable for rice.",
+      "regime": "decelerating"
+    },
+    "SUNFLOWER PRODUCTION (1000 tons)": {
+      "confidence": 0.25,
+      "direction": -1,
+      "rationale": "Same reasoning as sunflower area.",
+      "regime": "decelerating"
+    },
+    "SUNFLOWER YIELD (Kg per ha)": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Ambiguous link; abstain.",
+      "regime": "steady"
+    },
+    "VEGETABLES AREA (1000 ha)": {
+      "confidence": 0.3,
+      "direction": 1,
+      "rationale": "Vegetable cultivation signals irrigated, intensively farmed districts that may also achieve higher rice yields.",
+      "regime": "decelerating"
+    },
+    "WHEAT AREA (1000 ha)": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Wheat area competes with rice for land in some regions but the relationship is indirect and confounded by geography; no clear directional prior.",
+      "regime": "steady"
+    },
+    "WHEAT PRODUCTION (1000 tons)": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Wheat production reflects agro-climatic conditions that may correlate with rice productivity, but the relationship is ambiguous.",
+      "regime": "steady"
+    },
+    "WHEAT YIELD (Kg per ha)": {
+      "confidence": 0.4,
+      "direction": 1,
+      "rationale": "Higher wheat yield signals better agro-climatic conditions and farming practices, which may weakly lift rice yield too, but effect likely saturates.",
+      "regime": "decelerating"
+    }
+  },
+  "meta": {
+    "elicited_utc": "2026-07-26T09:57:13+00:00",
+    "model": "global.anthropic.claude-sonnet-4-6",
+    "prompt_version": "v3-names-only",
+    "provider": "aws_bedrock",
+    "saw_target_values": false,
+    "source": "kaggle_column_names"
+  },
+  "target": {
+    "lower": 0.0,
+    "rationale": "Rice yield is a physically non-negative quantity (kg per ha cannot be negative), but has no fixed upper bound by definition.",
+    "support": "lower",
+    "upper": null
+  }
+}

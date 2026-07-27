@@ -1,0 +1,80 @@
+{
+  "dataset_key": "kc_house",
+  "dataset_label": "King County House Sales",
+  "feature_rules": {
+    "bathrooms": {
+      "confidence": 0.7,
+      "direction": 1,
+      "rationale": "More bathrooms generally increases price, but marginal value diminishes at very high counts; beyond 8 bathrooms the market is extremely thin and gains level off.",
+      "regime": "decelerating"
+    },
+    "floors": {
+      "confidence": 0.55,
+      "direction": 1,
+      "rationale": "Additional floors add living space and some premium, but beyond 3.5 floors in a residential context the gains are modest and the market is very thin.",
+      "regime": "decelerating"
+    },
+    "lat": {
+      "confidence": 0.55,
+      "direction": 1,
+      "rationale": "Within King County, higher latitudes (north) tend toward higher-value areas, but at the extreme northern edge of the county the relationship may reverse as locations become more rural/remote.",
+      "regime": "turning"
+    },
+    "long": {
+      "confidence": 0.3,
+      "direction": 0,
+      "rationale": "Longitude within King County reflects east-west position; the relationship with price is non-monotonic (urban Seattle vs. eastside suburbs vs. rural east), making extrapolation beyond the observed range unreliable.",
+      "regime": "steady"
+    },
+    "sqft_above": {
+      "confidence": 0.7,
+      "direction": 1,
+      "rationale": "Above-ground square footage is highly valued; at the extreme high end it signals luxury properties where price scales steeply.",
+      "regime": "accelerating"
+    },
+    "sqft_basement": {
+      "confidence": 0.6,
+      "direction": 1,
+      "rationale": "Basement space adds value but is generally valued less per sqft than above-ground space; marginal gains diminish at very large basement sizes.",
+      "regime": "decelerating"
+    },
+    "sqft_living": {
+      "confidence": 0.75,
+      "direction": 1,
+      "rationale": "Living area is a primary price driver; at the extreme high end (luxury/estate homes) price tends to accelerate with size as buyers are in a premium segment.",
+      "regime": "accelerating"
+    },
+    "sqft_living15": {
+      "confidence": 0.65,
+      "direction": 1,
+      "rationale": "Neighborhood average living size is a positive signal for price (neighborhood quality proxy), but the effect levels off at very high values as the marginal neighborhood premium diminishes.",
+      "regime": "decelerating"
+    },
+    "sqft_lot": {
+      "confidence": 0.6,
+      "direction": 1,
+      "rationale": "Larger lots add value but with diminishing returns; very large lots in King County are often rural/agricultural and the marginal price per sqft falls sharply.",
+      "regime": "decelerating"
+    },
+    "sqft_lot15": {
+      "confidence": 0.5,
+      "direction": 1,
+      "rationale": "Larger neighborhood lot sizes suggest more spacious/suburban areas which can command a premium, but at extreme values it may indicate rural areas where prices plateau or decline.",
+      "regime": "decelerating"
+    }
+  },
+  "meta": {
+    "elicited_utc": "2026-07-26T09:51:46+00:00",
+    "model": "global.anthropic.claude-sonnet-4-6",
+    "prompt_version": "v3-names-only",
+    "provider": "aws_bedrock",
+    "saw_target_values": false,
+    "source": "kaggle_column_names"
+  },
+  "target": {
+    "lower": 0.0,
+    "rationale": "House price is a non-negative monetary amount by definition; no fixed upper bound exists.",
+    "support": "lower",
+    "upper": null
+  }
+}

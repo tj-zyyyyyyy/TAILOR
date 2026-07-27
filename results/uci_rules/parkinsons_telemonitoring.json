@@ -1,0 +1,122 @@
+{
+  "dataset_key": "parkinsons_telemonitoring",
+  "dataset_label": "Parkinsons Telemonitoring",
+  "feature_rules": {
+    "DFA": {
+      "confidence": 0.3,
+      "direction": 0,
+      "rationale": "DFA (fractal scaling exponent) has a complex, non-monotonic relationship with PD severity; direction is uncertain beyond the observed range, so abstaining.",
+      "regime": "steady"
+    },
+    "HNR": {
+      "confidence": 0.6,
+      "direction": -1,
+      "rationale": "Higher harmonics-to-noise ratio indicates cleaner, less dysphonic voice, associated with milder PD. As HNR increases beyond its range, UPDRS should decrease, but the effect decelerates as voice quality approaches normal.",
+      "regime": "decelerating"
+    },
+    "Jitter(%)": {
+      "confidence": 0.6,
+      "direction": 1,
+      "rationale": "Higher jitter reflects greater vocal instability associated with more severe PD, so UPDRS tends to increase. At extreme jitter values the relationship likely saturates.",
+      "regime": "decelerating"
+    },
+    "Jitter(Abs)": {
+      "confidence": 0.55,
+      "direction": 1,
+      "rationale": "Absolute jitter is correlated with vocal dysfunction; higher values suggest worse disease. Saturation expected at extremes.",
+      "regime": "decelerating"
+    },
+    "Jitter:DDP": {
+      "confidence": 0.55,
+      "direction": 1,
+      "rationale": "DDP jitter (3x RAP) follows the same pattern as other jitter measures; positive association with UPDRS, likely saturating.",
+      "regime": "decelerating"
+    },
+    "Jitter:PPQ5": {
+      "confidence": 0.55,
+      "direction": 1,
+      "rationale": "PPQ5 jitter is another frequency variation measure; similar reasoning to other jitter features \u2014 positive association with UPDRS, decelerating at extremes.",
+      "regime": "decelerating"
+    },
+    "Jitter:RAP": {
+      "confidence": 0.55,
+      "direction": 1,
+      "rationale": "RAP jitter measures short-term frequency variation; higher values associate with worse PD symptoms, with likely saturation at extremes.",
+      "regime": "decelerating"
+    },
+    "NHR": {
+      "confidence": 0.6,
+      "direction": 1,
+      "rationale": "Higher noise-to-harmonics ratio indicates more dysphonia, associated with worse PD. Positive association with UPDRS, decelerating at very high NHR.",
+      "regime": "decelerating"
+    },
+    "PPE": {
+      "confidence": 0.6,
+      "direction": 1,
+      "rationale": "Higher PPE (pitch period entropy) reflects greater fundamental frequency irregularity, associated with worse PD. Positive association with UPDRS, decelerating as PPE approaches its theoretical maximum near 1.",
+      "regime": "decelerating"
+    },
+    "RPDE": {
+      "confidence": 0.6,
+      "direction": 1,
+      "rationale": "Higher RPDE (nonlinear complexity) is associated with more irregular vocal dynamics and worse PD. Positive association with UPDRS; RPDE is bounded near 1 so the relationship must decelerate.",
+      "regime": "decelerating"
+    },
+    "Shimmer": {
+      "confidence": 0.6,
+      "direction": 1,
+      "rationale": "Higher shimmer (amplitude variation) is associated with more severe vocal impairment and higher UPDRS. Relationship likely decelerates at very high shimmer values.",
+      "regime": "decelerating"
+    },
+    "Shimmer(dB)": {
+      "confidence": 0.6,
+      "direction": 1,
+      "rationale": "dB shimmer mirrors percentage shimmer in reflecting amplitude instability; positive association with UPDRS, decelerating at extremes.",
+      "regime": "decelerating"
+    },
+    "Shimmer:APQ11": {
+      "confidence": 0.55,
+      "direction": 1,
+      "rationale": "APQ11 shimmer over a longer window; positive association with UPDRS, decelerating at extremes.",
+      "regime": "decelerating"
+    },
+    "Shimmer:APQ3": {
+      "confidence": 0.55,
+      "direction": 1,
+      "rationale": "APQ3 shimmer measures short-term amplitude perturbation; higher values associate with worse PD, with saturation expected.",
+      "regime": "decelerating"
+    },
+    "Shimmer:APQ5": {
+      "confidence": 0.55,
+      "direction": 1,
+      "rationale": "APQ5 shimmer is similar to APQ3 but over a slightly longer window; same positive association with UPDRS.",
+      "regime": "decelerating"
+    },
+    "Shimmer:DDA": {
+      "confidence": 0.55,
+      "direction": 1,
+      "rationale": "DDA shimmer (3x APQ3) follows the same pattern; positive association with UPDRS, likely saturating.",
+      "regime": "decelerating"
+    },
+    "test_time": {
+      "confidence": 0.65,
+      "direction": 1,
+      "rationale": "As time since recruitment increases, Parkinson's disease tends to progress, raising UPDRS scores. However, the trial is 6 months and progression in early-stage PD is gradual, so the rate of increase likely decelerates or plateaus beyond the observed range.",
+      "regime": "decelerating"
+    }
+  },
+  "meta": {
+    "elicited_utc": "2026-07-26T09:57:27+00:00",
+    "model": "global.anthropic.claude-sonnet-4-6",
+    "prompt_version": "v3",
+    "provider": "aws_bedrock",
+    "saw_target_values": false,
+    "source": "uci_metadata"
+  },
+  "target": {
+    "lower": 0.0,
+    "rationale": "UPDRS (Unified Parkinson's Disease Rating Scale) total score is a non-negative clinical rating scale with a defined lower bound of 0. The upper end (theoretically ~176 for total UPDRS) is a scale maximum but not an operative limit in early-stage patients, so only the lower bound is declared.",
+    "support": "lower",
+    "upper": null
+  }
+}

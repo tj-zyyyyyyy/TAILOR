@@ -1,0 +1,93 @@
+{
+  "dataset_key": "electrical_grid_stability",
+  "dataset_label": "Electrical Grid Stability",
+  "feature_rules": {
+    "g1": {
+      "confidence": 0.6,
+      "direction": -1,
+      "rationale": "g1 is the droop/gain parameter for node 1. Higher gain generally improves the grid's ability to respond to frequency deviations, improving stability (decreasing stab if stab measures instability), with diminishing returns as gain becomes very large.",
+      "regime": "decelerating"
+    },
+    "g2": {
+      "confidence": 0.6,
+      "direction": -1,
+      "rationale": "Same reasoning as g1; higher gain improves stability with diminishing returns.",
+      "regime": "decelerating"
+    },
+    "g3": {
+      "confidence": 0.6,
+      "direction": -1,
+      "rationale": "Same reasoning as g1 and g2.",
+      "regime": "decelerating"
+    },
+    "g4": {
+      "confidence": 0.6,
+      "direction": -1,
+      "rationale": "Same reasoning as g1-g3; higher gain improves stability with diminishing returns.",
+      "regime": "decelerating"
+    },
+    "p1": {
+      "confidence": 0.55,
+      "direction": 1,
+      "rationale": "p1 is the power produced by node 1 (positive, producer). Increasing production beyond the observed range increases the power imbalance in the grid, generally worsening stability in a roughly steady manner.",
+      "regime": "steady"
+    },
+    "p2": {
+      "confidence": 0.3,
+      "direction": 0,
+      "rationale": "p2 is a consumer (negative values). Its observed range ends near -0.5; extrapolating toward zero (less consumption) or further negative is outside observed range. The direction of effect on stab is ambiguous without more context.",
+      "regime": "steady"
+    },
+    "p3": {
+      "confidence": 0.3,
+      "direction": 0,
+      "rationale": "Same reasoning as p2; consumer node with ambiguous extrapolation direction.",
+      "regime": "steady"
+    },
+    "p4": {
+      "confidence": 0.3,
+      "direction": 0,
+      "rationale": "Same reasoning as p2 and p3; consumer node with ambiguous extrapolation direction.",
+      "regime": "steady"
+    },
+    "tau1": {
+      "confidence": 0.55,
+      "direction": 1,
+      "rationale": "tau1 is the first producer's response time; longer response times initially push the stability metric upward, but beyond the observed range the relationship turns as extreme lags move the system into a qualitatively different response regime.",
+      "regime": "turning"
+    },
+    "tau2": {
+      "confidence": 0.5,
+      "direction": 1,
+      "rationale": "Similar to tau1; larger response time for node 2 tends to reduce stability margin, with diminishing marginal effect at large values.",
+      "regime": "decelerating"
+    },
+    "tau3": {
+      "confidence": 0.5,
+      "direction": 1,
+      "rationale": "Similar to tau1 and tau2; larger tau3 tends to reduce stability margin with a leveling-off effect.",
+      "regime": "decelerating"
+    },
+    "tau4": {
+      "confidence": 0.5,
+      "direction": -1,
+      "rationale": "tau4 is the fourth node's response time; beyond the observed range longer response times lower the stability metric at a roughly constant rate.",
+      "regime": "steady"
+    }
+  },
+  "meta": {
+    "elicited_utc": "2026-07-26T09:59:27+00:00",
+    "model": "global.anthropic.claude-sonnet-4-6",
+    "prompt_version": "v3",
+    "provider": "aws_bedrock",
+    "saw_target_values": false,
+    "source": "uci_metadata",
+    "variant": "identity"
+  },
+  "target": {
+    "lower": null,
+    "rationale": "identity-transform ablation",
+    "support": "real",
+    "upper": null
+  }
+}

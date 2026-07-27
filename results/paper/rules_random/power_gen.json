@@ -1,0 +1,712 @@
+{
+  "dataset_key": "power_gen",
+  "dataset_label": "Power Plant Generator Output",
+  "feature_rules": {
+    "1CORNER BURNER TILTING DRIVE  FB(deg)": {
+      "confidence": 1.0,
+      "direction": 1,
+      "rationale": "random control",
+      "regime": "turning"
+    },
+    "1RY RHTR O/L TEMP 1": {
+      "confidence": 1.0,
+      "direction": -1,
+      "rationale": "random control",
+      "regime": "accelerating"
+    },
+    "1RY RHTR O/L TEMP 2": {
+      "confidence": 1.0,
+      "direction": -1,
+      "rationale": "random control",
+      "regime": "steady"
+    },
+    "1RY SH DSH FW FLOW": {
+      "confidence": 1.0,
+      "direction": 1,
+      "rationale": "random control",
+      "regime": "turning"
+    },
+    "2CORNER BURNER TILTING DRIVE FB(deg)": {
+      "confidence": 1.0,
+      "direction": -1,
+      "rationale": "random control",
+      "regime": "steady"
+    },
+    "2RY RH-A I/L STM TEMP": {
+      "confidence": 1.0,
+      "direction": -1,
+      "rationale": "random control",
+      "regime": "accelerating"
+    },
+    "2RY RH-A O/L TEMP": {
+      "confidence": 1.0,
+      "direction": -1,
+      "rationale": "random control",
+      "regime": "decelerating"
+    },
+    "2RY RH-B I/L STM TEMP": {
+      "confidence": 1.0,
+      "direction": -1,
+      "rationale": "random control",
+      "regime": "turning"
+    },
+    "2RY RH-B O/L TEMP": {
+      "confidence": 1.0,
+      "direction": -1,
+      "rationale": "random control",
+      "regime": "turning"
+    },
+    "2RY SH A I/L STM TEMP": {
+      "confidence": 1.0,
+      "direction": -1,
+      "rationale": "random control",
+      "regime": "accelerating"
+    },
+    "2RY SH A O/L TEMP": {
+      "confidence": 1.0,
+      "direction": 1,
+      "rationale": "random control",
+      "regime": "decelerating"
+    },
+    "2RY SH B I/L STM TEMP": {
+      "confidence": 1.0,
+      "direction": -1,
+      "rationale": "random control",
+      "regime": "accelerating"
+    },
+    "2RY SH B O/L TEMP": {
+      "confidence": 1.0,
+      "direction": 1,
+      "rationale": "random control",
+      "regime": "accelerating"
+    },
+    "2RY SH DSH FW FLOW": {
+      "confidence": 1.0,
+      "direction": -1,
+      "rationale": "random control",
+      "regime": "steady"
+    },
+    "3CORNER BURNER TILTING DRIVE FB(deg)": {
+      "confidence": 1.0,
+      "direction": -1,
+      "rationale": "random control",
+      "regime": "decelerating"
+    },
+    "3RY SH A I/L TEMP": {
+      "confidence": 1.0,
+      "direction": -1,
+      "rationale": "random control",
+      "regime": "decelerating"
+    },
+    "3RY SH B I/L TEMP": {
+      "confidence": 1.0,
+      "direction": -1,
+      "rationale": "random control",
+      "regime": "decelerating"
+    },
+    "4CORNER BURNER TILTING DRIVE FB(deg)": {
+      "confidence": 1.0,
+      "direction": -1,
+      "rationale": "random control",
+      "regime": "decelerating"
+    },
+    "5CORNER BURNER TILTING DRIVE FB(deg)": {
+      "confidence": 1.0,
+      "direction": 1,
+      "rationale": "random control",
+      "regime": "decelerating"
+    },
+    "6CORNER BURNER TILTING DRIVE FB(deg)": {
+      "confidence": 1.0,
+      "direction": 1,
+      "rationale": "random control",
+      "regime": "turning"
+    },
+    "7CORNER BURNER TILTING DRIVE FB(deg)": {
+      "confidence": 1.0,
+      "direction": -1,
+      "rationale": "random control",
+      "regime": "accelerating"
+    },
+    "8CORNER BURNER TILTING DRIVE FB(deg)": {
+      "confidence": 1.0,
+      "direction": -1,
+      "rationale": "random control",
+      "regime": "turning"
+    },
+    "AA (L) CRNR 1 AA DMPR  FB": {
+      "confidence": 1.0,
+      "direction": -1,
+      "rationale": "random control",
+      "regime": "steady"
+    },
+    "AA (L) CRNR 2 AA DMPR  FB": {
+      "confidence": 1.0,
+      "direction": 1,
+      "rationale": "random control",
+      "regime": "steady"
+    },
+    "AA (L) CRNR 3 AA DMPR FB": {
+      "confidence": 1.0,
+      "direction": -1,
+      "rationale": "random control",
+      "regime": "steady"
+    },
+    "AA (L) CRNR 4 AA DMPR FB": {
+      "confidence": 1.0,
+      "direction": 1,
+      "rationale": "random control",
+      "regime": "steady"
+    },
+    "AA (L) CRNR 5 AA DMPR FB": {
+      "confidence": 1.0,
+      "direction": -1,
+      "rationale": "random control",
+      "regime": "steady"
+    },
+    "AA (L) CRNR 6 AA DMPR FB": {
+      "confidence": 1.0,
+      "direction": -1,
+      "rationale": "random control",
+      "regime": "steady"
+    },
+    "AA (L) CRNR 7 AA DMPR FB": {
+      "confidence": 1.0,
+      "direction": -1,
+      "rationale": "random control",
+      "regime": "turning"
+    },
+    "AA (L) CRNR 8 AA DMPR FB": {
+      "confidence": 1.0,
+      "direction": 1,
+      "rationale": "random control",
+      "regime": "turning"
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS": {
+      "confidence": 1.0,
+      "direction": -1,
+      "rationale": "random control",
+      "regime": "decelerating"
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.1": {
+      "confidence": 1.0,
+      "direction": -1,
+      "rationale": "random control",
+      "regime": "decelerating"
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.10": {
+      "confidence": 1.0,
+      "direction": -1,
+      "rationale": "random control",
+      "regime": "decelerating"
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.11": {
+      "confidence": 1.0,
+      "direction": -1,
+      "rationale": "random control",
+      "regime": "decelerating"
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.12": {
+      "confidence": 1.0,
+      "direction": 1,
+      "rationale": "random control",
+      "regime": "turning"
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.13": {
+      "confidence": 1.0,
+      "direction": -1,
+      "rationale": "random control",
+      "regime": "turning"
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.14": {
+      "confidence": 1.0,
+      "direction": -1,
+      "rationale": "random control",
+      "regime": "decelerating"
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.15": {
+      "confidence": 1.0,
+      "direction": 1,
+      "rationale": "random control",
+      "regime": "accelerating"
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.16": {
+      "confidence": 1.0,
+      "direction": 1,
+      "rationale": "random control",
+      "regime": "accelerating"
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.17": {
+      "confidence": 1.0,
+      "direction": -1,
+      "rationale": "random control",
+      "regime": "accelerating"
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.18": {
+      "confidence": 1.0,
+      "direction": -1,
+      "rationale": "random control",
+      "regime": "accelerating"
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.19": {
+      "confidence": 1.0,
+      "direction": -1,
+      "rationale": "random control",
+      "regime": "accelerating"
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.2": {
+      "confidence": 1.0,
+      "direction": 1,
+      "rationale": "random control",
+      "regime": "decelerating"
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.20": {
+      "confidence": 1.0,
+      "direction": 1,
+      "rationale": "random control",
+      "regime": "turning"
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.21": {
+      "confidence": 1.0,
+      "direction": -1,
+      "rationale": "random control",
+      "regime": "decelerating"
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.22": {
+      "confidence": 1.0,
+      "direction": 1,
+      "rationale": "random control",
+      "regime": "turning"
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.23": {
+      "confidence": 1.0,
+      "direction": 1,
+      "rationale": "random control",
+      "regime": "accelerating"
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.24": {
+      "confidence": 1.0,
+      "direction": 1,
+      "rationale": "random control",
+      "regime": "steady"
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.25": {
+      "confidence": 1.0,
+      "direction": 1,
+      "rationale": "random control",
+      "regime": "turning"
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.26": {
+      "confidence": 1.0,
+      "direction": -1,
+      "rationale": "random control",
+      "regime": "accelerating"
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.27": {
+      "confidence": 1.0,
+      "direction": -1,
+      "rationale": "random control",
+      "regime": "accelerating"
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.28": {
+      "confidence": 1.0,
+      "direction": 1,
+      "rationale": "random control",
+      "regime": "turning"
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.29": {
+      "confidence": 1.0,
+      "direction": 1,
+      "rationale": "random control",
+      "regime": "accelerating"
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.3": {
+      "confidence": 1.0,
+      "direction": 1,
+      "rationale": "random control",
+      "regime": "decelerating"
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.30": {
+      "confidence": 1.0,
+      "direction": 1,
+      "rationale": "random control",
+      "regime": "steady"
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.31": {
+      "confidence": 1.0,
+      "direction": -1,
+      "rationale": "random control",
+      "regime": "decelerating"
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.32": {
+      "confidence": 1.0,
+      "direction": 1,
+      "rationale": "random control",
+      "regime": "decelerating"
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.33": {
+      "confidence": 1.0,
+      "direction": -1,
+      "rationale": "random control",
+      "regime": "accelerating"
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.34": {
+      "confidence": 1.0,
+      "direction": -1,
+      "rationale": "random control",
+      "regime": "steady"
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.35": {
+      "confidence": 1.0,
+      "direction": -1,
+      "rationale": "random control",
+      "regime": "steady"
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.36": {
+      "confidence": 1.0,
+      "direction": -1,
+      "rationale": "random control",
+      "regime": "decelerating"
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.37": {
+      "confidence": 1.0,
+      "direction": -1,
+      "rationale": "random control",
+      "regime": "turning"
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.38": {
+      "confidence": 1.0,
+      "direction": -1,
+      "rationale": "random control",
+      "regime": "turning"
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.39": {
+      "confidence": 1.0,
+      "direction": -1,
+      "rationale": "random control",
+      "regime": "turning"
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.4": {
+      "confidence": 1.0,
+      "direction": 1,
+      "rationale": "random control",
+      "regime": "turning"
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.40": {
+      "confidence": 1.0,
+      "direction": 1,
+      "rationale": "random control",
+      "regime": "accelerating"
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.41": {
+      "confidence": 1.0,
+      "direction": 1,
+      "rationale": "random control",
+      "regime": "decelerating"
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.42": {
+      "confidence": 1.0,
+      "direction": -1,
+      "rationale": "random control",
+      "regime": "steady"
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.43": {
+      "confidence": 1.0,
+      "direction": -1,
+      "rationale": "random control",
+      "regime": "turning"
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.44": {
+      "confidence": 1.0,
+      "direction": 1,
+      "rationale": "random control",
+      "regime": "steady"
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.45": {
+      "confidence": 1.0,
+      "direction": 1,
+      "rationale": "random control",
+      "regime": "accelerating"
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.46": {
+      "confidence": 1.0,
+      "direction": -1,
+      "rationale": "random control",
+      "regime": "turning"
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.47": {
+      "confidence": 1.0,
+      "direction": 1,
+      "rationale": "random control",
+      "regime": "accelerating"
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.5": {
+      "confidence": 1.0,
+      "direction": -1,
+      "rationale": "random control",
+      "regime": "steady"
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.6": {
+      "confidence": 1.0,
+      "direction": 1,
+      "rationale": "random control",
+      "regime": "turning"
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.7": {
+      "confidence": 1.0,
+      "direction": 1,
+      "rationale": "random control",
+      "regime": "turning"
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.8": {
+      "confidence": 1.0,
+      "direction": -1,
+      "rationale": "random control",
+      "regime": "turning"
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.9": {
+      "confidence": 1.0,
+      "direction": 1,
+      "rationale": "random control",
+      "regime": "accelerating"
+    },
+    "FURNACE DRAFT PRESS": {
+      "confidence": 1.0,
+      "direction": 1,
+      "rationale": "random control",
+      "regime": "decelerating"
+    },
+    "HFO BNR CD CRNR 1 CNTRL DMPR POS": {
+      "confidence": 1.0,
+      "direction": -1,
+      "rationale": "random control",
+      "regime": "turning"
+    },
+    "HFO BNR CD CRNR 2 CNTRL DMPR POS": {
+      "confidence": 1.0,
+      "direction": -1,
+      "rationale": "random control",
+      "regime": "decelerating"
+    },
+    "HFO BNR CD CRNR 3 DMPR POS": {
+      "confidence": 1.0,
+      "direction": -1,
+      "rationale": "random control",
+      "regime": "steady"
+    },
+    "HFO BNR CD CRNR 4 CNTRL DMPR POS": {
+      "confidence": 1.0,
+      "direction": 1,
+      "rationale": "random control",
+      "regime": "steady"
+    },
+    "HFO BNR CD CRNR 5 CNTRL DMPR POS": {
+      "confidence": 1.0,
+      "direction": -1,
+      "rationale": "random control",
+      "regime": "steady"
+    },
+    "HFO BNR CD CRNR 6 CNTRL DMPR POS": {
+      "confidence": 1.0,
+      "direction": 1,
+      "rationale": "random control",
+      "regime": "decelerating"
+    },
+    "HFO BNR CD CRNR 7 CNTRL DMPR POS": {
+      "confidence": 1.0,
+      "direction": 1,
+      "rationale": "random control",
+      "regime": "decelerating"
+    },
+    "HFO BNR CD CRNR 8 CNTRL DMPR POS": {
+      "confidence": 1.0,
+      "direction": -1,
+      "rationale": "random control",
+      "regime": "steady"
+    },
+    "HFO BNR EF CRNR 1CNTRL DMPR POS": {
+      "confidence": 1.0,
+      "direction": 1,
+      "rationale": "random control",
+      "regime": "decelerating"
+    },
+    "HFO BNR EF CRNR 2 CNTRL DMPR POS": {
+      "confidence": 1.0,
+      "direction": 1,
+      "rationale": "random control",
+      "regime": "steady"
+    },
+    "HFO BNR EF CRNR 4 CNTRL DMPR POS": {
+      "confidence": 1.0,
+      "direction": -1,
+      "rationale": "random control",
+      "regime": "accelerating"
+    },
+    "HFO BNR EF CRNR 5 CNTRL DMPR POS": {
+      "confidence": 1.0,
+      "direction": -1,
+      "rationale": "random control",
+      "regime": "steady"
+    },
+    "HFO BNR EF CRNR 6 CNTRL DMPR POS": {
+      "confidence": 1.0,
+      "direction": -1,
+      "rationale": "random control",
+      "regime": "decelerating"
+    },
+    "HFO BNR EF CRNR 6 CNTRL DMPR POS.1": {
+      "confidence": 1.0,
+      "direction": -1,
+      "rationale": "random control",
+      "regime": "turning"
+    },
+    "HFO BNR EF CRNR 7 CNTRL DMPR POS": {
+      "confidence": 1.0,
+      "direction": -1,
+      "rationale": "random control",
+      "regime": "steady"
+    },
+    "HFO BNR EF CRNR 8 CNTRL DMPR POS": {
+      "confidence": 1.0,
+      "direction": 1,
+      "rationale": "random control",
+      "regime": "decelerating"
+    },
+    "HFO/LDO BNR AB CRNR 1 DMPR POS": {
+      "confidence": 1.0,
+      "direction": -1,
+      "rationale": "random control",
+      "regime": "decelerating"
+    },
+    "HFO/LDO BNR AB CRNR 2 CNTRL DMPR POS": {
+      "confidence": 1.0,
+      "direction": -1,
+      "rationale": "random control",
+      "regime": "decelerating"
+    },
+    "HFO/LDO BNR AB CRNR 3 DMPR POS": {
+      "confidence": 1.0,
+      "direction": -1,
+      "rationale": "random control",
+      "regime": "decelerating"
+    },
+    "HFO/LDO BNR AB CRNR 4 CNTRL DMPR POS": {
+      "confidence": 1.0,
+      "direction": 1,
+      "rationale": "random control",
+      "regime": "steady"
+    },
+    "HFO/LDO BNR AB CRNR 5 CNTRL DMPR POS": {
+      "confidence": 1.0,
+      "direction": -1,
+      "rationale": "random control",
+      "regime": "accelerating"
+    },
+    "HFO/LDO BNR AB CRNR 6 CNTRL DMPR POS": {
+      "confidence": 1.0,
+      "direction": -1,
+      "rationale": "random control",
+      "regime": "turning"
+    },
+    "HFO/LDO BNR AB CRNR 7 CNTRL DMPR POS": {
+      "confidence": 1.0,
+      "direction": 1,
+      "rationale": "random control",
+      "regime": "decelerating"
+    },
+    "HFO/LDO BNR AB CRNR 8 CNTRL DMPR POS": {
+      "confidence": 1.0,
+      "direction": 1,
+      "rationale": "random control",
+      "regime": "accelerating"
+    },
+    "MS LINE A TEMP": {
+      "confidence": 1.0,
+      "direction": -1,
+      "rationale": "random control",
+      "regime": "accelerating"
+    },
+    "MS LINE B TEMP": {
+      "confidence": 1.0,
+      "direction": -1,
+      "rationale": "random control",
+      "regime": "accelerating"
+    },
+    "RH DSH FW FLOW": {
+      "confidence": 1.0,
+      "direction": 1,
+      "rationale": "random control",
+      "regime": "turning"
+    },
+    "RH ECO O/L FLUE GAS DMPR": {
+      "confidence": 1.0,
+      "direction": 1,
+      "rationale": "random control",
+      "regime": "turning"
+    },
+    "SH ECO O/L FLUE GAS DMPR": {
+      "confidence": 1.0,
+      "direction": -1,
+      "rationale": "random control",
+      "regime": "turning"
+    },
+    "TOTAL AIR FLOW(t/h)": {
+      "confidence": 1.0,
+      "direction": -1,
+      "rationale": "random control",
+      "regime": "steady"
+    },
+    "TOTAL COAL FLOW BEF CAL CORR": {
+      "confidence": 1.0,
+      "direction": 1,
+      "rationale": "random control",
+      "regime": "turning"
+    },
+    "WIND BOX and FURNACE DP 1": {
+      "confidence": 1.0,
+      "direction": -1,
+      "rationale": "random control",
+      "regime": "accelerating"
+    },
+    "WIND BOX and FURNACE DP 2": {
+      "confidence": 1.0,
+      "direction": -1,
+      "rationale": "random control",
+      "regime": "decelerating"
+    },
+    "WTR FUEL RATIO": {
+      "confidence": 1.0,
+      "direction": -1,
+      "rationale": "random control",
+      "regime": "turning"
+    },
+    "WW O/L LFT TEMP": {
+      "confidence": 1.0,
+      "direction": -1,
+      "rationale": "random control",
+      "regime": "accelerating"
+    },
+    "WW O/L RHT TEMP": {
+      "confidence": 1.0,
+      "direction": -1,
+      "rationale": "random control",
+      "regime": "steady"
+    }
+  },
+  "meta": {
+    "elicited_utc": "2026-07-26T09:55:17+00:00",
+    "model": "global.anthropic.claude-sonnet-4-6",
+    "prompt_version": "v3-names-only",
+    "provider": "aws_bedrock",
+    "saw_target_values": false,
+    "seed": 42,
+    "source": "kaggle_column_names",
+    "variant": "random"
+  },
+  "target": {
+    "lower": 0.0,
+    "rationale": "Generator MW output is a physical power quantity that cannot be negative; it has a hard lower bound at zero. The upper bound depends on plant design and is not a fixed definitional limit.",
+    "support": "lower",
+    "upper": null
+  }
+}

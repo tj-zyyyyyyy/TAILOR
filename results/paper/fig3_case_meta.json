@@ -1,0 +1,182 @@
+{
+  "win": {
+    "dataset": "insurance_usa",
+    "source_fold": 4,
+    "mechanism_only": true,
+    "shown_window_outcome": "win",
+    "shown_window_definition": {
+      "lower": "tau_ood",
+      "upper": "max(tau_ood + 3 * retained_scale, max_synthetic_route)",
+      "route_upper_value": 5.745245397912444,
+      "n_held_out_ood": 25
+    },
+    "route": "risk_score",
+    "n_features": 3,
+    "n_fold_ood": 25,
+    "ice_design": "anchor_aligned_routing_only",
+    "n_ice_seeds": 20,
+    "n_synthetic": 388,
+    "n_unique_synthetic_x": 388,
+    "n_unique_synthetic_y": 388,
+    "cause": "inject",
+    "prior": {
+      "direction": 1,
+      "regime": "accelerating",
+      "confidence": 0.75,
+      "support": "lower"
+    },
+    "slope_evidence": {
+      "global": {
+        "link_scale": 0.22852135654110778,
+        "target_direction": 0.22852135654110778
+      },
+      "threshold": {
+        "link_scale": 0.28432499669919364,
+        "target_direction": 0.28432499669919364
+      }
+    },
+    "shown_window_ratios": {
+      "LightGBM": 1.0,
+      "TAILOR": 0.8676935276243158,
+      "Ridge corr.": 2.3267985200180896,
+      "Linear-tree corr.": 0.8963543691048589,
+      "Polynomial corr.": 1.2986428907567789,
+      "MLP corr.": 1.058909701236201
+    },
+    "visual_qa": {
+      "n_border_seeds": 97,
+      "n_shown_routing_only_ice_paths_per_model": 6,
+      "lgbm_max_ood_range_across_ice_paths": 0.0,
+      "lgbm_ood_median_range": 0.0,
+      "lgbm_ood_q10_range": 0.0,
+      "lgbm_ood_q90_range": 0.0,
+      "n_shown_synthetic": 80,
+      "tree_median_levels_ood": {
+        "LightGBM": 1,
+        "TAILOR": 29
+      },
+      "n_curve_summary_values_outside_y_axis": 0,
+      "n_ood_points_outside_axes": 0
+    }
+  },
+  "tie": {
+    "dataset": "airfoil",
+    "source_fold": 2,
+    "mechanism_only": true,
+    "shown_window_outcome": "tie",
+    "shown_window_definition": {
+      "lower": "tau_ood",
+      "upper": "max(tau_ood + 3 * retained_scale, max_synthetic_route)",
+      "route_upper_value": 6.499920430665841,
+      "n_held_out_ood": 21
+    },
+    "route": "suction-side-displacement-thickness",
+    "n_features": 3,
+    "n_fold_ood": 26,
+    "ice_design": "anchor_aligned_routing_only",
+    "n_ice_seeds": 20,
+    "n_synthetic": 0,
+    "n_unique_synthetic_x": 0,
+    "n_unique_synthetic_y": 0,
+    "cause": "slope_veto",
+    "prior": {
+      "direction": 1,
+      "regime": "decelerating",
+      "confidence": 0.6,
+      "support": "real"
+    },
+    "slope_evidence": {
+      "global": {
+        "link_scale": -1.1377210025107969,
+        "target_direction": -1.1377210025107969
+      },
+      "threshold": {
+        "link_scale": -1.1545059041708854,
+        "target_direction": -1.1545059041708854
+      }
+    },
+    "shown_window_ratios": {
+      "LightGBM": 1.0,
+      "TAILOR": 1.0,
+      "Ridge corr.": 1.0118858868564164,
+      "Linear-tree corr.": 0.9778898395613154,
+      "Polynomial corr.": 1.02696669679099,
+      "MLP corr.": 0.995226119372196
+    },
+    "visual_qa": {
+      "n_border_seeds": 111,
+      "n_shown_routing_only_ice_paths_per_model": 6,
+      "lgbm_max_ood_range_across_ice_paths": 0.0,
+      "lgbm_ood_median_range": 0.0,
+      "lgbm_ood_q10_range": 0.0,
+      "lgbm_ood_q90_range": 0.0,
+      "n_shown_synthetic": 0,
+      "tree_median_levels_ood": {
+        "LightGBM": 1,
+        "TAILOR": 1
+      },
+      "n_curve_summary_values_outside_y_axis": 0,
+      "n_ood_points_outside_axes": 0
+    }
+  },
+  "loss": {
+    "dataset": "life_exp_wb",
+    "source_fold": 2,
+    "mechanism_only": true,
+    "shown_window_outcome": "loss",
+    "shown_window_definition": {
+      "lower": "tau_ood",
+      "upper": "max(tau_ood + 3 * retained_scale, max_synthetic_route)",
+      "route_upper_value": 9.3861565494504,
+      "n_held_out_ood": 33
+    },
+    "route": "Communicable",
+    "n_features": 10,
+    "n_fold_ood": 54,
+    "ice_design": "anchor_aligned_routing_only",
+    "n_ice_seeds": 20,
+    "n_synthetic": 900,
+    "n_unique_synthetic_x": 900,
+    "n_unique_synthetic_y": 900,
+    "cause": "inject",
+    "prior": {
+      "direction": -1,
+      "regime": "decelerating",
+      "confidence": 0.6,
+      "support": "interval"
+    },
+    "slope_evidence": {
+      "global": {
+        "link_scale": -0.21193386775136683,
+        "target_direction": -0.21193386775136683
+      },
+      "threshold": {
+        "link_scale": -0.0880910689064643,
+        "target_direction": -0.0880910689064643
+      }
+    },
+    "shown_window_ratios": {
+      "LightGBM": 1.0,
+      "TAILOR": 1.067187618995295,
+      "Ridge corr.": 4.192445612030295,
+      "Linear-tree corr.": 1.538360940448041,
+      "Polynomial corr.": 7.746753175673008,
+      "MLP corr.": 3.260486060850033
+    },
+    "visual_qa": {
+      "n_border_seeds": 225,
+      "n_shown_routing_only_ice_paths_per_model": 6,
+      "lgbm_max_ood_range_across_ice_paths": 0.0,
+      "lgbm_ood_median_range": 0.0,
+      "lgbm_ood_q10_range": 0.0,
+      "lgbm_ood_q90_range": 0.0,
+      "n_shown_synthetic": 80,
+      "tree_median_levels_ood": {
+        "LightGBM": 1,
+        "TAILOR": 33
+      },
+      "n_curve_summary_values_outside_y_axis": 0,
+      "n_ood_points_outside_axes": 0
+    }
+  }
+}

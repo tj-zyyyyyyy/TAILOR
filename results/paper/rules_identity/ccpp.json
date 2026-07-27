@@ -1,0 +1,45 @@
+{
+  "dataset_key": "ccpp",
+  "dataset_label": "Combined Cycle Power Plant",
+  "feature_rules": {
+    "AP": {
+      "confidence": 0.7,
+      "direction": 1,
+      "rationale": "Higher ambient pressure increases air density, improving gas turbine mass flow and output. Beyond the observed max (~1033 mbar), output would continue to rise but at a decelerating rate as other factors (temperature, humidity) become limiting and the pressure range is already near the high end of typical atmospheric variation.",
+      "regime": "decelerating"
+    },
+    "AT": {
+      "confidence": 0.85,
+      "direction": -1,
+      "rationale": "Higher ambient temperature reduces gas turbine efficiency (hot air is less dense, reducing mass flow and compressor performance). Beyond the observed max (~37\u00b0C), output continues to fall but the rate likely decelerates as the turbine approaches its minimum stable operating point or control systems compensate.",
+      "regime": "decelerating"
+    },
+    "RH": {
+      "confidence": 0.55,
+      "direction": -1,
+      "rationale": "Higher relative humidity slightly reduces gas turbine output (water vapor displaces oxygen in the air charge). The observed range already reaches ~100%, so extrapolation beyond this is physically constrained; the effect is modest and would decelerate as RH approaches saturation limits.",
+      "regime": "decelerating"
+    },
+    "V": {
+      "confidence": 0.75,
+      "direction": -1,
+      "rationale": "Higher exhaust vacuum (lower condenser pressure) generally improves steam turbine efficiency up to a point, but the observed range already extends to high vacuum values (~81.56 cm Hg). Beyond this, further increases in vacuum yield diminishing returns or may even slightly reduce output due to physical limits of the condenser; the relationship flattens or turns slightly negative.",
+      "regime": "decelerating"
+    }
+  },
+  "meta": {
+    "elicited_utc": "2026-07-26T09:53:25+00:00",
+    "model": "global.anthropic.claude-sonnet-4-6",
+    "prompt_version": "v3",
+    "provider": "aws_bedrock",
+    "saw_target_values": false,
+    "source": "uci_metadata",
+    "variant": "identity"
+  },
+  "target": {
+    "lower": null,
+    "rationale": "identity-transform ablation",
+    "support": "real",
+    "upper": null
+  }
+}

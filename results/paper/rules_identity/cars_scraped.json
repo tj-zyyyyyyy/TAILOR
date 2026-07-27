@@ -1,0 +1,27 @@
+{
+  "dataset_key": "cars_scraped",
+  "dataset_label": "Used Car Prices (Web-Scraped)",
+  "feature_rules": {
+    "miles": {
+      "confidence": 0.92,
+      "direction": -1,
+      "rationale": "Higher mileage depreciates used car value; the negative effect decelerates at very high mileage as prices approach a floor (scrap/parts value), so the decline slows rather than accelerates.",
+      "regime": "decelerating"
+    }
+  },
+  "meta": {
+    "elicited_utc": "2026-07-26T09:56:27+00:00",
+    "model": "global.anthropic.claude-sonnet-4-6",
+    "prompt_version": "v3-names-only",
+    "provider": "aws_bedrock",
+    "saw_target_values": false,
+    "source": "kaggle_column_names",
+    "variant": "identity"
+  },
+  "target": {
+    "lower": null,
+    "rationale": "identity-transform ablation",
+    "support": "real",
+    "upper": null
+  }
+}

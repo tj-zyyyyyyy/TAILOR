@@ -1,0 +1,50 @@
+{
+  "dataset_key": "forest_fires",
+  "dataset_label": "Forest Fires",
+  "feature_rules": {
+    "DC": {
+      "confidence": 0.45,
+      "direction": 1,
+      "rationale": "DC reflects deep drought; higher DC generally correlates with larger fires, but the relationship is noisy and at extreme drought levels the marginal effect on burned area tends to plateau as other factors become limiting.",
+      "regime": "decelerating"
+    },
+    "FFMC": {
+      "confidence": 0.45,
+      "direction": 1,
+      "rationale": "FFMC measures fine fuel moisture; higher values indicate drier, more flammable fuels. Beyond the observed range (max ~96 out of 101), further increases keep enlarging burned area at a roughly constant rate.",
+      "regime": "steady"
+    },
+    "ISI": {
+      "confidence": 0.35,
+      "direction": 1,
+      "rationale": "ISI combines wind and FFMC to estimate fire spread rate; very high ISI values (beyond observed max of 56) would represent extreme spread conditions that could drive disproportionately large fires, suggesting an accelerating tail, though confidence is low given the sparse data at extremes.",
+      "regime": "accelerating"
+    },
+    "temp": {
+      "confidence": 0.4,
+      "direction": 1,
+      "rationale": "Higher temperatures dry fuels and promote fire spread; beyond the observed maximum (~33\u00b0C) further increases continue to enlarge burned area at a roughly constant rate, though the overall temperature\u2013area signal is weak and noisy.",
+      "regime": "steady"
+    },
+    "wind": {
+      "confidence": 0.4,
+      "direction": 1,
+      "rationale": "Wind drives fire spread, so larger burned areas accompany higher winds beyond the observed maximum (~9.4 km/h); the marginal effect tapers as spread becomes limited by fuel and terrain rather than wind, and the overall wind\u2013area correlation is modest.",
+      "regime": "decelerating"
+    }
+  },
+  "meta": {
+    "elicited_utc": "2026-07-26T09:56:35+00:00",
+    "model": "global.anthropic.claude-sonnet-4-6",
+    "prompt_version": "v3",
+    "provider": "aws_bedrock",
+    "saw_target_values": false,
+    "source": "uci_metadata"
+  },
+  "target": {
+    "lower": 0.0,
+    "rationale": "Burned area is a physically non-negative quantity (cannot be negative hectares); zero is an operative lower bound actually attained frequently in the data. There is no fixed upper bound by definition.",
+    "support": "lower",
+    "upper": null
+  }
+}

@@ -1,0 +1,25 @@
+model,row_label,ood_mean,ood_q95
+lgbm,LightGBM (reference),1.0,1.0
+ridge,Ridge,2.7145026174973417,5.8282799234698714
+poly2,Polynomial ridge,95.87611517643565,116.09653306711346
+lineartree,Linear-leaf ensemble,1.547168366547131,3.5685168987627636
+xgboost,XGBoost,1.0690178153031666,1.1843541721621724
+catboost,CatBoost,1.0559769134585006,1.1746822977683655
+gp_rbf,Gaussian process (RBF),1.341241105844184,2.636645598670199
+mlp,MLP,1.803632044830797,4.922459440109035
+ood_repl_ridge_dy_border,Ridge (border fit),1.5090153116915532,4.5962271195315765
+ood_repl_lineartree_dy_border,Linear tree (border fit),1.6402485251487149,3.593993197441226
+ood_repl_poly2_dy_border,Polynomial (border fit),54.019761749436064,62.54455783119205
+ood_repl_mlp_dy_border,MLP (border fit),1.5069730072434395,4.329551162196638
+ood_repl_ridge_res_global,Ridge (residual),1.005589584844925,1.0740443890899831
+ood_repl_lineartree_res_global,Linear tree (residual),1.6899645159312937,2.4275349197918334
+ood_repl_poly2_res_global,Polynomial (residual),8.675031005614152,14.25044974588254
+ood_repl_mlp_res_global,MLP (residual),1.1721135366511413,1.177330821233082
+ood_repl_ridge_res_border,"Ridge (residual, border)",1.0243721865902509,1.2643223276981403
+ood_repl_lineartree_res_border,"Linear tree (residual, border)",1.6879841886413671,3.084793369790754
+ood_repl_poly2_res_border,"Polynomial (residual, border)",6.227368945771312,15.405329379354296
+ood_repl_mlp_res_border,"MLP (residual, border)",1.0249773450778936,1.2662587050867578
+engression,Engression,1.4321557678393697,3.112593548111422
+rerf,RERF,2.2375063777235367,3.9930976565408898
+xtrapolation,Xtrapolation,16.501017058949337,102.73728688343124
+gam,TAILOR (ours),0.9337759837174888,1.0207318398856708

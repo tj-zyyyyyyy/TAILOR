@@ -1,0 +1,40 @@
+{
+  "dataset_key": "crop_yield_india",
+  "dataset_label": "Crop Yield in Indian States",
+  "feature_rules": {
+    "Annual_Rainfall": {
+      "confidence": 1.0,
+      "direction": 1,
+      "rationale": "random control",
+      "regime": "decelerating"
+    },
+    "Fertilizer": {
+      "confidence": 1.0,
+      "direction": 1,
+      "rationale": "random control",
+      "regime": "accelerating"
+    },
+    "Pesticide": {
+      "confidence": 1.0,
+      "direction": -1,
+      "rationale": "random control",
+      "regime": "accelerating"
+    }
+  },
+  "meta": {
+    "elicited_utc": "2026-07-26T09:56:34+00:00",
+    "model": "global.anthropic.claude-sonnet-4-6",
+    "prompt_version": "v3-names-only",
+    "provider": "aws_bedrock",
+    "saw_target_values": false,
+    "seed": 42,
+    "source": "kaggle_column_names",
+    "variant": "random"
+  },
+  "target": {
+    "lower": 0.0,
+    "rationale": "Crop yield is a physical quantity (mass per area) that cannot be negative; there is no fixed upper bound by definition.",
+    "support": "lower",
+    "upper": null
+  }
+}

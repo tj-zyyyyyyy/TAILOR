@@ -1,0 +1,44 @@
+{
+  "dataset_key": "bike_sharing",
+  "dataset_label": "Bike Sharing",
+  "feature_rules": {
+    "atemp": {
+      "confidence": 0.7,
+      "direction": 1,
+      "rationale": "Felt temperature follows a similar pattern to actual temperature \u2014 rentals rise with warmer perceived conditions but would fall at extreme heat. The normalized scale is already at its maximum (1.0), so extrapolation beyond implies extreme heat where demand turns downward.",
+      "regime": "turning"
+    },
+    "hum": {
+      "confidence": 0.65,
+      "direction": -1,
+      "rationale": "High humidity discourages cycling; as humidity rises toward and beyond its observed maximum (near 100%), the decline in rentals intensifies as conditions become oppressive.",
+      "regime": "accelerating"
+    },
+    "temp": {
+      "confidence": 0.72,
+      "direction": -1,
+      "rationale": "In the upper tail of the temperature range (observed max near the normalized ceiling), additional heat makes cycling uncomfortable, so rentals decline steadily as temperature rises.",
+      "regime": "steady"
+    },
+    "windspeed": {
+      "confidence": 0.62,
+      "direction": -1,
+      "rationale": "Higher wind speeds make cycling more difficult and less appealing, so rentals decline as wind increases beyond the observed range. The decline likely decelerates as only the most committed riders remain, approaching a lower floor.",
+      "regime": "decelerating"
+    }
+  },
+  "meta": {
+    "elicited_utc": "2026-07-26T09:54:22+00:00",
+    "model": "global.anthropic.claude-sonnet-4-6",
+    "prompt_version": "v3",
+    "provider": "aws_bedrock",
+    "saw_target_values": false,
+    "source": "uci_metadata"
+  },
+  "target": {
+    "lower": 0.0,
+    "rationale": "Count of rental bikes is a non-negative integer by definition; zero is an operative lower bound (no rentals possible below zero), but there is no fixed upper cap on total rentals.",
+    "support": "lower",
+    "upper": null
+  }
+}

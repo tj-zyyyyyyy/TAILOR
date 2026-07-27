@@ -1,0 +1,39 @@
+{
+  "dataset_key": "cars_rohith",
+  "dataset_label": "Used Car Prices (USD)",
+  "feature_rules": {
+    "engine_cc": {
+      "confidence": 0.65,
+      "direction": 1,
+      "rationale": "Larger engines are associated with higher-end or performance vehicles and higher prices, but beyond 5000cc the market is very thin and price gains slow; the relationship flattens at extreme displacements.",
+      "regime": "decelerating"
+    },
+    "make_year": {
+      "confidence": 0.85,
+      "direction": 1,
+      "rationale": "Newer cars command higher prices; as make_year approaches the present, prices rise and the premium for near-new vehicles tends to grow faster (depreciation curve is steepest early, so very recent years carry disproportionately high prices).",
+      "regime": "accelerating"
+    },
+    "mileage_kmpl": {
+      "confidence": 0.6,
+      "direction": 1,
+      "rationale": "Higher fuel efficiency is generally valued positively, but beyond the observed range the marginal price premium for additional efficiency tends to level off as buyers' willingness to pay saturates.",
+      "regime": "decelerating"
+    }
+  },
+  "meta": {
+    "elicited_utc": "2026-07-26T09:56:18+00:00",
+    "model": "global.anthropic.claude-sonnet-4-6",
+    "prompt_version": "v3-names-only",
+    "provider": "aws_bedrock",
+    "saw_target_values": false,
+    "source": "kaggle_column_names",
+    "variant": "identity"
+  },
+  "target": {
+    "lower": null,
+    "rationale": "identity-transform ablation",
+    "support": "real",
+    "upper": null
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "dataset_key": "life_exp_who",
+  "dataset_label": "Life Expectancy (WHO, Updated)",
+  "feature_rules": {
+    "Adult_mortality": {
+      "confidence": 0.85,
+      "direction": -1,
+      "rationale": "Higher adult mortality rates reduce life expectancy; the relationship flattens as life expectancy nears its lower bound.",
+      "regime": "decelerating"
+    },
+    "Alcohol_consumption": {
+      "confidence": 0.6,
+      "direction": -1,
+      "rationale": "Excessive alcohol consumption is associated with lower life expectancy through disease and accidents; beyond the observed max the effect likely continues but levels off.",
+      "regime": "decelerating"
+    },
+    "BMI": {
+      "confidence": 0.55,
+      "direction": -1,
+      "rationale": "The observed range ends around 32 (overweight/obese territory); beyond this, increasing BMI reflects growing obesity burden, which accelerates health risks and reduces life expectancy.",
+      "regime": "accelerating"
+    },
+    "Diphtheria": {
+      "confidence": 0.7,
+      "direction": 1,
+      "rationale": "Higher diphtheria immunization coverage improves survival; near the 99% ceiling, marginal gains are negligible.",
+      "regime": "decelerating"
+    },
+    "GDP_per_capita": {
+      "confidence": 0.85,
+      "direction": 1,
+      "rationale": "Wealthier countries have higher life expectancy, but the relationship is logarithmic; beyond the already high observed max, further GDP gains yield diminishing improvements in life expectancy.",
+      "regime": "decelerating"
+    },
+    "Hepatitis_B": {
+      "confidence": 0.7,
+      "direction": 1,
+      "rationale": "Higher Hepatitis B immunization coverage is associated with better health outcomes; the feature is already near its ceiling (99%), so further gains are minimal and the effect decelerates sharply.",
+      "regime": "decelerating"
+    },
+    "Incidents_HIV": {
+      "confidence": 0.8,
+      "direction": -1,
+      "rationale": "Higher HIV incidence strongly reduces life expectancy; beyond the observed max the effect continues but decelerates as life expectancy approaches its lower bound.",
+      "regime": "decelerating"
+    },
+    "Infant_deaths": {
+      "confidence": 0.85,
+      "direction": -1,
+      "rationale": "Higher infant mortality strongly depresses life expectancy; beyond the observed max the marginal effect diminishes as life expectancy approaches its lower bound.",
+      "regime": "decelerating"
+    },
+    "Measles": {
+      "confidence": 0.7,
+      "direction": 1,
+      "rationale": "Higher measles vaccination coverage improves child survival and life expectancy; near the 99% ceiling, marginal gains are negligible.",
+      "regime": "decelerating"
+    },
+    "Polio": {
+      "confidence": 0.7,
+      "direction": 1,
+      "rationale": "Higher polio immunization is associated with better health; already near the 99% ceiling, further increases yield diminishing returns.",
+      "regime": "decelerating"
+    },
+    "Population_mln": {
+      "confidence": 0.3,
+      "direction": 0,
+      "rationale": "Population size has no clear direct causal link to life expectancy; abstracting from confounders, no reliable directional prior can be assigned.",
+      "regime": "steady"
+    },
+    "Schooling": {
+      "confidence": 0.85,
+      "direction": 1,
+      "rationale": "More years of schooling is a strong positive predictor of life expectancy through health literacy and socioeconomic pathways; beyond the observed max the gains continue but decelerate as life expectancy approaches its upper bound.",
+      "regime": "decelerating"
+    },
+    "Thinness_five_nine_years": {
+      "confidence": 0.75,
+      "direction": -1,
+      "rationale": "Same reasoning as thinness in adolescents; higher prevalence of thinness in young children signals malnutrition and reduces life expectancy with diminishing marginal effect.",
+      "regime": "decelerating"
+    },
+    "Thinness_ten_nineteen_years": {
+      "confidence": 0.75,
+      "direction": -1,
+      "rationale": "Greater thinness prevalence among adolescents reflects malnutrition and is associated with lower life expectancy; the effect continues beyond the observed range but decelerates near the floor.",
+      "regime": "decelerating"
+    },
+    "Under_five_deaths": {
+      "confidence": 0.85,
+      "direction": -1,
+      "rationale": "Closely correlated with infant deaths; further increases past the observed range continue to reduce life expectancy but with diminishing returns as the floor is approached.",
+      "regime": "decelerating"
+    }
+  },
+  "meta": {
+    "elicited_utc": "2026-07-26T09:54:08+00:00",
+    "model": "global.anthropic.claude-sonnet-4-6",
+    "prompt_version": "v3-names-only",
+    "provider": "aws_bedrock",
+    "saw_target_values": false,
+    "source": "kaggle_column_names",
+    "variant": "identity"
+  },
+  "target": {
+    "lower": null,
+    "rationale": "identity-transform ablation",
+    "support": "real",
+    "upper": null
+  }
+}

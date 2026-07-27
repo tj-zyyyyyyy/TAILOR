@@ -1,0 +1,27 @@
+{
+  "dataset_key": "used_cars",
+  "dataset_label": "Used Car Prices",
+  "feature_rules": {
+    "milage": {
+      "confidence": 0.92,
+      "direction": -1,
+      "rationale": "Higher mileage depreciates a used car's value; the price-mileage relationship is well-established and the rate of depreciation slows at very high mileage as the car approaches scrap/floor value.",
+      "regime": "decelerating"
+    }
+  },
+  "meta": {
+    "elicited_utc": "2026-07-26T09:55:52+00:00",
+    "model": "global.anthropic.claude-sonnet-4-6",
+    "prompt_version": "v3-names-only",
+    "provider": "aws_bedrock",
+    "saw_target_values": false,
+    "source": "kaggle_column_names",
+    "variant": "identity"
+  },
+  "target": {
+    "lower": null,
+    "rationale": "identity-transform ablation",
+    "support": "real",
+    "upper": null
+  }
+}

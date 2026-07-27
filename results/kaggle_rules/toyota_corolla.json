@@ -1,0 +1,50 @@
+{
+  "dataset_key": "toyota_corolla",
+  "dataset_label": "Used Toyota Corolla Prices",
+  "feature_rules": {
+    "CC": {
+      "confidence": 0.5,
+      "direction": 1,
+      "rationale": "Larger engine displacement is associated with higher price up to a point, but the CC distribution is heavily clustered at 1400-1600cc; extreme CC values (e.g. 16000) appear to be data anomalies, so extrapolation is uncertain and the effect likely plateaus.",
+      "regime": "decelerating"
+    },
+    "HP": {
+      "confidence": 0.7,
+      "direction": 1,
+      "rationale": "More horsepower generally commands a premium, but the Corolla range tops out at modest HP; beyond observed max the premium likely levels off as buyers reach willingness-to-pay ceiling for this model.",
+      "regime": "decelerating"
+    },
+    "KM": {
+      "confidence": 0.9,
+      "direction": -1,
+      "rationale": "Higher mileage depresses price; the marginal depreciation per additional km shrinks at very high mileage as the car approaches scrap/floor value.",
+      "regime": "decelerating"
+    },
+    "Quarterly_Tax": {
+      "confidence": 0.65,
+      "direction": 1,
+      "rationale": "Higher quarterly tax correlates with larger/more powerful engines which tend to be pricier; beyond the observed range the price premium likely decelerates as tax becomes a deterrent.",
+      "regime": "decelerating"
+    },
+    "Weight": {
+      "confidence": 0.6,
+      "direction": 1,
+      "rationale": "Heavier Corollas tend to be better-equipped trims commanding higher prices; beyond the observed max the relationship likely flattens as weight gains reflect diminishing trim differences.",
+      "regime": "decelerating"
+    }
+  },
+  "meta": {
+    "elicited_utc": "2026-07-26T09:56:02+00:00",
+    "model": "global.anthropic.claude-sonnet-4-6",
+    "prompt_version": "v3-names-only",
+    "provider": "aws_bedrock",
+    "saw_target_values": false,
+    "source": "kaggle_column_names"
+  },
+  "target": {
+    "lower": 0.0,
+    "rationale": "A used car price is a non-negative monetary amount by definition; it can approach zero (scrap value) but has no fixed upper bound.",
+    "support": "lower",
+    "upper": null
+  }
+}

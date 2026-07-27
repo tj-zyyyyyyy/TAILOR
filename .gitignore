@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage
+
+# Virtual environments
+.venv/
+venv/
+
+# Editor / OS
+.vscode/
+.DS_Store
+
+# Local secrets (AWS credentials for offline LLM elicitation)
+.env
+
+# Local UCI download cache (populated on first use; see README)
+datasets/uci/
+
+# Runtime progress log (recreated by the paper pipeline)
+results/paper/log.jsonl

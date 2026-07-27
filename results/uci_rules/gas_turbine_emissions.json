@@ -1,0 +1,80 @@
+{
+  "dataset_key": "gas_turbine_emissions",
+  "dataset_label": "Gas Turbine Emissions",
+  "feature_rules": {
+    "AFDP": {
+      "confidence": 0.55,
+      "direction": 1,
+      "rationale": "Air filter differential pressure indicates filter fouling, reducing airflow and combustion quality. Beyond observed max, increasing fouling would increasingly degrade combustion, raising CO more steeply.",
+      "regime": "accelerating"
+    },
+    "AH": {
+      "confidence": 0.5,
+      "direction": 1,
+      "rationale": "Higher humidity can disrupt combustion stoichiometry and reduce flame temperature, tending to increase CO, but the effect saturates at very high humidity levels.",
+      "regime": "decelerating"
+    },
+    "AP": {
+      "confidence": 0.4,
+      "direction": -1,
+      "rationale": "Higher atmospheric pressure slightly increases air density and combustion quality, modestly reducing CO, but the effect is weak and roughly linear over the narrow range.",
+      "regime": "steady"
+    },
+    "AT": {
+      "confidence": 0.55,
+      "direction": -1,
+      "rationale": "Higher ambient temperature generally improves combustion efficiency, reducing incomplete combustion and CO. Effect tends to level off at high temperatures as other factors dominate.",
+      "regime": "decelerating"
+    },
+    "CDP": {
+      "confidence": 0.6,
+      "direction": -1,
+      "rationale": "Higher compressor discharge pressure means better air compression and combustion conditions, reducing CO. The benefit diminishes at very high pressures.",
+      "regime": "decelerating"
+    },
+    "GTEP": {
+      "confidence": 0.5,
+      "direction": -1,
+      "rationale": "Higher exhaust pressure generally corresponds to higher load and better combustion efficiency, reducing CO. The effect likely levels off at high loads.",
+      "regime": "decelerating"
+    },
+    "NOX": {
+      "confidence": 0.3,
+      "direction": 0,
+      "rationale": "NOx and CO are both combustion byproducts but often trade off (high temperature reduces CO but increases NOx). The relationship is complex and non-monotonic beyond observed range; abstaining from a directional claim.",
+      "regime": "steady"
+    },
+    "TAT": {
+      "confidence": 0.5,
+      "direction": -1,
+      "rationale": "Higher turbine after temperature reflects higher energy extraction and more complete combustion, so CO falls; beyond the observed range this reduction continues at a roughly constant rate.",
+      "regime": "steady"
+    },
+    "TEY": {
+      "confidence": 0.55,
+      "direction": 1,
+      "rationale": "At the top of the load range, pushing turbine energy yield toward its maximum forces operation away from the optimal combustion point, so CO rises at a roughly constant rate with further increases in yield beyond the observed range.",
+      "regime": "steady"
+    },
+    "TIT": {
+      "confidence": 0.65,
+      "direction": -1,
+      "rationale": "Higher turbine inlet temperature promotes more complete combustion, reducing CO. Beyond observed max, further increases yield diminishing returns as combustion is already near-complete.",
+      "regime": "decelerating"
+    }
+  },
+  "meta": {
+    "elicited_utc": "2026-07-26T09:59:47+00:00",
+    "model": "global.anthropic.claude-sonnet-4-6",
+    "prompt_version": "v3",
+    "provider": "aws_bedrock",
+    "saw_target_values": false,
+    "source": "uci_metadata"
+  },
+  "target": {
+    "lower": 0.0,
+    "rationale": "CO is a gas concentration (mass or volume fraction), physically non-negative. There is no fixed upper bound from definition.",
+    "support": "lower",
+    "upper": null
+  }
+}

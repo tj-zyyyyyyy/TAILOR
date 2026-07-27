@@ -1,0 +1,56 @@
+{
+  "dataset_key": "energy_efficiency",
+  "dataset_label": "Energy Efficiency",
+  "feature_rules": {
+    "X1_relative_compactness": {
+      "confidence": 0.72,
+      "direction": -1,
+      "rationale": "More compact buildings have lower surface-area-to-volume ratios, reducing heat loss. As compactness increases beyond 0.98 (approaching 1.0, a perfect cube), heating load continues to fall but decelerates as the physical limit of compactness is approached.",
+      "regime": "decelerating"
+    },
+    "X2_surface_area": {
+      "confidence": 0.65,
+      "direction": 1,
+      "rationale": "Larger surface area means more envelope through which heat is lost, increasing heating load. Beyond the observed maximum the relationship is expected to continue at a roughly steady rate, though it is partially confounded with compactness and wall/roof area.",
+      "regime": "steady"
+    },
+    "X3_wall_area": {
+      "confidence": 0.68,
+      "direction": 1,
+      "rationale": "More wall area increases the envelope exposed to outside temperatures, raising heating load. The relationship is expected to remain roughly linear beyond the observed range.",
+      "regime": "steady"
+    },
+    "X4_roof_area": {
+      "confidence": 0.55,
+      "direction": 1,
+      "rationale": "Larger roof area increases heat loss through the roof, raising heating load. However, roof area is geometrically constrained by building footprint and height, so the marginal effect may decelerate as the feature grows beyond its observed range.",
+      "regime": "decelerating"
+    },
+    "X5_overall_height": {
+      "confidence": 0.7,
+      "direction": 1,
+      "rationale": "Taller buildings have greater volume and wall area, generally increasing heating load. The dataset only covers 3.5\u20137 m (likely 1\u20132 storey buildings); beyond 7 m the load is expected to continue rising at a roughly steady rate.",
+      "regime": "steady"
+    },
+    "X7_glazing_area": {
+      "confidence": 0.55,
+      "direction": 1,
+      "rationale": "Higher glazing fraction increases heat loss through windows (lower insulation than walls), raising heating load. Beyond 0.4 the proportion of poorly insulating envelope grows, and the effect may accelerate as glazing dominates the envelope.",
+      "regime": "accelerating"
+    }
+  },
+  "meta": {
+    "elicited_utc": "2026-07-26T09:53:39+00:00",
+    "model": "global.anthropic.claude-sonnet-4-6",
+    "prompt_version": "v3",
+    "provider": "aws_bedrock",
+    "saw_target_values": false,
+    "source": "uci_metadata"
+  },
+  "target": {
+    "lower": 0.0,
+    "rationale": "Heating load is a physical energy quantity measured in kWh or similar units; it cannot be negative (zero means no heating needed), but has no fixed upper bound.",
+    "support": "lower",
+    "upper": null
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "dataset_key": "wine_quality",
+  "dataset_label": "Wine Quality",
+  "feature_rules": {
+    "alcohol": {
+      "confidence": 0.7,
+      "direction": 1,
+      "rationale": "Higher alcohol is consistently associated with higher quality ratings in this dataset; beyond the observed maximum the positive effect likely decelerates as quality approaches its upper bound and very high alcohol may introduce harshness.",
+      "regime": "decelerating"
+    },
+    "chlorides": {
+      "confidence": 0.65,
+      "direction": -1,
+      "rationale": "High chloride levels impart saltiness and off-flavors, reducing quality; the negative effect likely decelerates as quality approaches its lower bound.",
+      "regime": "decelerating"
+    },
+    "citric_acid": {
+      "confidence": 0.5,
+      "direction": 1,
+      "rationale": "Moderate citric acid adds freshness and improves quality, but very high levels beyond observed range may introduce excessive sourness, eventually turning the effect negative.",
+      "regime": "turning"
+    },
+    "density": {
+      "confidence": 0.55,
+      "direction": -1,
+      "rationale": "Higher density correlates with lower alcohol and higher sugar content, generally associated with lower quality in dry wine styles; the negative trend likely continues steadily.",
+      "regime": "steady"
+    },
+    "fixed_acidity": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Fixed acidity has a weak and non-monotonic relationship with quality; very high acidity beyond observed range could slightly depress quality but evidence is ambiguous.",
+      "regime": "steady"
+    },
+    "free_sulfur_dioxide": {
+      "confidence": 0.5,
+      "direction": -1,
+      "rationale": "Free SO2 protects wine up to a point, but very high levels beyond observed range produce detectable sulfur off-notes, reducing quality; the relationship turns negative at extremes.",
+      "regime": "turning"
+    },
+    "pH": {
+      "confidence": 0.45,
+      "direction": -1,
+      "rationale": "Very high pH (low acidity) beyond observed range tends to make wine flat and microbiologically unstable, reducing quality; effect decelerates as quality approaches its floor.",
+      "regime": "decelerating"
+    },
+    "residual_sugar": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Residual sugar effect on quality is style-dependent (dry vs. sweet wines); beyond the observed range the relationship is highly uncertain and non-monotonic.",
+      "regime": "steady"
+    },
+    "sulphates": {
+      "confidence": 0.5,
+      "direction": 1,
+      "rationale": "Sulphates contribute to wine preservation and some flavor complexity up to a point, but excessive levels beyond observed range may introduce off-flavors, eventually reversing the positive effect.",
+      "regime": "turning"
+    },
+    "total_sulfur_dioxide": {
+      "confidence": 0.6,
+      "direction": -1,
+      "rationale": "Very high total SO2 is associated with lower quality due to sensory thresholds being exceeded; the negative effect likely decelerates as quality floors out.",
+      "regime": "decelerating"
+    },
+    "volatile_acidity": {
+      "confidence": 0.75,
+      "direction": -1,
+      "rationale": "Volatile acidity (acetic acid) imparts vinegar off-flavors; higher levels consistently reduce quality, but the scale is bounded above so the effect decelerates as quality approaches its floor.",
+      "regime": "decelerating"
+    }
+  },
+  "meta": {
+    "elicited_utc": "2026-07-26T09:56:07+00:00",
+    "model": "global.anthropic.claude-sonnet-4-6",
+    "prompt_version": "v3",
+    "provider": "aws_bedrock",
+    "saw_target_values": false,
+    "source": "uci_metadata"
+  },
+  "target": {
+    "lower": 0.0,
+    "rationale": "Quality is explicitly defined as a score between 0 and 10, a bounded sensory rating scale with operative endpoints.",
+    "support": "interval",
+    "upper": 10.0
+  }
+}

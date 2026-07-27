@@ -1,0 +1,69 @@
+{
+  "dataset_key": "retail_sim",
+  "dataset_label": "Retail Store Product Sales (Simulated)",
+  "feature_rules": {
+    "ad_spend": {
+      "confidence": 0.4,
+      "direction": 1,
+      "rationale": "More advertising may attract buyers with inflated expectations, slightly raising returns, but the observed range is narrow and the effect is expected to be modest and levelling.",
+      "regime": "decelerating"
+    },
+    "competitor_price": {
+      "confidence": 0.45,
+      "direction": -1,
+      "rationale": "When competitors charge more, the store's relative value improves, attracting more deliberate buyers and reducing return rates; this effect likely diminishes at extreme competitor prices.",
+      "regime": "decelerating"
+    },
+    "customer_sentiment": {
+      "confidence": 0.6,
+      "direction": -1,
+      "rationale": "Higher customer sentiment reflects satisfaction and confidence in purchases, reducing return likelihood; the effect likely decelerates as sentiment approaches its upper bound.",
+      "regime": "decelerating"
+    },
+    "discount": {
+      "confidence": 0.55,
+      "direction": 1,
+      "rationale": "Larger discounts attract more opportunistic or impulse buyers who are more likely to return, but the effect should level off as the return rate approaches its ceiling.",
+      "regime": "decelerating"
+    },
+    "footfall": {
+      "confidence": 0.45,
+      "direction": 1,
+      "rationale": "Higher footfall brings in more casual or less-committed shoppers who may return items, but the relationship is weak and likely saturates at high traffic levels.",
+      "regime": "decelerating"
+    },
+    "price": {
+      "confidence": 0.6,
+      "direction": 1,
+      "rationale": "Higher prices raise buyer regret and return likelihood, but the effect likely plateaus as only committed buyers purchase at very high prices, dampening further increases in return rate.",
+      "regime": "decelerating"
+    },
+    "promotion_intensity": {
+      "confidence": 0.5,
+      "direction": 1,
+      "rationale": "Aggressive promotions can inflate expectations and drive impulse purchases, increasing returns, but the marginal effect likely diminishes at very high intensity.",
+      "regime": "decelerating"
+    },
+    "weather_index": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Weather index has an unclear direct mechanism for affecting return rate; no strong prior direction is assumed.",
+      "regime": "steady"
+    }
+  },
+  "meta": {
+    "elicited_utc": "2026-07-26T09:55:48+00:00",
+    "model": "global.anthropic.claude-sonnet-4-6",
+    "prompt_version": "v3-names-only",
+    "provider": "aws_bedrock",
+    "saw_target_values": false,
+    "source": "kaggle_column_names",
+    "variant": "identity"
+  },
+  "target": {
+    "lower": null,
+    "rationale": "identity-transform ablation",
+    "support": "real",
+    "upper": null
+  }
+}

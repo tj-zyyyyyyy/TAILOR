@@ -1,0 +1,20 @@
+{
+  "dataset_key": "crop_farm",
+  "dataset_label": "Farm Crop Yield",
+  "types": {
+    "rainfall_mm": "Continuous",
+    "soil_quality_index": "Continuous",
+    "farm_size_hectares": "Continuous",
+    "sunlight_hours": "Continuous",
+    "fertilizer_kg": "Continuous"
+  },
+  "meta": {
+    "model": "global.anthropic.claude-sonnet-4-6",
+    "provider": "aws_bedrock",
+    "prompt_version": "v3-types",
+    "elicited_utc": "2026-07-26T09:27:16+00:00",
+    "saw_target_values": false,
+    "n_continuous": 5,
+    "n_columns": 5
+  }
+}

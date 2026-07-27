@@ -1,0 +1,40 @@
+{
+  "dataset_key": "cars_rohith",
+  "dataset_label": "Used Car Prices (USD)",
+  "feature_rules": {
+    "engine_cc": {
+      "confidence": 1.0,
+      "direction": -1,
+      "rationale": "random control",
+      "regime": "turning"
+    },
+    "make_year": {
+      "confidence": 1.0,
+      "direction": -1,
+      "rationale": "random control",
+      "regime": "steady"
+    },
+    "mileage_kmpl": {
+      "confidence": 1.0,
+      "direction": -1,
+      "rationale": "random control",
+      "regime": "decelerating"
+    }
+  },
+  "meta": {
+    "elicited_utc": "2026-07-26T09:56:18+00:00",
+    "model": "global.anthropic.claude-sonnet-4-6",
+    "prompt_version": "v3-names-only",
+    "provider": "aws_bedrock",
+    "saw_target_values": false,
+    "seed": 42,
+    "source": "kaggle_column_names",
+    "variant": "random"
+  },
+  "target": {
+    "lower": 0.0,
+    "rationale": "Car prices are non-negative monetary amounts by definition; no upper bound is fixed by the scale itself.",
+    "support": "lower",
+    "upper": null
+  }
+}

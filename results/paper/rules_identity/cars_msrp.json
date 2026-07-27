@@ -1,0 +1,27 @@
+{
+  "dataset_key": "cars_msrp",
+  "dataset_label": "Used Car MSRP (Extended)",
+  "feature_rules": {
+    "miles_per_gallon": {
+      "confidence": 0.55,
+      "direction": 1,
+      "rationale": "At the top of the MPG range the fleet is dominated by expensive hybrids and EVs (the observed range extends to ~234, i.e. EV MPGe), so beyond the observed range higher MPG tracks higher MSRP at a roughly constant rate. The observed range also includes -1 (a likely sentinel/missing value), making the relationship noisy and warranting moderate confidence.",
+      "regime": "steady"
+    }
+  },
+  "meta": {
+    "elicited_utc": "2026-07-26T09:56:23+00:00",
+    "model": "global.anthropic.claude-sonnet-4-6",
+    "prompt_version": "v3-names-only",
+    "provider": "aws_bedrock",
+    "saw_target_values": false,
+    "source": "kaggle_column_names",
+    "variant": "identity"
+  },
+  "target": {
+    "lower": null,
+    "rationale": "identity-transform ablation",
+    "support": "real",
+    "upper": null
+  }
+}

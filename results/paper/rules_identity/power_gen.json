@@ -1,0 +1,711 @@
+{
+  "dataset_key": "power_gen",
+  "dataset_label": "Power Plant Generator Output",
+  "feature_rules": {
+    "1CORNER BURNER TILTING DRIVE  FB(deg)": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Burner tilt affects flame position and heat distribution; effect on total output beyond observed range is unclear.",
+      "regime": "steady"
+    },
+    "1RY RHTR O/L TEMP 1": {
+      "confidence": 0.55,
+      "direction": 1,
+      "rationale": "Higher reheater outlet temperature improves cycle efficiency; positive effect that tapers off.",
+      "regime": "decelerating"
+    },
+    "1RY RHTR O/L TEMP 2": {
+      "confidence": 0.55,
+      "direction": 1,
+      "rationale": "Same reasoning as 1RY RHTR outlet temperature 1.",
+      "regime": "decelerating"
+    },
+    "1RY SH DSH FW FLOW": {
+      "confidence": 0.45,
+      "direction": -1,
+      "rationale": "Desuperheater feedwater flow cools steam; excessive cooling beyond observed range could reduce steam enthalpy and output, but effect is indirect.",
+      "regime": "decelerating"
+    },
+    "2CORNER BURNER TILTING DRIVE FB(deg)": {
+      "confidence": 0.15,
+      "direction": 0,
+      "rationale": "Near-constant in observed range; extrapolation effect on output is highly uncertain.",
+      "regime": "steady"
+    },
+    "2RY RH-A I/L STM TEMP": {
+      "confidence": 0.5,
+      "direction": 1,
+      "rationale": "Higher secondary reheater inlet temperature indicates more energy in reheat steam; modest positive effect on output.",
+      "regime": "decelerating"
+    },
+    "2RY RH-A O/L TEMP": {
+      "confidence": 0.6,
+      "direction": 1,
+      "rationale": "Higher reheater outlet temperature directly improves turbine work; positive effect that tapers near design limits.",
+      "regime": "decelerating"
+    },
+    "2RY RH-B I/L STM TEMP": {
+      "confidence": 0.5,
+      "direction": 1,
+      "rationale": "Same reasoning as 2RY RH-A inlet steam temperature.",
+      "regime": "decelerating"
+    },
+    "2RY RH-B O/L TEMP": {
+      "confidence": 0.6,
+      "direction": 1,
+      "rationale": "Same reasoning as 2RY RH-A outlet temperature.",
+      "regime": "decelerating"
+    },
+    "2RY SH A I/L STM TEMP": {
+      "confidence": 0.55,
+      "direction": 1,
+      "rationale": "Higher secondary superheater inlet steam temperature indicates more heat absorption upstream; modest positive effect on output that levels off.",
+      "regime": "decelerating"
+    },
+    "2RY SH A O/L TEMP": {
+      "confidence": 0.6,
+      "direction": 1,
+      "rationale": "Higher superheater outlet temperature improves thermodynamic efficiency; gains taper off near metallurgical limits.",
+      "regime": "decelerating"
+    },
+    "2RY SH B I/L STM TEMP": {
+      "confidence": 0.55,
+      "direction": 1,
+      "rationale": "Same reasoning as 2RY SH A inlet steam temperature.",
+      "regime": "decelerating"
+    },
+    "2RY SH B O/L TEMP": {
+      "confidence": 0.6,
+      "direction": 1,
+      "rationale": "Same reasoning as 2RY SH A outlet temperature.",
+      "regime": "decelerating"
+    },
+    "2RY SH DSH FW FLOW": {
+      "confidence": 0.45,
+      "direction": -1,
+      "rationale": "Same reasoning as primary superheater desuperheater flow.",
+      "regime": "decelerating"
+    },
+    "3CORNER BURNER TILTING DRIVE FB(deg)": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Burner tilt effect on output is indirect and ambiguous beyond observed range.",
+      "regime": "steady"
+    },
+    "3RY SH A I/L TEMP": {
+      "confidence": 0.55,
+      "direction": 1,
+      "rationale": "Higher tertiary superheater inlet temperature indicates more heat in steam cycle; positive but tapering effect on output.",
+      "regime": "decelerating"
+    },
+    "3RY SH B I/L TEMP": {
+      "confidence": 0.55,
+      "direction": 1,
+      "rationale": "Same reasoning as 3RY SH A inlet temperature.",
+      "regime": "decelerating"
+    },
+    "4CORNER BURNER TILTING DRIVE FB(deg)": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Same reasoning as other burner tilt features.",
+      "regime": "steady"
+    },
+    "5CORNER BURNER TILTING DRIVE FB(deg)": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Same reasoning as other burner tilt features.",
+      "regime": "steady"
+    },
+    "6CORNER BURNER TILTING DRIVE FB(deg)": {
+      "confidence": 0.1,
+      "direction": 0,
+      "rationale": "Constant in observed data; no variation to extrapolate from.",
+      "regime": "steady"
+    },
+    "7CORNER BURNER TILTING DRIVE FB(deg)": {
+      "confidence": 0.1,
+      "direction": 0,
+      "rationale": "Near-constant in observed range; extrapolation is highly uncertain.",
+      "regime": "steady"
+    },
+    "8CORNER BURNER TILTING DRIVE FB(deg)": {
+      "confidence": 0.1,
+      "direction": 0,
+      "rationale": "Near-constant in observed range; extrapolation is highly uncertain.",
+      "regime": "steady"
+    },
+    "AA (L) CRNR 1 AA DMPR  FB": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Auxiliary air damper position affects air distribution; effect on total output beyond observed range is unclear without more context.",
+      "regime": "steady"
+    },
+    "AA (L) CRNR 2 AA DMPR  FB": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Same reasoning as corner 1 auxiliary air damper.",
+      "regime": "steady"
+    },
+    "AA (L) CRNR 3 AA DMPR FB": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Same reasoning as other auxiliary air dampers.",
+      "regime": "steady"
+    },
+    "AA (L) CRNR 4 AA DMPR FB": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Same reasoning as other auxiliary air dampers.",
+      "regime": "steady"
+    },
+    "AA (L) CRNR 5 AA DMPR FB": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Same reasoning as other auxiliary air dampers.",
+      "regime": "steady"
+    },
+    "AA (L) CRNR 6 AA DMPR FB": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Same reasoning as other auxiliary air dampers.",
+      "regime": "steady"
+    },
+    "AA (L) CRNR 7 AA DMPR FB": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Same reasoning as other auxiliary air dampers.",
+      "regime": "steady"
+    },
+    "AA (L) CRNR 8 AA DMPR FB": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Same reasoning as other auxiliary air dampers.",
+      "regime": "steady"
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS": {
+      "confidence": 0.45,
+      "direction": 1,
+      "rationale": "More open coal burner damper allows more coal/air flow; positive effect on output that likely saturates.",
+      "regime": "decelerating"
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.1": {
+      "confidence": 0.45,
+      "direction": 1,
+      "rationale": "Same as base coal burner damper position feature (offset by 1).",
+      "regime": "decelerating"
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.10": {
+      "confidence": 0.45,
+      "direction": 1,
+      "rationale": "Same as base coal burner damper position feature (offset by 10).",
+      "regime": "decelerating"
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.11": {
+      "confidence": 0.45,
+      "direction": 1,
+      "rationale": "Same as base coal burner damper position feature (offset by 11).",
+      "regime": "decelerating"
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.12": {
+      "confidence": 0.45,
+      "direction": 1,
+      "rationale": "Same as base coal burner damper position feature (offset by 12).",
+      "regime": "decelerating"
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.13": {
+      "confidence": 0.45,
+      "direction": 1,
+      "rationale": "Same as base coal burner damper position feature (offset by 13).",
+      "regime": "decelerating"
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.14": {
+      "confidence": 0.45,
+      "direction": 1,
+      "rationale": "Same as base coal burner damper position feature (offset by 14).",
+      "regime": "decelerating"
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.15": {
+      "confidence": 0.45,
+      "direction": 1,
+      "rationale": "Same as base coal burner damper position feature (offset by 15).",
+      "regime": "decelerating"
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.16": {
+      "confidence": 0.45,
+      "direction": 1,
+      "rationale": "Same as base coal burner damper position feature (offset by 16).",
+      "regime": "decelerating"
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.17": {
+      "confidence": 0.45,
+      "direction": 1,
+      "rationale": "Same as base coal burner damper position feature (offset by 17).",
+      "regime": "decelerating"
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.18": {
+      "confidence": 0.45,
+      "direction": 1,
+      "rationale": "Same as base coal burner damper position feature (offset by 18).",
+      "regime": "decelerating"
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.19": {
+      "confidence": 0.45,
+      "direction": 1,
+      "rationale": "Same as base coal burner damper position feature (offset by 19).",
+      "regime": "decelerating"
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.2": {
+      "confidence": 0.45,
+      "direction": 1,
+      "rationale": "Same as base coal burner damper position feature (offset by 2).",
+      "regime": "decelerating"
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.20": {
+      "confidence": 0.45,
+      "direction": 1,
+      "rationale": "Same as base coal burner damper position feature (offset by 20).",
+      "regime": "decelerating"
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.21": {
+      "confidence": 0.45,
+      "direction": 1,
+      "rationale": "Same as base coal burner damper position feature (offset by 21).",
+      "regime": "decelerating"
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.22": {
+      "confidence": 0.45,
+      "direction": 1,
+      "rationale": "Same as base coal burner damper position feature (offset by 22).",
+      "regime": "decelerating"
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.23": {
+      "confidence": 0.45,
+      "direction": 1,
+      "rationale": "Same as base coal burner damper position feature (offset by 23).",
+      "regime": "decelerating"
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.24": {
+      "confidence": 0.45,
+      "direction": 1,
+      "rationale": "Same as base coal burner damper position feature (offset by 24).",
+      "regime": "decelerating"
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.25": {
+      "confidence": 0.45,
+      "direction": 1,
+      "rationale": "Same as base coal burner damper position feature (offset by 25).",
+      "regime": "decelerating"
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.26": {
+      "confidence": 0.45,
+      "direction": 1,
+      "rationale": "Same as base coal burner damper position feature (offset by 26).",
+      "regime": "decelerating"
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.27": {
+      "confidence": 0.45,
+      "direction": 1,
+      "rationale": "Same as base coal burner damper position feature (offset by 27).",
+      "regime": "decelerating"
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.28": {
+      "confidence": 0.45,
+      "direction": 1,
+      "rationale": "Same as base coal burner damper position feature (offset by 28).",
+      "regime": "decelerating"
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.29": {
+      "confidence": 0.45,
+      "direction": 1,
+      "rationale": "Same as base coal burner damper position feature (offset by 29).",
+      "regime": "decelerating"
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.3": {
+      "confidence": 0.45,
+      "direction": 1,
+      "rationale": "Same as base coal burner damper position feature (offset by 3).",
+      "regime": "decelerating"
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.30": {
+      "confidence": 0.45,
+      "direction": 1,
+      "rationale": "Same as base coal burner damper position feature (offset by 30).",
+      "regime": "decelerating"
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.31": {
+      "confidence": 0.45,
+      "direction": 1,
+      "rationale": "Same as base coal burner damper position feature (offset by 31).",
+      "regime": "decelerating"
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.32": {
+      "confidence": 0.45,
+      "direction": 1,
+      "rationale": "Same as base coal burner damper position feature (offset by 32).",
+      "regime": "decelerating"
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.33": {
+      "confidence": 0.45,
+      "direction": 1,
+      "rationale": "Same as base coal burner damper position feature (offset by 33).",
+      "regime": "decelerating"
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.34": {
+      "confidence": 0.45,
+      "direction": 1,
+      "rationale": "Same as base coal burner damper position feature (offset by 34).",
+      "regime": "decelerating"
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.35": {
+      "confidence": 0.45,
+      "direction": 1,
+      "rationale": "Same as base coal burner damper position feature (offset by 35).",
+      "regime": "decelerating"
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.36": {
+      "confidence": 0.45,
+      "direction": 1,
+      "rationale": "Same as base coal burner damper position feature (offset by 36).",
+      "regime": "decelerating"
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.37": {
+      "confidence": 0.45,
+      "direction": 1,
+      "rationale": "Same as base coal burner damper position feature (offset by 37).",
+      "regime": "decelerating"
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.38": {
+      "confidence": 0.45,
+      "direction": 1,
+      "rationale": "Same as base coal burner damper position feature (offset by 38).",
+      "regime": "decelerating"
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.39": {
+      "confidence": 0.45,
+      "direction": 1,
+      "rationale": "Same as base coal burner damper position feature (offset by 39).",
+      "regime": "decelerating"
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.4": {
+      "confidence": 0.45,
+      "direction": 1,
+      "rationale": "Same as base coal burner damper position feature (offset by 4).",
+      "regime": "decelerating"
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.40": {
+      "confidence": 0.45,
+      "direction": 1,
+      "rationale": "Same as base coal burner damper position feature (offset by 40).",
+      "regime": "decelerating"
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.41": {
+      "confidence": 0.45,
+      "direction": 1,
+      "rationale": "Same as base coal burner damper position feature (offset by 41).",
+      "regime": "decelerating"
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.42": {
+      "confidence": 0.45,
+      "direction": 1,
+      "rationale": "Same as base coal burner damper position feature (offset by 42).",
+      "regime": "decelerating"
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.43": {
+      "confidence": 0.45,
+      "direction": 1,
+      "rationale": "Same as base coal burner damper position feature (offset by 43).",
+      "regime": "decelerating"
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.44": {
+      "confidence": 0.45,
+      "direction": 1,
+      "rationale": "Same as base coal burner damper position feature (offset by 44).",
+      "regime": "decelerating"
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.45": {
+      "confidence": 0.45,
+      "direction": 1,
+      "rationale": "Same as base coal burner damper position feature (offset by 45).",
+      "regime": "decelerating"
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.46": {
+      "confidence": 0.45,
+      "direction": 1,
+      "rationale": "Same as base coal burner damper position feature (offset by 46).",
+      "regime": "decelerating"
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.47": {
+      "confidence": 0.45,
+      "direction": 1,
+      "rationale": "Same as base coal burner damper position feature (offset by 47).",
+      "regime": "decelerating"
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.5": {
+      "confidence": 0.45,
+      "direction": 1,
+      "rationale": "Same as base coal burner damper position feature (offset by 5).",
+      "regime": "decelerating"
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.6": {
+      "confidence": 0.45,
+      "direction": 1,
+      "rationale": "Same as base coal burner damper position feature (offset by 6).",
+      "regime": "decelerating"
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.7": {
+      "confidence": 0.45,
+      "direction": 1,
+      "rationale": "Same as base coal burner damper position feature (offset by 7).",
+      "regime": "decelerating"
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.8": {
+      "confidence": 0.45,
+      "direction": 1,
+      "rationale": "Same as base coal burner damper position feature (offset by 8).",
+      "regime": "decelerating"
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.9": {
+      "confidence": 0.45,
+      "direction": 1,
+      "rationale": "Same as base coal burner damper position feature (offset by 9).",
+      "regime": "decelerating"
+    },
+    "FURNACE DRAFT PRESS": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Furnace draft is a control variable maintained in a narrow band; extrapolation beyond observed range (less negative) has ambiguous effect on output.",
+      "regime": "steady"
+    },
+    "HFO BNR CD CRNR 1 CNTRL DMPR POS": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "HFO burner CD damper position; secondary fuel effect on output is ambiguous beyond observed range.",
+      "regime": "steady"
+    },
+    "HFO BNR CD CRNR 2 CNTRL DMPR POS": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Same reasoning as HFO burner CD corner 1.",
+      "regime": "steady"
+    },
+    "HFO BNR CD CRNR 3 DMPR POS": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Same reasoning as HFO burner CD corner 1.",
+      "regime": "steady"
+    },
+    "HFO BNR CD CRNR 4 CNTRL DMPR POS": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Same reasoning as HFO burner CD corner 1.",
+      "regime": "steady"
+    },
+    "HFO BNR CD CRNR 5 CNTRL DMPR POS": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Same reasoning as HFO burner CD corner 1.",
+      "regime": "steady"
+    },
+    "HFO BNR CD CRNR 6 CNTRL DMPR POS": {
+      "confidence": 0.1,
+      "direction": 0,
+      "rationale": "Constant at 100 in observed data; no variation to extrapolate from.",
+      "regime": "steady"
+    },
+    "HFO BNR CD CRNR 7 CNTRL DMPR POS": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Same reasoning as HFO burner CD corner 1.",
+      "regime": "steady"
+    },
+    "HFO BNR CD CRNR 8 CNTRL DMPR POS": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Same reasoning as HFO burner CD corner 1.",
+      "regime": "steady"
+    },
+    "HFO BNR EF CRNR 1CNTRL DMPR POS": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "HFO burner EF damper position; secondary fuel effect on output is ambiguous beyond observed range.",
+      "regime": "steady"
+    },
+    "HFO BNR EF CRNR 2 CNTRL DMPR POS": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Same reasoning as HFO burner EF corner 1.",
+      "regime": "steady"
+    },
+    "HFO BNR EF CRNR 4 CNTRL DMPR POS": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Same reasoning as HFO burner EF corner 1.",
+      "regime": "steady"
+    },
+    "HFO BNR EF CRNR 5 CNTRL DMPR POS": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Same reasoning as HFO burner EF corner 1.",
+      "regime": "steady"
+    },
+    "HFO BNR EF CRNR 6 CNTRL DMPR POS": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Same reasoning as HFO burner EF corner 1.",
+      "regime": "steady"
+    },
+    "HFO BNR EF CRNR 6 CNTRL DMPR POS.1": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Duplicate of HFO BNR EF CRNR 6; same reasoning applies.",
+      "regime": "steady"
+    },
+    "HFO BNR EF CRNR 7 CNTRL DMPR POS": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Same reasoning as HFO burner EF corner 1.",
+      "regime": "steady"
+    },
+    "HFO BNR EF CRNR 8 CNTRL DMPR POS": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Same reasoning as HFO burner EF corner 1.",
+      "regime": "steady"
+    },
+    "HFO/LDO BNR AB CRNR 1 DMPR POS": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "HFO/LDO burner damper position is a secondary fuel control; effect on coal-dominated output beyond observed range is unclear.",
+      "regime": "steady"
+    },
+    "HFO/LDO BNR AB CRNR 2 CNTRL DMPR POS": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Same reasoning as HFO/LDO burner AB corner 1.",
+      "regime": "steady"
+    },
+    "HFO/LDO BNR AB CRNR 3 DMPR POS": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Same reasoning as HFO/LDO burner AB corner 1.",
+      "regime": "steady"
+    },
+    "HFO/LDO BNR AB CRNR 4 CNTRL DMPR POS": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Same reasoning as HFO/LDO burner AB corner 1.",
+      "regime": "steady"
+    },
+    "HFO/LDO BNR AB CRNR 5 CNTRL DMPR POS": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Same reasoning as HFO/LDO burner AB corner 1.",
+      "regime": "steady"
+    },
+    "HFO/LDO BNR AB CRNR 6 CNTRL DMPR POS": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Same reasoning as HFO/LDO burner AB corner 1.",
+      "regime": "steady"
+    },
+    "HFO/LDO BNR AB CRNR 7 CNTRL DMPR POS": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Same reasoning as HFO/LDO burner AB corner 1.",
+      "regime": "steady"
+    },
+    "HFO/LDO BNR AB CRNR 8 CNTRL DMPR POS": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Same reasoning as HFO/LDO burner AB corner 1.",
+      "regime": "steady"
+    },
+    "MS LINE A TEMP": {
+      "confidence": 0.6,
+      "direction": 1,
+      "rationale": "Higher main steam temperature increases thermodynamic efficiency and output, but gains taper off as metallurgical limits are approached.",
+      "regime": "decelerating"
+    },
+    "MS LINE B TEMP": {
+      "confidence": 0.6,
+      "direction": 1,
+      "rationale": "Same reasoning as MS Line A temperature.",
+      "regime": "decelerating"
+    },
+    "RH DSH FW FLOW": {
+      "confidence": 0.45,
+      "direction": -1,
+      "rationale": "Reheater desuperheater flow cools reheat steam; increasing beyond observed range (near zero) would reduce reheat temperature and output, but effect is small and tapers.",
+      "regime": "decelerating"
+    },
+    "RH ECO O/L FLUE GAS DMPR": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Flue gas damper position affects heat distribution; effect on generator output beyond observed range is ambiguous.",
+      "regime": "steady"
+    },
+    "SH ECO O/L FLUE GAS DMPR": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Same reasoning as RH economizer flue gas damper.",
+      "regime": "steady"
+    },
+    "TOTAL AIR FLOW(t/h)": {
+      "confidence": 0.6,
+      "direction": 1,
+      "rationale": "Higher air flow supports more complete combustion up to an optimum; beyond observed range excess air reduces efficiency, so output likely levels off or turns.",
+      "regime": "decelerating"
+    },
+    "TOTAL COAL FLOW BEF CAL CORR": {
+      "confidence": 0.75,
+      "direction": 1,
+      "rationale": "More coal flow generally increases combustion energy and generator output, but efficiency gains taper off as the boiler approaches capacity limits.",
+      "regime": "decelerating"
+    },
+    "WIND BOX and FURNACE DP 1": {
+      "confidence": 0.5,
+      "direction": 1,
+      "rationale": "Higher windbox-to-furnace differential pressure indicates better air penetration; beyond observed range gains likely taper off.",
+      "regime": "decelerating"
+    },
+    "WIND BOX and FURNACE DP 2": {
+      "confidence": 0.5,
+      "direction": 1,
+      "rationale": "Same reasoning as windbox/furnace DP 1.",
+      "regime": "decelerating"
+    },
+    "WTR FUEL RATIO": {
+      "confidence": 0.5,
+      "direction": -1,
+      "rationale": "Higher water-to-fuel ratio beyond observed range likely reduces combustion temperature and efficiency, decreasing output, but effect may plateau.",
+      "regime": "decelerating"
+    },
+    "WW O/L LFT TEMP": {
+      "confidence": 0.5,
+      "direction": 1,
+      "rationale": "Same reasoning as waterwall outlet right temperature.",
+      "regime": "decelerating"
+    },
+    "WW O/L RHT TEMP": {
+      "confidence": 0.5,
+      "direction": 1,
+      "rationale": "Higher waterwall outlet reheat temperature indicates more heat absorption; modest positive effect on output that likely levels off.",
+      "regime": "decelerating"
+    }
+  },
+  "meta": {
+    "elicited_utc": "2026-07-26T09:55:17+00:00",
+    "model": "global.anthropic.claude-sonnet-4-6",
+    "prompt_version": "v3-names-only",
+    "provider": "aws_bedrock",
+    "saw_target_values": false,
+    "source": "kaggle_column_names",
+    "variant": "identity"
+  },
+  "target": {
+    "lower": null,
+    "rationale": "identity-transform ablation",
+    "support": "real",
+    "upper": null
+  }
+}

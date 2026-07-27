@@ -1,0 +1,93 @@
+{
+  "dataset_key": "air_quality_it",
+  "dataset_label": "Air Quality (Italian City)",
+  "feature_rules": {
+    "AH": {
+      "confidence": 0.5,
+      "direction": -1,
+      "rationale": "Absolute humidity correlates with warmer, more convective conditions that disperse pollutants; mild negative association expected, levelling off at high AH values.",
+      "regime": "decelerating"
+    },
+    "C6H6(GT)": {
+      "confidence": 0.75,
+      "direction": 1,
+      "rationale": "Benzene is a co-pollutant from traffic/combustion, closely correlated with CO; roughly linear positive relationship expected to persist into the tail.",
+      "regime": "steady"
+    },
+    "NMHC(GT)": {
+      "confidence": 0.65,
+      "direction": 1,
+      "rationale": "NMHC co-emitted with CO from combustion; positive association expected but relationship weakens at extreme concentrations due to differing source profiles.",
+      "regime": "decelerating"
+    },
+    "NO2(GT)": {
+      "confidence": 0.55,
+      "direction": 1,
+      "rationale": "NO2 shares traffic/combustion sources with CO but also forms via oxidation; moderate positive association expected, levelling off at extremes.",
+      "regime": "decelerating"
+    },
+    "NOx(GT)": {
+      "confidence": 0.65,
+      "direction": 1,
+      "rationale": "NOx and CO share combustion sources; positive association expected, but at very high NOx the relationship may weaken due to different combustion regimes.",
+      "regime": "decelerating"
+    },
+    "PT08.S1(CO)": {
+      "confidence": 0.85,
+      "direction": 1,
+      "rationale": "Sensor response to CO is the primary proxy; strong positive relationship expected, but sensor saturation causes levelling off at high readings.",
+      "regime": "decelerating"
+    },
+    "PT08.S2(NMHC)": {
+      "confidence": 0.7,
+      "direction": 1,
+      "rationale": "NMHC sensor signal correlates with combustion pollutants including CO; positive but likely saturating relationship at high sensor values.",
+      "regime": "decelerating"
+    },
+    "PT08.S3(NOx)": {
+      "confidence": 0.6,
+      "direction": -1,
+      "rationale": "This sensor is inversely calibrated relative to NOx in the dataset; higher sensor values tend to correspond to lower pollutant loads, suggesting negative direction for CO as well.",
+      "regime": "steady"
+    },
+    "PT08.S4(NO2)": {
+      "confidence": 0.6,
+      "direction": 1,
+      "rationale": "NO2 sensor signal positively associated with overall pollution load including CO; relationship likely decelerates at high sensor values.",
+      "regime": "decelerating"
+    },
+    "PT08.S5(O3)": {
+      "confidence": 0.4,
+      "direction": 0,
+      "rationale": "Ozone has a complex relationship with CO: high ozone can indicate photochemical activity that consumes CO, but both can be elevated in polluted conditions; direction is ambiguous, possible turning behavior.",
+      "regime": "turning"
+    },
+    "RH": {
+      "confidence": 0.35,
+      "direction": 0,
+      "rationale": "Relative humidity has indirect effects on CO via atmospheric stability and chemistry; direction is uncertain, abstaining from a strong directional claim.",
+      "regime": "steady"
+    },
+    "T": {
+      "confidence": 0.6,
+      "direction": -1,
+      "rationale": "Higher temperatures promote atmospheric mixing and CO oxidation, reducing ground-level CO; negative association expected to level off at extreme heat.",
+      "regime": "decelerating"
+    }
+  },
+  "meta": {
+    "elicited_utc": "2026-07-26T09:57:57+00:00",
+    "model": "global.anthropic.claude-sonnet-4-6",
+    "prompt_version": "v3-names-only",
+    "provider": "aws_bedrock",
+    "saw_target_values": false,
+    "source": "kaggle_column_names",
+    "variant": "identity"
+  },
+  "target": {
+    "lower": null,
+    "rationale": "identity-transform ablation",
+    "support": "real",
+    "upper": null
+  }
+}

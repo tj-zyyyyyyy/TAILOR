@@ -1,0 +1,33 @@
+{
+  "dataset_key": "mumbai_rent",
+  "dataset_label": "Mumbai Rental House Prices",
+  "feature_rules": {
+    "latitude": {
+      "confidence": 0.35,
+      "direction": -1,
+      "rationale": "Most observations cluster tightly around Mumbai's latitude (~19.1\u00b0N); the observed max of 30.89\u00b0 is a distant outlier far from Mumbai. Moving further north beyond the observed range takes locations increasingly far from Mumbai, likely lowering rental prices, but the relationship is non-monotonic and geography-dependent, making a turning regime plausible.",
+      "regime": "turning"
+    },
+    "longitude": {
+      "confidence": 0.3,
+      "direction": -1,
+      "rationale": "The bulk of data sits near Mumbai's longitude (~72.8\u201373\u00b0E); the observed max of 91.79\u00b0 is a distant outlier. Moving further east beyond the observed range takes locations far from Mumbai, likely reducing rental prices, with diminishing marginal effect as distance grows. Confidence is low due to sparse data at extremes.",
+      "regime": "decelerating"
+    }
+  },
+  "meta": {
+    "elicited_utc": "2026-07-26T09:52:43+00:00",
+    "model": "global.anthropic.claude-sonnet-4-6",
+    "prompt_version": "v3-names-only",
+    "provider": "aws_bedrock",
+    "saw_target_values": false,
+    "source": "kaggle_column_names",
+    "variant": "identity"
+  },
+  "target": {
+    "lower": null,
+    "rationale": "identity-transform ablation",
+    "support": "real",
+    "upper": null
+  }
+}

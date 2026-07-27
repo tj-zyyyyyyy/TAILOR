@@ -1,0 +1,46 @@
+{
+  "dataset_key": "seoul_bike_sharing",
+  "dataset_label": "Seoul Bike Sharing Demand",
+  "feature_rules": {
+    "Dew point temperature": {
+      "confidence": 1.0,
+      "direction": 1,
+      "rationale": "random control",
+      "regime": "steady"
+    },
+    "Solar Radiation": {
+      "confidence": 1.0,
+      "direction": -1,
+      "rationale": "random control",
+      "regime": "steady"
+    },
+    "Temperature": {
+      "confidence": 1.0,
+      "direction": -1,
+      "rationale": "random control",
+      "regime": "decelerating"
+    },
+    "Wind speed": {
+      "confidence": 1.0,
+      "direction": -1,
+      "rationale": "random control",
+      "regime": "accelerating"
+    }
+  },
+  "meta": {
+    "elicited_utc": "2026-07-26T10:03:12+00:00",
+    "model": "global.anthropic.claude-sonnet-4-6",
+    "prompt_version": "v3",
+    "provider": "aws_bedrock",
+    "saw_target_values": false,
+    "seed": 42,
+    "source": "uci_metadata",
+    "variant": "random"
+  },
+  "target": {
+    "lower": 0.0,
+    "rationale": "Rented Bike Count is a non-negative integer count; zero is an operative lower bound (no bikes rented), but there is no fixed upper ceiling defined by the measurement scale.",
+    "support": "lower",
+    "upper": null
+  }
+}

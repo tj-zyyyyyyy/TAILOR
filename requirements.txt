@@ -1,0 +1,37 @@
+# Runtime dependencies, pinned to the environment used for the reported results.
+lightgbm==4.6.0
+ucimlrepo==0.0.7
+scikit-learn==1.8.0
+scipy==1.16.3
+pandas==3.0.3
+numpy==2.4.6
+matplotlib==3.10.9
+pytest
+
+# Additional baseline models. Each is imported lazily inside its factory in
+# experiments/lib/baselines.py, so a missing package only drops that one baseline row;
+# the core benchmark and the full test suite run without any of these installed.
+xgboost==3.3.0
+catboost==1.2.10
+quantile-forest==1.4.2
+pygam==0.12.0
+
+# Extrapolation-designed baselines. engression's seeded network initialization and RNG stream live
+# in torch, not in the engression package, so torch is what actually fixes that row's numbers: a
+# different torch version should be expected to change them. adaXT backs the vendored Xtrapolation
+# under third_party/xtrapolation/ (the 'xtrapolation' routed row) and owns every stochastic and
+# structural choice in it — see third_party/xtrapolation/VENDORED.md, "Versions exercised".
+# pydantic only supplies that package's config objects and carries no numerical behavior.
+# A run that mixes engression with xgboost or catboost needs OMP_NUM_THREADS=1 (the engression shim
+# and tests/conftest.py both set it): torch and xgboost each carry their own OpenMP runtime, and an
+# xgboost fit segfaults with torch already loaded.
+engression==0.1.14
+torch==2.12.0
+adaXT==1.5.1
+pydantic==2.13.4
+
+# Offline LLM rule elicitation via AWS Bedrock (imported lazily inside
+# experiments/lib/llm.py). Not needed to reproduce the benchmark: the elicited
+# JSON files are frozen under results/.
+boto3==1.43.33
+python-dotenv==1.2.2

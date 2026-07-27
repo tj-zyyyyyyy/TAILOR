@@ -1,0 +1,52 @@
+"""Shared constants for the paper-deliverables pipeline (results/paper/ only)."""
+
+from experiments.method.config import REPO_ROOT
+
+PAPER_OUT = REPO_ROOT / 'results' / 'paper'
+RUNS_DIR = PAPER_OUT / 'runs'
+STORED_ALL_DIR = REPO_ROOT / 'results' / 'benchmark_all'
+STORED_ALL = STORED_ALL_DIR / 'table_core_border_ood.csv'
+STORED_K3 = REPO_ROOT / 'results' / 'benchmark_all_k3' / 'table_core_border_ood.csv'
+
+# Group B replacement specialists (additive-spline row left blank in the paper).
+GROUPB_SPECIALISTS = ('ridge', 'lineartree', 'poly2', 'mlp')
+
+# Mirrors run_benchmark._splice_rows' staleness guard columns.
+LGBM_CHECK_COLS = ('n_core', 'n_border', 'n_ood', 'RMSE_core', 'RMSE_border', 'RMSE_ood')
+
+# Statistics spec: paired dataset bootstrap with a fixed seed.
+BOOT_SEED = 20260722
+BOOT_B = 10000
+TIE_TOL_LOG = 1e-4
+
+# Table 4 model rows: (paper label, stored/emitted model name, group).
+# Group X = models whose design target IS beyond-range behavior: engression and rerf are
+# standalone rows (they serve every stratum, like group A), xtrapolation is routed OOD-only
+# (core == border == LightGBM, like group B). They share a block in the paper table because
+# what distinguishes them from A/B is the design intent, not the deployment.
+TABLE4_ROWS = (
+    ('LightGBM (reference)', 'lgbm', 'A'),
+    ('Ridge', 'ridge', 'A'),
+    ('Polynomial ridge', 'poly2', 'A'),
+    ('Linear-leaf ensemble', 'lineartree', 'A'),
+    ('XGBoost', 'xgboost', 'A'),
+    ('CatBoost', 'catboost', 'A'),
+    ('Gaussian process (RBF)', 'gp_rbf', 'A'),
+    ('MLP', 'mlp', 'A'),
+    ('Ridge (border fit)', 'ood_repl_ridge_dy_border', 'B'),
+    ('Linear tree (border fit)', 'ood_repl_lineartree_dy_border', 'B'),
+    ('Polynomial (border fit)', 'ood_repl_poly2_dy_border', 'B'),
+    ('MLP (border fit)', 'ood_repl_mlp_dy_border', 'B'),
+    ('Ridge (residual)', 'ood_repl_ridge_res_global', 'B'),
+    ('Linear tree (residual)', 'ood_repl_lineartree_res_global', 'B'),
+    ('Polynomial (residual)', 'ood_repl_poly2_res_global', 'B'),
+    ('MLP (residual)', 'ood_repl_mlp_res_global', 'B'),
+    ('Ridge (residual, border)', 'ood_repl_ridge_res_border', 'B'),
+    ('Linear tree (residual, border)', 'ood_repl_lineartree_res_border', 'B'),
+    ('Polynomial (residual, border)', 'ood_repl_poly2_res_border', 'B'),
+    ('MLP (residual, border)', 'ood_repl_mlp_res_border', 'B'),
+    ('Engression', 'engression', 'X'),
+    ('RERF', 'rerf', 'X'),
+    ('Xtrapolation', 'xtrapolation', 'X'),
+    ('TAILOR (ours)', 'gam', 'C'),
+)

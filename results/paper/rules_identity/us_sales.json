@@ -1,0 +1,33 @@
+{
+  "dataset_key": "us_sales",
+  "dataset_label": "US Regional Sales",
+  "feature_rules": {
+    "Discount Applied": {
+      "confidence": 0.65,
+      "direction": -1,
+      "rationale": "Higher discounts reduce the effective unit price; as discount approaches its theoretical maximum of 1.0, the price approaches zero, so the decline decelerates and levels off near zero.",
+      "regime": "decelerating"
+    },
+    "Unit Cost": {
+      "confidence": 0.8,
+      "direction": 1,
+      "rationale": "Unit Price is typically set as a markup over unit cost; as unit cost increases beyond its observed range, unit price is expected to rise at a roughly proportional (steady) rate.",
+      "regime": "steady"
+    }
+  },
+  "meta": {
+    "elicited_utc": "2026-07-26T09:55:37+00:00",
+    "model": "global.anthropic.claude-sonnet-4-6",
+    "prompt_version": "v3-names-only",
+    "provider": "aws_bedrock",
+    "saw_target_values": false,
+    "source": "kaggle_column_names",
+    "variant": "identity"
+  },
+  "target": {
+    "lower": null,
+    "rationale": "identity-transform ablation",
+    "support": "real",
+    "upper": null
+  }
+}

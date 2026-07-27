@@ -1,0 +1,51 @@
+{
+  "dataset_key": "crop_farm",
+  "dataset_label": "Farm Crop Yield",
+  "feature_rules": {
+    "farm_size_hectares": {
+      "confidence": 0.3,
+      "direction": 0,
+      "rationale": "Farm size affects total production but yield per hectare is largely scale-neutral beyond the observed range; management diseconomies at very large scale could slightly reduce per-hectare yield, but the effect is uncertain enough to abstain.",
+      "regime": "steady"
+    },
+    "fertilizer_kg": {
+      "confidence": 0.75,
+      "direction": 1,
+      "rationale": "Fertilizer increases yield up to an agronomic optimum, but beyond the observed maximum (~3000 kg) over-fertilization causes nutrient toxicity, soil acidification, and osmotic stress, eventually reducing yield.",
+      "regime": "turning"
+    },
+    "rainfall_mm": {
+      "confidence": 0.72,
+      "direction": 1,
+      "rationale": "Moderate rainfall increases yield, but beyond the observed maximum (~2000 mm) excess water causes waterlogging, root disease, and nutrient leaching, eventually reducing yield \u2014 a classic hump-shaped response.",
+      "regime": "turning"
+    },
+    "soil_quality_index": {
+      "confidence": 0.8,
+      "direction": 1,
+      "rationale": "Higher soil quality consistently improves yield, but the scale is bounded at 10 and gains diminish as soil approaches optimal fertility; the relationship levels off near the top of the scale.",
+      "regime": "decelerating"
+    },
+    "sunlight_hours": {
+      "confidence": 0.65,
+      "direction": 1,
+      "rationale": "More sunlight generally increases photosynthesis and yield, but beyond ~12 hours (already near the observed max) heat stress and evapotranspiration losses dampen further gains, causing the response to level off or slightly reverse.",
+      "regime": "decelerating"
+    }
+  },
+  "meta": {
+    "elicited_utc": "2026-07-26T09:57:23+00:00",
+    "model": "global.anthropic.claude-sonnet-4-6",
+    "prompt_version": "v3-names-only",
+    "provider": "aws_bedrock",
+    "saw_target_values": false,
+    "source": "kaggle_column_names",
+    "variant": "identity"
+  },
+  "target": {
+    "lower": null,
+    "rationale": "identity-transform ablation",
+    "support": "real",
+    "upper": null
+  }
+}

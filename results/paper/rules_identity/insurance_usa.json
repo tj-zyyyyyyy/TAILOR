@@ -1,0 +1,39 @@
+{
+  "dataset_key": "insurance_usa",
+  "dataset_label": "Medical Insurance Cost USA",
+  "feature_rules": {
+    "bmi": {
+      "confidence": 0.7,
+      "direction": 1,
+      "rationale": "Higher BMI is associated with greater health risks and comorbidities; beyond the observed maximum, costs likely continue rising, potentially accelerating as extreme obesity drives disproportionately higher medical utilization.",
+      "regime": "accelerating"
+    },
+    "bmi_age_interaction": {
+      "confidence": 0.65,
+      "direction": 1,
+      "rationale": "This interaction term combines two positive drivers of cost (BMI and age); beyond the observed maximum it likely continues to push charges upward, with an accelerating pattern reflecting compounding risk from both older age and higher BMI simultaneously.",
+      "regime": "accelerating"
+    },
+    "risk_score": {
+      "confidence": 0.75,
+      "direction": 1,
+      "rationale": "A composite risk score by construction captures cumulative health risk; as it grows beyond its observed range, charges should continue rising, likely accelerating since high-risk individuals tend to incur disproportionately large costs.",
+      "regime": "accelerating"
+    }
+  },
+  "meta": {
+    "elicited_utc": "2026-07-26T09:52:58+00:00",
+    "model": "global.anthropic.claude-sonnet-4-6",
+    "prompt_version": "v3-names-only",
+    "provider": "aws_bedrock",
+    "saw_target_values": false,
+    "source": "kaggle_column_names",
+    "variant": "identity"
+  },
+  "target": {
+    "lower": null,
+    "rationale": "identity-transform ablation",
+    "support": "real",
+    "upper": null
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "dataset_key": "india_house",
+  "dataset_label": "India House Price Prediction Challenge",
+  "types": {
+    "UNDER_CONSTRUCTION": "Binary",
+    "RERA": "Binary",
+    "BHK_NO.": "Integer",
+    "SQUARE_FT": "Continuous",
+    "READY_TO_MOVE": "Binary",
+    "RESALE": "Binary",
+    "LONGITUDE": "Continuous",
+    "LATITUDE": "Continuous"
+  },
+  "meta": {
+    "model": "global.anthropic.claude-sonnet-4-6",
+    "provider": "aws_bedrock",
+    "prompt_version": "v3-types",
+    "elicited_utc": "2026-07-26T09:25:56+00:00",
+    "saw_target_values": false,
+    "n_continuous": 3,
+    "n_columns": 8
+  }
+}

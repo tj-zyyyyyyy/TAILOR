@@ -1,0 +1,39 @@
+{
+  "dataset_key": "crop_yield_india",
+  "dataset_label": "Crop Yield in Indian States",
+  "feature_rules": {
+    "Annual_Rainfall": {
+      "confidence": 0.55,
+      "direction": 1,
+      "rationale": "Moderate rainfall increases yield, but excessive rainfall causes waterlogging, flooding, and crop damage, so beyond the observed maximum the relationship likely turns negative.",
+      "regime": "turning"
+    },
+    "Fertilizer": {
+      "confidence": 0.6,
+      "direction": 1,
+      "rationale": "Fertilizer application increases yield up to a point via nutrient supply, but returns diminish with excess due to nutrient saturation and potential toxicity; at extreme values a turning/plateau is plausible but deceleration is the dominant expected shape.",
+      "regime": "decelerating"
+    },
+    "Pesticide": {
+      "confidence": 0.5,
+      "direction": 1,
+      "rationale": "Pesticide use reduces crop losses from pests and initially raises yield, but very high doses can be phytotoxic and harm beneficial organisms, suggesting a peak followed by decline beyond the observed range.",
+      "regime": "turning"
+    }
+  },
+  "meta": {
+    "elicited_utc": "2026-07-26T09:56:34+00:00",
+    "model": "global.anthropic.claude-sonnet-4-6",
+    "prompt_version": "v3-names-only",
+    "provider": "aws_bedrock",
+    "saw_target_values": false,
+    "source": "kaggle_column_names",
+    "variant": "identity"
+  },
+  "target": {
+    "lower": null,
+    "rationale": "identity-transform ablation",
+    "support": "real",
+    "upper": null
+  }
+}

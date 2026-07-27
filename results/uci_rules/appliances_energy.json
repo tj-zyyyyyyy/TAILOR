@@ -1,0 +1,164 @@
+{
+  "dataset_key": "appliances_energy",
+  "dataset_label": "Appliances Energy Prediction",
+  "feature_rules": {
+    "Press_mm_hg": {
+      "confidence": 0.15,
+      "direction": 0,
+      "rationale": "Atmospheric pressure has no direct causal link to appliance energy consumption; any correlation is likely indirect and weak.",
+      "regime": "steady"
+    },
+    "RH_1": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Indoor humidity in kitchen area has weak and ambiguous relationship with appliance energy; no strong directional prior.",
+      "regime": "steady"
+    },
+    "RH_2": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Living room humidity has weak and uncertain relationship with appliance energy beyond observed range.",
+      "regime": "steady"
+    },
+    "RH_3": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Laundry room humidity has uncertain relationship with appliance energy beyond observed range.",
+      "regime": "steady"
+    },
+    "RH_4": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Office room humidity has weak and uncertain relationship with appliance energy.",
+      "regime": "steady"
+    },
+    "RH_5": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Bathroom humidity already spans a wide range (up to ~96%); near saturation, further increases are physically constrained and relationship with appliance energy is unclear.",
+      "regime": "steady"
+    },
+    "RH_6": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Outside-facing area humidity already spans nearly full range (1-99.9%); no meaningful extrapolation possible beyond observed maximum.",
+      "regime": "steady"
+    },
+    "RH_7": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Ironing room humidity has weak and uncertain relationship with appliance energy.",
+      "regime": "steady"
+    },
+    "RH_8": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Teenager room humidity has weak and uncertain relationship with appliance energy.",
+      "regime": "steady"
+    },
+    "RH_9": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Parents room humidity has weak and uncertain relationship with appliance energy.",
+      "regime": "steady"
+    },
+    "RH_out": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Outdoor humidity already spans nearly full range (24-100%); relationship with appliance energy is weak and uncertain beyond observed maximum.",
+      "regime": "steady"
+    },
+    "T1": {
+      "confidence": 0.25,
+      "direction": 0,
+      "rationale": "Kitchen/living area temperature has a complex, non-monotonic relationship with appliance use; higher indoor temps may reduce heating appliances but increase cooling; no clear directional prior beyond observed range.",
+      "regime": "steady"
+    },
+    "T2": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Living room temperature relationship with appliance energy is ambiguous; higher temps could reduce heating but increase cooling appliances.",
+      "regime": "steady"
+    },
+    "T3": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Laundry room temperature has ambiguous relationship with appliance energy; no strong directional prior.",
+      "regime": "steady"
+    },
+    "T4": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Office room temperature has ambiguous relationship with appliance energy; no strong directional prior.",
+      "regime": "steady"
+    },
+    "T5": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Bathroom temperature has ambiguous relationship with appliance energy; no strong directional prior.",
+      "regime": "steady"
+    },
+    "T6": {
+      "confidence": 0.45,
+      "direction": -1,
+      "rationale": "T6 is an outside-facing or unheated area; higher outdoor-adjacent temperatures reduce heating appliance demand, but effect likely levels off as heating need approaches zero.",
+      "regime": "decelerating"
+    },
+    "T7": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Ironing room temperature has ambiguous relationship with appliance energy; no strong directional prior.",
+      "regime": "steady"
+    },
+    "T8": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Teenager room temperature has ambiguous relationship with appliance energy; no strong directional prior.",
+      "regime": "steady"
+    },
+    "T9": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Parents room temperature has ambiguous relationship with appliance energy; no strong directional prior.",
+      "regime": "steady"
+    },
+    "T_out": {
+      "confidence": 0.5,
+      "direction": -1,
+      "rationale": "Higher outdoor temperatures reduce heating appliance demand; effect decelerates as heating need approaches zero and cooling appliances may partially offset the reduction.",
+      "regime": "decelerating"
+    },
+    "Tdewpoint": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Dew point temperature is correlated with outdoor temperature and humidity but has ambiguous direct relationship with appliance energy beyond observed range.",
+      "regime": "steady"
+    },
+    "Visibility": {
+      "confidence": 0.15,
+      "direction": 0,
+      "rationale": "Visibility is a proxy for weather conditions but has no direct causal link to appliance energy; any correlation is indirect and uncertain.",
+      "regime": "steady"
+    },
+    "Windspeed": {
+      "confidence": 0.35,
+      "direction": 1,
+      "rationale": "Higher wind speeds increase building heat loss, potentially increasing heating appliance demand; effect likely decelerates as insulation limits further heat loss at extreme wind speeds.",
+      "regime": "decelerating"
+    }
+  },
+  "meta": {
+    "elicited_utc": "2026-07-26T09:57:02+00:00",
+    "model": "global.anthropic.claude-sonnet-4-6",
+    "prompt_version": "v3",
+    "provider": "aws_bedrock",
+    "saw_target_values": false,
+    "source": "uci_metadata"
+  },
+  "target": {
+    "lower": 0.0,
+    "rationale": "Appliance energy consumption in Wh is physically non-negative (cannot consume negative energy), with no fixed upper bound by definition.",
+    "support": "lower",
+    "upper": null
+  }
+}

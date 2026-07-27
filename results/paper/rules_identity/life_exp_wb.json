@@ -1,0 +1,81 @@
+{
+  "dataset_key": "life_exp_wb",
+  "dataset_label": "Life Expectancy and Socio-Economic (World Bank)",
+  "feature_rules": {
+    "CO2": {
+      "confidence": 0.25,
+      "direction": 0,
+      "rationale": "CO2 emissions are a proxy for industrialization and economic activity, which correlate positively with life expectancy at lower levels, but at very high emissions (large populous countries) the relationship is confounded by country size and development heterogeneity. Abstaining due to high confounding.",
+      "regime": "steady"
+    },
+    "Communicable": {
+      "confidence": 0.6,
+      "direction": -1,
+      "rationale": "Higher communicable disease burden reduces life expectancy, but this count is also population-size driven. The negative direction is expected but the magnitude of effect per unit decelerates at very large counts due to population scaling.",
+      "regime": "decelerating"
+    },
+    "Corruption": {
+      "confidence": 0.6,
+      "direction": -1,
+      "rationale": "Higher corruption scores (indicating more corruption) are associated with weaker institutions, poorer public health infrastructure, and lower life expectancy. The relationship is expected to be roughly steady across the scale.",
+      "regime": "steady"
+    },
+    "Education Expenditure %": {
+      "confidence": 0.65,
+      "direction": 1,
+      "rationale": "Greater education investment correlates with better health literacy and outcomes, improving life expectancy, but with diminishing returns beyond a certain threshold.",
+      "regime": "decelerating"
+    },
+    "Health Expenditure %": {
+      "confidence": 0.72,
+      "direction": 1,
+      "rationale": "Higher health spending as a share of GDP generally improves life expectancy, but with diminishing returns at high levels; very high percentages may also reflect sick populations spending more reactively rather than preventively.",
+      "regime": "decelerating"
+    },
+    "Injuries": {
+      "confidence": 0.25,
+      "direction": 0,
+      "rationale": "Injury counts are heavily driven by population size, making the relationship with life expectancy highly confounded. Abstaining due to population-size confounding dominating any direct health signal.",
+      "regime": "steady"
+    },
+    "NonCommunicable": {
+      "confidence": 0.25,
+      "direction": 0,
+      "rationale": "Non-communicable disease counts are strongly population-size dependent and can be associated with both aging (higher life expectancy) and poor lifestyle outcomes (lower life expectancy). Direction is ambiguous; abstaining.",
+      "regime": "steady"
+    },
+    "Prevelance of Undernourishment": {
+      "confidence": 0.82,
+      "direction": -1,
+      "rationale": "Higher undernourishment strongly reduces life expectancy through malnutrition and disease vulnerability. The effect likely decelerates at extreme values as other compounding mortality factors dominate.",
+      "regime": "decelerating"
+    },
+    "Sanitation": {
+      "confidence": 0.85,
+      "direction": 1,
+      "rationale": "Better sanitation access strongly reduces infectious disease burden and improves life expectancy. The feature is bounded at 100%, so beyond the observed range the effect must decelerate and plateau as it approaches full coverage.",
+      "regime": "decelerating"
+    },
+    "Unemployment": {
+      "confidence": 0.65,
+      "direction": -1,
+      "rationale": "Higher unemployment is associated with poverty, stress, and reduced healthcare access, lowering life expectancy. The effect likely decelerates at extreme unemployment as the most vulnerable populations are already captured.",
+      "regime": "decelerating"
+    }
+  },
+  "meta": {
+    "elicited_utc": "2026-07-26T09:53:51+00:00",
+    "model": "global.anthropic.claude-sonnet-4-6",
+    "prompt_version": "v3-names-only",
+    "provider": "aws_bedrock",
+    "saw_target_values": false,
+    "source": "kaggle_column_names",
+    "variant": "identity"
+  },
+  "target": {
+    "lower": null,
+    "rationale": "identity-transform ablation",
+    "support": "real",
+    "upper": null
+  }
+}

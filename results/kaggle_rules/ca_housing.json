@@ -1,0 +1,44 @@
+{
+  "dataset_key": "ca_housing",
+  "dataset_label": "California Housing Prices",
+  "feature_rules": {
+    "housing_median_age": {
+      "confidence": 0.3,
+      "direction": 0,
+      "rationale": "Older housing stock can be in desirable established neighborhoods (positive) or reflect depreciation (negative). The net effect past 52 years is ambiguous; abstaining from a directional claim is prudent.",
+      "regime": "steady"
+    },
+    "latitude": {
+      "confidence": 0.45,
+      "direction": -1,
+      "rationale": "Higher latitudes in California move away from the expensive coastal metros (LA, Bay Area) toward less dense northern regions. Beyond the observed maximum (~42\u00b0N), house values would likely be lower and level off, though the relationship is noisy.",
+      "regime": "decelerating"
+    },
+    "longitude": {
+      "confidence": 0.5,
+      "direction": 0,
+      "rationale": "Longitude in California is a geographic proxy for coastal vs. inland location. The relationship is non-monotonic (coastal areas near both ends can be expensive), so extrapolation beyond the observed range has no clear directional prior.",
+      "regime": "turning"
+    },
+    "median_income": {
+      "confidence": 0.75,
+      "direction": 1,
+      "rationale": "Higher median income is strongly positively associated with house values, but at very high income levels (luxury tier, well beyond the observed max of 15) the marginal effect on median house value likely diminishes as the market becomes thin and prices are already at a ceiling for the median measure.",
+      "regime": "decelerating"
+    }
+  },
+  "meta": {
+    "elicited_utc": "2026-07-26T09:52:14+00:00",
+    "model": "global.anthropic.claude-sonnet-4-6",
+    "prompt_version": "v3-names-only",
+    "provider": "aws_bedrock",
+    "saw_target_values": false,
+    "source": "kaggle_column_names"
+  },
+  "target": {
+    "lower": 0.0,
+    "rationale": "House values are non-negative by definition (a price cannot be negative), but there is no fixed upper bound imposed by the measurement scale itself.",
+    "support": "lower",
+    "upper": null
+  }
+}

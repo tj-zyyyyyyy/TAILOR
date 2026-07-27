@@ -1,0 +1,99 @@
+{
+  "dataset_key": "greenhouse_yield",
+  "dataset_label": "Greenhouse Crop Yields",
+  "feature_rules": {
+    "avg_temperature_C": {
+      "confidence": 0.7,
+      "direction": -1,
+      "rationale": "The observed range already extends into warm territory (up to 32\u00b0C). Beyond this, heat stress on greenhouse crops accelerates yield decline as enzymatic and photosynthetic processes are increasingly impaired.",
+      "regime": "accelerating"
+    },
+    "co2_ppm": {
+      "confidence": 0.75,
+      "direction": 1,
+      "rationale": "CO2 enrichment boosts photosynthesis but with diminishing returns; beyond ~1200 ppm the marginal benefit flattens as other factors (light, temperature, nutrients) become limiting.",
+      "regime": "decelerating"
+    },
+    "fertilizer_K_kg_ha": {
+      "confidence": 0.55,
+      "direction": -1,
+      "rationale": "Potassium also has an optimum; very high K levels cause ionic imbalances and antagonize Ca and Mg uptake, likely reversing yield gains seen at moderate levels.",
+      "regime": "turning"
+    },
+    "fertilizer_N_kg_ha": {
+      "confidence": 0.6,
+      "direction": -1,
+      "rationale": "Nitrogen has a clear optimum; beyond the observed maximum (250 kg/ha), excess N causes salt stress, luxury consumption, and toxicity, reversing any remaining positive effect.",
+      "regime": "turning"
+    },
+    "fertilizer_P_kg_ha": {
+      "confidence": 0.4,
+      "direction": 0,
+      "rationale": "Phosphorus effects on yield are complex; beyond the observed range, excess P can induce micronutrient deficiencies, but the direction is uncertain enough to abstain.",
+      "regime": "decelerating"
+    },
+    "humidity_percent": {
+      "confidence": 0.65,
+      "direction": -1,
+      "rationale": "The observed range already reaches 100%, so extrapolation is physically bounded. Near saturation, disease pressure and reduced transpiration-driven nutrient uptake sharply reduce yield.",
+      "regime": "accelerating"
+    },
+    "irrigation_mm": {
+      "confidence": 0.65,
+      "direction": 1,
+      "rationale": "Beyond the observed range, additional irrigation continues to relieve water limitation and support higher yield at a roughly constant rate.",
+      "regime": "steady"
+    },
+    "light_intensity_lux": {
+      "confidence": 0.75,
+      "direction": 1,
+      "rationale": "Photosynthesis saturates at high light intensities; beyond the observed maximum, additional light yields progressively smaller gains and may eventually cause photoinhibition.",
+      "regime": "decelerating"
+    },
+    "max_temperature_C": {
+      "confidence": 0.7,
+      "direction": -1,
+      "rationale": "Extreme daily maximum temperatures beyond 34\u00b0C cause increasing heat stress, flower abortion, and reduced photosynthesis, with damage accelerating as temperatures rise further.",
+      "regime": "accelerating"
+    },
+    "min_temperature_C": {
+      "confidence": 0.5,
+      "direction": -1,
+      "rationale": "Very high minimum temperatures reduce the diurnal temperature differential needed for assimilate partitioning, likely causing a gradual yield decline that levels off as other factors become limiting.",
+      "regime": "decelerating"
+    },
+    "pest_severity": {
+      "confidence": 0.8,
+      "direction": -1,
+      "rationale": "Higher pest severity causes progressively greater crop damage; beyond the observed maximum, yield losses accelerate as plant tissue destruction and stress compound.",
+      "regime": "accelerating"
+    },
+    "photoperiod_hours": {
+      "confidence": 0.6,
+      "direction": 1,
+      "rationale": "Longer photoperiods generally increase daily carbon gain up to a point, but returns diminish as the plant approaches its light saturation point and dark-period requirements for some crops.",
+      "regime": "decelerating"
+    },
+    "soil_pH": {
+      "confidence": 0.65,
+      "direction": -1,
+      "rationale": "The observed range reaches pH 8; beyond this, alkaline conditions increasingly impair nutrient availability (especially Fe, Mn, Zn), causing accelerating yield decline.",
+      "regime": "accelerating"
+    }
+  },
+  "meta": {
+    "elicited_utc": "2026-07-26T09:57:41+00:00",
+    "model": "global.anthropic.claude-sonnet-4-6",
+    "prompt_version": "v3-names-only",
+    "provider": "aws_bedrock",
+    "saw_target_values": false,
+    "source": "kaggle_column_names",
+    "variant": "identity"
+  },
+  "target": {
+    "lower": null,
+    "rationale": "identity-transform ablation",
+    "support": "real",
+    "upper": null
+  }
+}

@@ -1,0 +1,18 @@
+
+dataset_name,extended_data
+row_count * column_count,28143 * 8
+
+column_name,inferred_type,missing_values,mean,median,standard_deviation,min,q1,q3,max,range,iqr
+model_year,numeric,0,2013.45677433,2015,6.84753595844,1974,2009,2019,2024,50,10
+brand,categorical,0,,,,,,,,,
+model,text,0,,,,,,,,,
+type,categorical,0,,,,,,,,,
+miles_per_gallon,numeric,17,21.7692419825,20,13.472177356,-1,17,24,234,235,7
+premium_version,boolean,0,0.533525210532,1,0.49888365762,0,0,1,1,1,1
+msrp,numeric,17,57365.3547963,41200,61463.266637,0,30000,64000,2500000,2500000,34000
+collection_car,boolean,0,0.137298795438,0,0.344168628936,0,0,0,1,1,0
+
+
+
+
+

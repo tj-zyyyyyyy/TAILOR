@@ -1,0 +1,19 @@
+
+dataset_name,house_price_bd
+row_count * column_count,3865 * 9
+
+column_name,inferred_type,missing_values,mean,median,standard_deviation,min,q1,q3,max,range,iqr
+Title,text,0,,,,,,,,,
+Bedrooms,numeric,1001,3.13303072626,3,2.21545671214,1,3,3,50,49,0
+Bathrooms,numeric,1001,2.99266759777,3,0.978434245629,1,3,3,10,9,0
+Floor_no,categorical,684,4.4467614534,4,2.67558371202,1,2,6,18,17,4
+Occupancy_status,categorical,99,,,,,,,,,
+Floor_area,numeric,99,1940.29952204,1380,6024.92193541,84,1100,1860,195840,195756,760
+City,categorical,0,,,,,,,,,
+Price_in_taka,text,0,,,,,,,,,
+Location,text,6,,,,,,,,,
+
+
+
+
+

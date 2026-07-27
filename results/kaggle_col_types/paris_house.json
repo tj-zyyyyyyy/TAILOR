@@ -1,0 +1,31 @@
+{
+  "dataset_key": "paris_house",
+  "dataset_label": "Paris Housing Prices",
+  "types": {
+    "squareMeters": "Continuous",
+    "numberOfRooms": "Integer",
+    "hasYard": "Binary",
+    "hasPool": "Binary",
+    "floors": "Integer",
+    "cityCode": "Categorical",
+    "cityPartRange": "Categorical",
+    "numPrevOwners": "Integer",
+    "made": "Integer",
+    "isNewBuilt": "Binary",
+    "hasStormProtector": "Binary",
+    "basement": "Continuous",
+    "attic": "Continuous",
+    "garage": "Continuous",
+    "hasStorageRoom": "Binary",
+    "hasGuestRoom": "Integer"
+  },
+  "meta": {
+    "model": "global.anthropic.claude-sonnet-4-6",
+    "provider": "aws_bedrock",
+    "prompt_version": "v3-types",
+    "elicited_utc": "2026-07-26T09:25:59+00:00",
+    "saw_target_values": false,
+    "n_continuous": 4,
+    "n_columns": 16
+  }
+}

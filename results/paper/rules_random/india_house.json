@@ -1,0 +1,40 @@
+{
+  "dataset_key": "india_house",
+  "dataset_label": "India House Price Prediction Challenge",
+  "feature_rules": {
+    "LATITUDE": {
+      "confidence": 1.0,
+      "direction": -1,
+      "rationale": "random control",
+      "regime": "steady"
+    },
+    "LONGITUDE": {
+      "confidence": 1.0,
+      "direction": 1,
+      "rationale": "random control",
+      "regime": "turning"
+    },
+    "SQUARE_FT": {
+      "confidence": 1.0,
+      "direction": 1,
+      "rationale": "random control",
+      "regime": "steady"
+    }
+  },
+  "meta": {
+    "elicited_utc": "2026-07-26T09:52:26+00:00",
+    "model": "global.anthropic.claude-sonnet-4-6",
+    "prompt_version": "v3-names-only",
+    "provider": "aws_bedrock",
+    "saw_target_values": false,
+    "seed": 42,
+    "source": "kaggle_column_names",
+    "variant": "random"
+  },
+  "target": {
+    "lower": 0.0,
+    "rationale": "House prices are non-negative by definition (a price cannot be negative), but have no fixed upper bound.",
+    "support": "lower",
+    "upper": null
+  }
+}

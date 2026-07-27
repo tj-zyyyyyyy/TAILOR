@@ -1,0 +1,489 @@
+{
+  "dataset_key": "superconductivity",
+  "dataset_label": "Superconductivity Data",
+  "feature_rules": {
+    "entropy_Density": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Entropy of density: no clear monotonic Tc relationship.",
+      "regime": "steady"
+    },
+    "entropy_ElectronAffinity": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Entropy of electron affinity: no clear monotonic Tc relationship.",
+      "regime": "steady"
+    },
+    "entropy_FusionHeat": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Entropy of fusion heat: no clear monotonic Tc relationship.",
+      "regime": "steady"
+    },
+    "entropy_ThermalConductivity": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Entropy of thermal conductivity: no clear monotonic Tc relationship.",
+      "regime": "steady"
+    },
+    "entropy_Valence": {
+      "confidence": 0.3,
+      "direction": 1,
+      "rationale": "Higher valence diversity may support complex electronic structures; weak positive, saturating near max entropy.",
+      "regime": "decelerating"
+    },
+    "entropy_atomic_mass": {
+      "confidence": 0.35,
+      "direction": 1,
+      "rationale": "Higher compositional diversity (entropy) is weakly associated with complex structures that can support higher Tc, but effect saturates; already near max entropy.",
+      "regime": "decelerating"
+    },
+    "entropy_atomic_radius": {
+      "confidence": 0.3,
+      "direction": 1,
+      "rationale": "Higher diversity in atomic radii may support complex structures; weak positive, saturating.",
+      "regime": "decelerating"
+    },
+    "entropy_fie": {
+      "confidence": 0.3,
+      "direction": 1,
+      "rationale": "Higher FIE diversity may correlate with complex electronic structures; weak positive association, saturating.",
+      "regime": "decelerating"
+    },
+    "gmean_Density": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Geometric mean density: no clear monotonic Tc relationship.",
+      "regime": "steady"
+    },
+    "gmean_ElectronAffinity": {
+      "confidence": 0.25,
+      "direction": 1,
+      "rationale": "Geometric mean electron affinity: weak positive, decelerating.",
+      "regime": "decelerating"
+    },
+    "gmean_FusionHeat": {
+      "confidence": 0.25,
+      "direction": 1,
+      "rationale": "Geometric mean fusion heat: weak positive, decelerating.",
+      "regime": "decelerating"
+    },
+    "gmean_ThermalConductivity": {
+      "confidence": 0.25,
+      "direction": -1,
+      "rationale": "Geometric mean thermal conductivity: weak negative, decelerating.",
+      "regime": "decelerating"
+    },
+    "gmean_Valence": {
+      "confidence": 0.3,
+      "direction": 1,
+      "rationale": "Geometric mean valence: similar non-monotonic relationship.",
+      "regime": "turning"
+    },
+    "gmean_atomic_mass": {
+      "confidence": 0.25,
+      "direction": 0,
+      "rationale": "Geometric mean atomic mass shows no clear monotonic trend with Tc across diverse superconductor classes.",
+      "regime": "steady"
+    },
+    "gmean_atomic_radius": {
+      "confidence": 0.25,
+      "direction": 1,
+      "rationale": "Geometric mean atomic radius: weak positive association, decelerating.",
+      "regime": "decelerating"
+    },
+    "gmean_fie": {
+      "confidence": 0.3,
+      "direction": -1,
+      "rationale": "Geometric mean FIE: higher values suggest less metallic character, weakly negative association with Tc.",
+      "regime": "decelerating"
+    },
+    "mean_Density": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Density relationship with Tc is non-monotonic across superconductor families; abstaining.",
+      "regime": "steady"
+    },
+    "mean_ElectronAffinity": {
+      "confidence": 0.3,
+      "direction": 1,
+      "rationale": "Higher electron affinity loosely associated with elements that participate in charge-transfer superconductivity; weak positive, decelerating.",
+      "regime": "decelerating"
+    },
+    "mean_FusionHeat": {
+      "confidence": 0.3,
+      "direction": 1,
+      "rationale": "Higher fusion heat loosely associated with stronger bonding and some high-Tc materials; weak positive, decelerating.",
+      "regime": "decelerating"
+    },
+    "mean_ThermalConductivity": {
+      "confidence": 0.3,
+      "direction": -1,
+      "rationale": "Very high thermal conductivity elements (e.g., Cu, Ag) are often poor superconductors; weak negative association beyond observed range, decelerating.",
+      "regime": "decelerating"
+    },
+    "mean_Valence": {
+      "confidence": 0.35,
+      "direction": 1,
+      "rationale": "Valence has a non-monotonic relationship with Tc; intermediate valence electrons (d-band filling) favor superconductivity, so very high mean valence may decrease Tc.",
+      "regime": "turning"
+    },
+    "mean_atomic_mass": {
+      "confidence": 0.25,
+      "direction": 0,
+      "rationale": "Relationship between mean atomic mass and Tc is non-monotonic across superconductor families; no reliable directional prior beyond observed range.",
+      "regime": "steady"
+    },
+    "mean_atomic_radius": {
+      "confidence": 0.3,
+      "direction": 1,
+      "rationale": "Larger atomic radii loosely associated with softer lattices and some high-Tc families; weak positive, decelerating.",
+      "regime": "decelerating"
+    },
+    "mean_fie": {
+      "confidence": 0.35,
+      "direction": -1,
+      "rationale": "Higher first ionization energy generally indicates less metallic, less conductive character, weakly associated with lower Tc; effect likely decelerates.",
+      "regime": "decelerating"
+    },
+    "range_Density": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Range of density: no clear monotonic Tc relationship.",
+      "regime": "steady"
+    },
+    "range_ElectronAffinity": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Range of electron affinity: no clear monotonic Tc relationship.",
+      "regime": "steady"
+    },
+    "range_FusionHeat": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Range of fusion heat: no clear monotonic Tc relationship.",
+      "regime": "steady"
+    },
+    "range_ThermalConductivity": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Range of thermal conductivity: no clear monotonic Tc relationship.",
+      "regime": "steady"
+    },
+    "range_atomic_mass": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Range of atomic mass reflects compositional spread; no clear monotonic Tc relationship.",
+      "regime": "steady"
+    },
+    "range_fie": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Range of FIE: no clear monotonic Tc relationship.",
+      "regime": "steady"
+    },
+    "std_Density": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Std of density: no clear monotonic Tc relationship.",
+      "regime": "steady"
+    },
+    "std_ElectronAffinity": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Std of electron affinity: no clear monotonic Tc relationship.",
+      "regime": "steady"
+    },
+    "std_FusionHeat": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Std of fusion heat: no clear monotonic Tc relationship.",
+      "regime": "steady"
+    },
+    "std_ThermalConductivity": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Std of thermal conductivity: no clear monotonic Tc relationship.",
+      "regime": "steady"
+    },
+    "std_Valence": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Std of valence: no clear monotonic Tc relationship.",
+      "regime": "steady"
+    },
+    "std_atomic_mass": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Standard deviation of atomic mass: no clear monotonic Tc relationship.",
+      "regime": "steady"
+    },
+    "std_atomic_radius": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Std of atomic radius: no reliable directional prior.",
+      "regime": "steady"
+    },
+    "std_fie": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Std of FIE: no clear monotonic Tc relationship.",
+      "regime": "steady"
+    },
+    "wtd_entropy_Density": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Weighted entropy of density: no reliable directional prior.",
+      "regime": "steady"
+    },
+    "wtd_entropy_ElectronAffinity": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Weighted entropy of electron affinity: no reliable directional prior.",
+      "regime": "steady"
+    },
+    "wtd_entropy_FusionHeat": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Weighted entropy of fusion heat: no reliable directional prior.",
+      "regime": "steady"
+    },
+    "wtd_entropy_ThermalConductivity": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Weighted entropy of thermal conductivity: no reliable directional prior.",
+      "regime": "steady"
+    },
+    "wtd_entropy_Valence": {
+      "confidence": 0.25,
+      "direction": 1,
+      "rationale": "Weighted entropy of valence: similar weak positive association.",
+      "regime": "decelerating"
+    },
+    "wtd_entropy_atomic_mass": {
+      "confidence": 0.3,
+      "direction": 1,
+      "rationale": "Similar reasoning to entropy_atomic_mass; effect likely saturates near maximum entropy.",
+      "regime": "decelerating"
+    },
+    "wtd_entropy_atomic_radius": {
+      "confidence": 0.25,
+      "direction": 1,
+      "rationale": "Weighted entropy of atomic radius: similar reasoning.",
+      "regime": "decelerating"
+    },
+    "wtd_entropy_fie": {
+      "confidence": 0.25,
+      "direction": 1,
+      "rationale": "Weighted FIE entropy: similar weak positive association.",
+      "regime": "decelerating"
+    },
+    "wtd_gmean_Density": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Weighted geometric mean density: no reliable directional prior.",
+      "regime": "steady"
+    },
+    "wtd_gmean_ElectronAffinity": {
+      "confidence": 0.25,
+      "direction": 1,
+      "rationale": "Weighted geometric mean electron affinity: similar reasoning.",
+      "regime": "decelerating"
+    },
+    "wtd_gmean_FusionHeat": {
+      "confidence": 0.25,
+      "direction": 1,
+      "rationale": "Weighted geometric mean fusion heat: similar reasoning.",
+      "regime": "decelerating"
+    },
+    "wtd_gmean_ThermalConductivity": {
+      "confidence": 0.25,
+      "direction": -1,
+      "rationale": "Weighted geometric mean thermal conductivity: similar reasoning.",
+      "regime": "decelerating"
+    },
+    "wtd_gmean_Valence": {
+      "confidence": 0.3,
+      "direction": 1,
+      "rationale": "Weighted geometric mean valence: similar reasoning.",
+      "regime": "turning"
+    },
+    "wtd_gmean_atomic_mass": {
+      "confidence": 0.25,
+      "direction": 0,
+      "rationale": "Weighted geometric mean atomic mass: no reliable directional prior.",
+      "regime": "steady"
+    },
+    "wtd_gmean_atomic_radius": {
+      "confidence": 0.25,
+      "direction": 1,
+      "rationale": "Weighted geometric mean atomic radius: similar reasoning.",
+      "regime": "decelerating"
+    },
+    "wtd_gmean_fie": {
+      "confidence": 0.3,
+      "direction": -1,
+      "rationale": "Weighted geometric mean FIE: similar reasoning.",
+      "regime": "decelerating"
+    },
+    "wtd_mean_Density": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Weighted mean density: no reliable directional prior.",
+      "regime": "steady"
+    },
+    "wtd_mean_ElectronAffinity": {
+      "confidence": 0.3,
+      "direction": 1,
+      "rationale": "Weighted mean electron affinity: similar weak positive association.",
+      "regime": "decelerating"
+    },
+    "wtd_mean_FusionHeat": {
+      "confidence": 0.3,
+      "direction": 1,
+      "rationale": "Weighted mean fusion heat: similar weak positive association.",
+      "regime": "decelerating"
+    },
+    "wtd_mean_ThermalConductivity": {
+      "confidence": 0.3,
+      "direction": -1,
+      "rationale": "Weighted mean thermal conductivity: similar weak negative association.",
+      "regime": "decelerating"
+    },
+    "wtd_mean_Valence": {
+      "confidence": 0.35,
+      "direction": 1,
+      "rationale": "Weighted mean valence: similar non-monotonic relationship expected.",
+      "regime": "turning"
+    },
+    "wtd_mean_atomic_mass": {
+      "confidence": 0.25,
+      "direction": 0,
+      "rationale": "Weighted mean atomic mass has complex, family-dependent relationship with Tc; abstaining.",
+      "regime": "steady"
+    },
+    "wtd_mean_atomic_radius": {
+      "confidence": 0.3,
+      "direction": 1,
+      "rationale": "Weighted mean atomic radius: similar weak positive association.",
+      "regime": "decelerating"
+    },
+    "wtd_mean_fie": {
+      "confidence": 0.3,
+      "direction": -1,
+      "rationale": "Weighted mean FIE: similar reasoning to mean_fie.",
+      "regime": "decelerating"
+    },
+    "wtd_range_Density": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Weighted range of density: no reliable directional prior.",
+      "regime": "steady"
+    },
+    "wtd_range_ElectronAffinity": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Weighted range of electron affinity: no reliable directional prior.",
+      "regime": "steady"
+    },
+    "wtd_range_FusionHeat": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Weighted range of fusion heat: no reliable directional prior.",
+      "regime": "steady"
+    },
+    "wtd_range_ThermalConductivity": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Weighted range of thermal conductivity: no reliable directional prior.",
+      "regime": "steady"
+    },
+    "wtd_range_Valence": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Weighted range of valence: no clear monotonic Tc relationship.",
+      "regime": "steady"
+    },
+    "wtd_range_atomic_mass": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Weighted range of atomic mass: no reliable directional prior.",
+      "regime": "steady"
+    },
+    "wtd_range_atomic_radius": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Weighted range of atomic radius: no clear monotonic Tc relationship.",
+      "regime": "steady"
+    },
+    "wtd_range_fie": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Weighted range of FIE: no reliable directional prior.",
+      "regime": "steady"
+    },
+    "wtd_std_Density": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Weighted std of density: no reliable directional prior.",
+      "regime": "steady"
+    },
+    "wtd_std_ElectronAffinity": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Weighted std of electron affinity: no reliable directional prior.",
+      "regime": "steady"
+    },
+    "wtd_std_FusionHeat": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Weighted std of fusion heat: no reliable directional prior.",
+      "regime": "steady"
+    },
+    "wtd_std_ThermalConductivity": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Weighted std of thermal conductivity: no reliable directional prior.",
+      "regime": "steady"
+    },
+    "wtd_std_Valence": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Weighted std of valence: no reliable directional prior.",
+      "regime": "steady"
+    },
+    "wtd_std_atomic_mass": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Weighted std of atomic mass: no reliable directional prior.",
+      "regime": "steady"
+    },
+    "wtd_std_atomic_radius": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Weighted std of atomic radius: no reliable directional prior.",
+      "regime": "steady"
+    },
+    "wtd_std_fie": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Weighted std of FIE: no reliable directional prior.",
+      "regime": "steady"
+    }
+  },
+  "meta": {
+    "elicited_utc": "2026-07-26T09:55:49+00:00",
+    "model": "global.anthropic.claude-sonnet-4-6",
+    "prompt_version": "v3",
+    "provider": "aws_bedrock",
+    "saw_target_values": false,
+    "source": "uci_metadata",
+    "variant": "identity"
+  },
+  "target": {
+    "lower": null,
+    "rationale": "identity-transform ablation",
+    "support": "real",
+    "upper": null
+  }
+}

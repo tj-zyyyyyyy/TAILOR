@@ -1,0 +1,4 @@
+suite,n_datasets,n_rules,confidence_mean,dir_-1,dir_0,dir_1,steady,decelerating,accelerating,turning,support_real,support_lower,support_upper,support_interval
+uci,18,323,0.4374303405572756,91,102,130,121,183,7,12,2,14,0,2
+kaggle,32,366,0.4684153005464481,84,91,191,102,230,24,10,0,28,0,4
+all,50,689,0.45292282055186184,175,193,321,223,413,31,22,2,42,0,6

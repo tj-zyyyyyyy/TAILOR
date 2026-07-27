@@ -1,0 +1,70 @@
+
+dataset_name,Family Income and Expenditure
+row_count * column_count,41544 * 60
+
+column_name,inferred_type,missing_values,mean,median,standard_deviation,min,q1,q3,max,range,iqr
+Total Household Income,numeric,0,247555.584802,164079.5,286880.522653,11285,104895,291138.5,11815988,11804703,186243.5
+Region,categorical,0,,,,,,,,,
+Total Food Expenditure,numeric,0,85099.1581937,72985.5,51637.9476824,2947,51017.25,105635.5,827565,824618,54618.25
+Main Source of Income,categorical,0,,,,,,,,,
+Agricultural Household indicator,numeric,0,0.429857500481,0,0.676666457391,0,0,1,2,2,1
+Bread and Cereals Expenditure,numeric,0,25133.7236424,23324,13466.4829839,0,16556,31439,765864,765864,14883
+Total Rice Expenditure,numeric,0,18195.8250048,16620,11727.2243497,0,11020,23920,758326,758326,12900
+Meat Expenditure,numeric,0,10540.0725737,7332.5,10497.727757,0,3353.75,14292,261566,261566,10938.25
+Total Fish and  marine products Expenditure,numeric,0,10529.3183372,8695,7812.20161335,0,5504,13388,188208,188208,7884
+Fruit Expenditure,numeric,0,2550.47499037,1820,2969.75287879,0,1024.75,3100,273769,273769,2075.25
+Vegetables Expenditure,numeric,0,5006.91856826,4314,3300.17523593,0,2873,6304.25,74800,74800,3431.25
+Restaurant and hotels Expenditure,numeric,0,15436.5660745,7314,23705.1959293,0,1930,19921.25,725296,725296,17991.25
+Alcoholic Beverages Expenditure,numeric,0,1085.06812055,270,2174.43191271,0,0,1299.25,59592,59592,1299.25
+Tobacco Expenditure,numeric,0,2294.73618332,300,3998.97713146,0,0,3146.5,139370,139370,3146.5
+"Clothing, Footwear and Other Wear Expenditure",numeric,0,4954.62107645,2740,7496.50094548,0,1365,5580,356750,356750,4215
+Housing and water Expenditure,numeric,0,38375.4677932,22992,53111.6781737,1950,13080,45948,2188560,2186610,32868
+Imputed House Rental Value,numeric,0,20921.5446274,10800,39371.5182549,0,6000,24000,1920000,1920000,18000
+Medical Care Expenditure,numeric,0,7160.23093588,1125,26902.0022746,0,300,4680,1049275,1049275,4380
+Transportation Expenditure,numeric,0,11806.3444541,6036,19351.2137153,0,2412,13776,834996,834996,11364
+Communication Expenditure,numeric,0,4095.49205661,1506,7298.82261397,0,564,3900,149940,149940,3336
+Education Expenditure,numeric,0,7473.50048142,880,21219.1709073,0,0,4060,731000,731000,4060
+Miscellaneous Goods and Services Expenditure,numeric,0,12522.0716349,6804,17547.0279212,0,3792,14154,553560,553560,10362
+Special Occasions Expenditure,numeric,0,5265.72600135,1500,13279.5936805,0,0,5000,556700,556700,5000
+Crop Farming and Gardening expenses,numeric,0,13816.859715,0,47643.7817765,0,0,6312.75,3729973,3729973,6312.75
+Total Income from Entrepreneurial Acitivites,numeric,0,54376.2392644,19222,147142.78904,0,0,65968.75,9234485,9234485,65968.75
+Household Head Sex,categorical,0,,,,,,,,,
+Household Head Age,numeric,0,51.3814509917,51,14.1660811582,9,41,61,99,90,20
+Household Head Marital Status,categorical,0,,,,,,,,,
+Household Head Highest Grade Completed,categorical,0,,,,,,,,,
+Household Head Job or Business Indicator,categorical,0,,,,,,,,,
+Household Head Occupation,text,7536,,,,,,,,,
+Household Head Class of Worker,categorical,7536,,,,,,,,,
+Type of Household,categorical,0,,,,,,,,,
+Total Number of Family members,numeric,0,4.63518197574,4,2.28025171653,1,3,6,26,25,3
+Members with age less than 5 year old,numeric,0,0.410215674947,0,0.694390099561,0,0,1,5,5,1
+Members with age 5 - 17 years old,numeric,0,1.36257943385,1,1.40799969258,0,0,2,8,8,2
+Total number of family members employed,numeric,0,1.27269882534,1,1.14915171827,0,0,2,8,8,2
+Type of Building/House,categorical,0,,,,,,,,,
+Type of Roof,categorical,0,,,,,,,,,
+Type of Walls,categorical,0,,,,,,,,,
+House Floor Area,numeric,0,55.6033602927,40,55.0231647994,5,25,70,998,993,45
+House Age,numeric,0,20.1255054882,17,14.2954522521,0,10,26,200,200,16
+Number of bedrooms,numeric,0,1.78800789524,2,1.10566360575,0,1,2,9,9,1
+Tenure Status,categorical,0,,,,,,,,,
+Toilet Facilities,categorical,1580,,,,,,,,,
+Electricity,boolean,0,0.890814558059,1,0.311875491973,0,1,1,1,1,0
+Main Source of Water Supply,categorical,0,,,,,,,,,
+Number of Television,numeric,0,0.856874638937,1,0.646305814094,0,0,1,6,6,1
+Number of CD/VCD/DVD,numeric,0,0.435225303293,0,0.560124781301,0,0,1,5,5,1
+Number of Component/Stereo set,numeric,0,0.162141344117,0,0.389107892031,0,0,0,5,5,0
+Number of Refrigerator/Freezer,numeric,0,0.394184479106,0,0.53702513778,0,0,1,5,5,1
+Number of Washing Machine,numeric,0,0.319805507414,0,0.478482022211,0,0,1,3,3,1
+Number of Airconditioner,numeric,0,0.129814172925,0,0.448672901177,0,0,0,5,5,0
+"Number of Car, Jeep, Van",numeric,0,0.0812150972463,0,0.346785898399,0,0,0,5,5,0
+Number of Landline/wireless telephones,numeric,0,0.0606104371269,0,0.276731785184,0,0,0,4,4,0
+Number of Cellular phone,numeric,0,1.90573849413,2,1.55813046618,0,1,3,10,10,2
+Number of Personal Computer,numeric,0,0.315015405353,0,0.739698176713,0,0,0,6,6,0
+Number of Stove with Oven/Gas Range,numeric,0,0.135037550549,0,0.354082838011,0,0,0,3,3,0
+Number of Motorized Banca,numeric,0,0.0131186212209,0,0.127170783366,0,0,0,3,3,0
+Number of Motorcycle/Tricycle,numeric,0,0.289885422684,0,0.558407840419,0,0,0,5,5,0
+
+
+
+
+

@@ -1,0 +1,29 @@
+{
+  "dataset_key": "pm25_beijing",
+  "dataset_label": "Beijing Multi-Site Air Quality (Wanshouxigong PM2.5)",
+  "types": {
+    "year": "Categorical",
+    "month": "Integer",
+    "day": "Integer",
+    "hour": "Integer",
+    "PM10": "Continuous",
+    "SO2": "Continuous",
+    "NO2": "Continuous",
+    "CO": "Continuous",
+    "O3": "Continuous",
+    "TEMP": "Continuous",
+    "PRES": "Continuous",
+    "DEWP": "Continuous",
+    "RAIN": "Continuous",
+    "WSPM": "Continuous"
+  },
+  "meta": {
+    "model": "global.anthropic.claude-sonnet-4-6",
+    "provider": "aws_bedrock",
+    "prompt_version": "v3-types",
+    "elicited_utc": "2026-07-26T09:27:24+00:00",
+    "saw_target_values": false,
+    "n_continuous": 10,
+    "n_columns": 14
+  }
+}

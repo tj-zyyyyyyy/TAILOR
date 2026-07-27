@@ -1,0 +1,80 @@
+{
+  "dataset_key": "pm25_beijing",
+  "dataset_label": "Beijing Multi-Site Air Quality (Wanshouxigong PM2.5)",
+  "feature_rules": {
+    "CO": {
+      "confidence": 0.8,
+      "direction": 1,
+      "rationale": "CO is a strong combustion co-pollutant; positive association with PM2.5, expected to decelerate at very high CO as the relationship approaches a ceiling.",
+      "regime": "decelerating"
+    },
+    "DEWP": {
+      "confidence": 0.6,
+      "direction": 1,
+      "rationale": "Higher dew point indicates humid conditions that can enhance secondary aerosol formation; positive but likely decelerating at extreme values.",
+      "regime": "decelerating"
+    },
+    "NO2": {
+      "confidence": 0.75,
+      "direction": 1,
+      "rationale": "NO2 is a combustion tracer correlated with PM2.5; positive tail but likely decelerating at extreme values as saturation effects emerge.",
+      "regime": "decelerating"
+    },
+    "O3": {
+      "confidence": 0.65,
+      "direction": -1,
+      "rationale": "O3 is negatively correlated with PM2.5 (high O3 occurs in clean, sunny, low-pollution conditions); beyond observed max the negative effect likely levels off.",
+      "regime": "decelerating"
+    },
+    "PM10": {
+      "confidence": 0.85,
+      "direction": 1,
+      "rationale": "PM10 and PM2.5 are co-emitted; strong positive relationship, but at extreme PM10 values the coarse fraction dominates and the marginal PM2.5 gain slows.",
+      "regime": "decelerating"
+    },
+    "PRES": {
+      "confidence": 0.6,
+      "direction": 1,
+      "rationale": "High pressure suppresses vertical mixing and traps pollutants; positive association with PM2.5, but effect likely decelerates at extreme pressures.",
+      "regime": "decelerating"
+    },
+    "RAIN": {
+      "confidence": 0.75,
+      "direction": -1,
+      "rationale": "Rainfall washes out PM2.5 (wet scavenging); negative effect, but PM2.5 approaches near-zero floor so the effect decelerates at high rainfall.",
+      "regime": "decelerating"
+    },
+    "SO2": {
+      "confidence": 0.7,
+      "direction": 1,
+      "rationale": "SO2 is a co-pollutant from combustion; positive association with PM2.5, but at very high SO2 the relationship likely levels off as other limiting factors dominate.",
+      "regime": "decelerating"
+    },
+    "TEMP": {
+      "confidence": 0.65,
+      "direction": -1,
+      "rationale": "Higher temperatures are associated with better dispersion and lower PM2.5; the negative effect likely decelerates at extreme heat as other factors limit further reduction.",
+      "regime": "decelerating"
+    },
+    "WSPM": {
+      "confidence": 0.8,
+      "direction": -1,
+      "rationale": "Higher wind speed disperses PM2.5; strong negative association that decelerates as PM2.5 approaches its lower bound at very high wind speeds.",
+      "regime": "decelerating"
+    }
+  },
+  "meta": {
+    "elicited_utc": "2026-07-26T09:58:10+00:00",
+    "model": "global.anthropic.claude-sonnet-4-6",
+    "prompt_version": "v3-names-only",
+    "provider": "aws_bedrock",
+    "saw_target_values": false,
+    "source": "kaggle_column_names"
+  },
+  "target": {
+    "lower": 0.0,
+    "rationale": "PM2.5 is a physical concentration (mass per volume) that cannot be negative; there is no fixed upper bound by definition.",
+    "support": "lower",
+    "upper": null
+  }
+}

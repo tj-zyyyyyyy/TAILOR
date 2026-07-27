@@ -1,0 +1,19 @@
+{
+  "dataset_key": "pm25_india",
+  "dataset_label": "Air Quality India (PM2.5)",
+  "types": {
+    "Year": "Categorical",
+    "Month": "Integer",
+    "Day": "Integer",
+    "Hour": "Integer"
+  },
+  "meta": {
+    "model": "global.anthropic.claude-sonnet-4-6",
+    "provider": "aws_bedrock",
+    "prompt_version": "v3-types",
+    "elicited_utc": "2026-07-26T09:27:22+00:00",
+    "saw_target_values": false,
+    "n_continuous": 0,
+    "n_columns": 4
+  }
+}

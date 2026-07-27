@@ -1,0 +1,18 @@
+{
+  "dataset_key": "house_jenil",
+  "dataset_label": "Indian House Prices (Listings)",
+  "types": {
+    "bedRoom": "Integer",
+    "bathroom": "Integer",
+    "noOfFloor": "Integer"
+  },
+  "meta": {
+    "model": "global.anthropic.claude-sonnet-4-6",
+    "provider": "aws_bedrock",
+    "prompt_version": "v3-types",
+    "elicited_utc": "2026-07-26T09:26:00+00:00",
+    "saw_target_values": false,
+    "n_continuous": 0,
+    "n_columns": 3
+  }
+}

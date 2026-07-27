@@ -1,0 +1,674 @@
+{
+  "dataset_key": "communities_crime",
+  "dataset_label": "Communities and Crime",
+  "feature_rules": {
+    "AsianPerCap": {
+      "confidence": 0.5,
+      "direction": -1,
+      "rationale": "Higher Asian per capita income associated with lower crime; effect decelerates.",
+      "regime": "decelerating"
+    },
+    "FemalePctDiv": {
+      "confidence": 0.6,
+      "direction": 1,
+      "rationale": "Female divorce rate indicates family instability, positively associated with crime.",
+      "regime": "decelerating"
+    },
+    "HispPerCap": {
+      "confidence": 0.5,
+      "direction": -1,
+      "rationale": "Higher Hispanic per capita income associated with lower crime; effect decelerates.",
+      "regime": "decelerating"
+    },
+    "HousVacant": {
+      "confidence": 0.6,
+      "direction": 1,
+      "rationale": "Vacant housing is a sign of neighborhood decline, associated with higher crime.",
+      "regime": "decelerating"
+    },
+    "LandArea": {
+      "confidence": 0.4,
+      "direction": -1,
+      "rationale": "Larger land area often means more rural/suburban areas with lower crime density; modest effect.",
+      "regime": "decelerating"
+    },
+    "LemasPctPolicOnPatr": {
+      "confidence": 0.45,
+      "direction": -1,
+      "rationale": "Higher patrol percentage may deter crime; modest negative association.",
+      "regime": "decelerating"
+    },
+    "LemasSwFTFieldOps": {
+      "confidence": 0.3,
+      "direction": 0,
+      "rationale": "Field operations percentage has ambiguous crime relationship; abstaining.",
+      "regime": "steady"
+    },
+    "LemasSwFTFieldPerPop": {
+      "confidence": 0.3,
+      "direction": 0,
+      "rationale": "Officers per population has mixed effects (deterrence vs. reactive deployment); abstaining.",
+      "regime": "steady"
+    },
+    "LemasSwornFT": {
+      "confidence": 0.45,
+      "direction": 1,
+      "rationale": "More sworn officers may reflect higher crime areas (reactive deployment); modest positive association.",
+      "regime": "decelerating"
+    },
+    "LemasTotReqPerPop": {
+      "confidence": 0.5,
+      "direction": 1,
+      "rationale": "More requests per population reflects higher crime demand; positive association.",
+      "regime": "decelerating"
+    },
+    "LemasTotalReq": {
+      "confidence": 0.5,
+      "direction": 1,
+      "rationale": "More total requests likely reflects higher crime areas; positive association.",
+      "regime": "decelerating"
+    },
+    "MalePctDivorce": {
+      "confidence": 0.65,
+      "direction": 1,
+      "rationale": "Male divorce rate is a strong positive predictor of crime (family instability); effect decelerates.",
+      "regime": "decelerating"
+    },
+    "MalePctNevMarr": {
+      "confidence": 0.6,
+      "direction": 1,
+      "rationale": "Never-married males associated with higher crime rates; effect decelerates.",
+      "regime": "decelerating"
+    },
+    "MedNumBR": {
+      "confidence": 0.45,
+      "direction": -1,
+      "rationale": "More bedrooms suggests larger, more affluent housing; modest negative association with crime.",
+      "regime": "decelerating"
+    },
+    "MedOwnCostPctInc": {
+      "confidence": 0.5,
+      "direction": 1,
+      "rationale": "Higher housing cost burden associated with financial stress and potentially higher crime.",
+      "regime": "decelerating"
+    },
+    "MedRent": {
+      "confidence": 0.55,
+      "direction": -1,
+      "rationale": "Higher median rent associated with lower crime; effect decelerates.",
+      "regime": "decelerating"
+    },
+    "MedRentPctHousInc": {
+      "confidence": 0.55,
+      "direction": 1,
+      "rationale": "Higher rent burden (rent as % of income) indicates financial stress, associated with higher crime.",
+      "regime": "decelerating"
+    },
+    "MedYrHousBuilt": {
+      "confidence": 0.5,
+      "direction": -1,
+      "rationale": "Newer housing stock associated with more affluent, lower-crime areas; modest effect.",
+      "regime": "decelerating"
+    },
+    "NumImmig": {
+      "confidence": 0.3,
+      "direction": 0,
+      "rationale": "Immigration count has complex relationship with crime; abstaining.",
+      "regime": "steady"
+    },
+    "NumKindsDrugsSeiz": {
+      "confidence": 0.5,
+      "direction": 1,
+      "rationale": "More kinds of drugs seized indicates higher drug activity, associated with violent crime.",
+      "regime": "decelerating"
+    },
+    "NumUnderPov": {
+      "confidence": 0.65,
+      "direction": 1,
+      "rationale": "More people under poverty strongly associated with more crime; effect decelerates at extremes.",
+      "regime": "decelerating"
+    },
+    "OfficAssgnDrugUnits": {
+      "confidence": 0.5,
+      "direction": 1,
+      "rationale": "More drug unit officers may reflect higher drug/crime areas; positive association.",
+      "regime": "decelerating"
+    },
+    "OtherPerCap": {
+      "confidence": 0.45,
+      "direction": -1,
+      "rationale": "Higher income generally reduces crime; modest confidence for this group.",
+      "regime": "decelerating"
+    },
+    "OwnOccHiQuart": {
+      "confidence": 0.55,
+      "direction": -1,
+      "rationale": "Higher home values associated with lower crime; effect decelerates.",
+      "regime": "decelerating"
+    },
+    "OwnOccLowQuart": {
+      "confidence": 0.55,
+      "direction": -1,
+      "rationale": "Higher home values associated with wealthier, lower-crime areas.",
+      "regime": "decelerating"
+    },
+    "OwnOccMedVal": {
+      "confidence": 0.6,
+      "direction": -1,
+      "rationale": "Higher median home values strongly associated with lower crime.",
+      "regime": "decelerating"
+    },
+    "PctBSorMore": {
+      "confidence": 0.65,
+      "direction": -1,
+      "rationale": "Higher education negatively associated with crime; effect decelerates.",
+      "regime": "decelerating"
+    },
+    "PctBornSameState": {
+      "confidence": 0.45,
+      "direction": -1,
+      "rationale": "Higher state nativity suggests community stability; modest negative association with crime.",
+      "regime": "decelerating"
+    },
+    "PctEmplManu": {
+      "confidence": 0.3,
+      "direction": 0,
+      "rationale": "Manufacturing employment has mixed effects on crime; abstaining.",
+      "regime": "steady"
+    },
+    "PctEmplProfServ": {
+      "confidence": 0.5,
+      "direction": -1,
+      "rationale": "Professional services employment suggests higher socioeconomic status, modestly reducing crime.",
+      "regime": "decelerating"
+    },
+    "PctEmploy": {
+      "confidence": 0.6,
+      "direction": -1,
+      "rationale": "Higher employment rate associated with lower crime; effect decelerates.",
+      "regime": "decelerating"
+    },
+    "PctFam2Par": {
+      "confidence": 0.7,
+      "direction": 1,
+      "rationale": "Beyond the observed range the protective effect of two-parent families is largely exhausted, and the residual variation tracks other correlated community factors, leaving a weak, roughly linear positive association with crime.",
+      "regime": "steady"
+    },
+    "PctForeignBorn": {
+      "confidence": 0.3,
+      "direction": 0,
+      "rationale": "Foreign-born percentage has complex and contested relationship with crime; abstaining.",
+      "regime": "steady"
+    },
+    "PctHousLess3BR": {
+      "confidence": 0.3,
+      "direction": 0,
+      "rationale": "Smaller housing units have ambiguous crime relationship; abstaining.",
+      "regime": "steady"
+    },
+    "PctHousNoPhone": {
+      "confidence": 0.6,
+      "direction": 1,
+      "rationale": "No phone access is a poverty indicator, positively associated with crime.",
+      "regime": "decelerating"
+    },
+    "PctHousOccup": {
+      "confidence": 0.55,
+      "direction": -1,
+      "rationale": "Higher occupancy rate indicates healthier neighborhood, associated with lower crime.",
+      "regime": "decelerating"
+    },
+    "PctHousOwnOcc": {
+      "confidence": 0.6,
+      "direction": -1,
+      "rationale": "Owner-occupied housing associated with community stability and lower crime.",
+      "regime": "decelerating"
+    },
+    "PctIlleg": {
+      "confidence": 0.7,
+      "direction": -1,
+      "rationale": "In the upper tail of the illegitimacy rate the measure saturates alongside correlated socioeconomic indicators already at their extremes, and the residual marginal association with crime is weakly negative and roughly linear.",
+      "regime": "steady"
+    },
+    "PctImmigRec10": {
+      "confidence": 0.3,
+      "direction": 0,
+      "rationale": "Immigration recency measure has ambiguous crime relationship; abstaining.",
+      "regime": "steady"
+    },
+    "PctImmigRec5": {
+      "confidence": 0.3,
+      "direction": 0,
+      "rationale": "Immigration recency measure has ambiguous crime relationship; abstaining.",
+      "regime": "steady"
+    },
+    "PctImmigRec8": {
+      "confidence": 0.3,
+      "direction": 0,
+      "rationale": "Immigration recency measure has ambiguous crime relationship; abstaining.",
+      "regime": "steady"
+    },
+    "PctImmigRecent": {
+      "confidence": 0.3,
+      "direction": 0,
+      "rationale": "Recent immigration percentage has mixed crime associations; abstaining.",
+      "regime": "steady"
+    },
+    "PctKids2Par": {
+      "confidence": 0.7,
+      "direction": -1,
+      "rationale": "A higher share of children in two-parent families is strongly protective against crime; beyond the observed range this reduction intensifies as community stability compounds.",
+      "regime": "accelerating"
+    },
+    "PctLargHouseFam": {
+      "confidence": 0.5,
+      "direction": 1,
+      "rationale": "Large family households can indicate crowding and poverty; modest positive association.",
+      "regime": "decelerating"
+    },
+    "PctLargHouseOccup": {
+      "confidence": 0.5,
+      "direction": 1,
+      "rationale": "Large occupied households indicate crowding; modest positive association with crime.",
+      "regime": "decelerating"
+    },
+    "PctLess9thGrade": {
+      "confidence": 0.65,
+      "direction": 1,
+      "rationale": "Low education associated with higher crime; effect decelerates at high values.",
+      "regime": "decelerating"
+    },
+    "PctNotHSGrad": {
+      "confidence": 0.65,
+      "direction": 1,
+      "rationale": "Lack of high school graduation positively associated with crime; decelerating effect.",
+      "regime": "decelerating"
+    },
+    "PctNotSpeakEnglWell": {
+      "confidence": 0.45,
+      "direction": 1,
+      "rationale": "Poor English proficiency may indicate marginalization; modest positive association with crime.",
+      "regime": "decelerating"
+    },
+    "PctOccupManu": {
+      "confidence": 0.3,
+      "direction": 0,
+      "rationale": "Manufacturing occupation has ambiguous crime relationship; abstaining.",
+      "regime": "steady"
+    },
+    "PctOccupMgmtProf": {
+      "confidence": 0.55,
+      "direction": -1,
+      "rationale": "Management/professional occupations indicate higher SES, associated with lower crime.",
+      "regime": "decelerating"
+    },
+    "PctPersDenseHous": {
+      "confidence": 0.6,
+      "direction": 1,
+      "rationale": "Dense housing conditions associated with higher crime; effect decelerates.",
+      "regime": "decelerating"
+    },
+    "PctPersOwnOccup": {
+      "confidence": 0.6,
+      "direction": -1,
+      "rationale": "Higher home ownership associated with community stability and lower crime.",
+      "regime": "decelerating"
+    },
+    "PctPolicAsian": {
+      "confidence": 0.3,
+      "direction": 0,
+      "rationale": "Asian police percentage has unclear crime relationship; abstaining.",
+      "regime": "steady"
+    },
+    "PctPolicMinor": {
+      "confidence": 0.3,
+      "direction": 0,
+      "rationale": "Minority police percentage has complex relationship with crime; abstaining.",
+      "regime": "steady"
+    },
+    "PctPolicWhite": {
+      "confidence": 0.4,
+      "direction": -1,
+      "rationale": "Higher white police percentage has ambiguous effects; modest negative association in predominantly white communities.",
+      "regime": "decelerating"
+    },
+    "PctPopUnderPov": {
+      "confidence": 0.7,
+      "direction": 1,
+      "rationale": "Poverty rate is a strong positive predictor of violent crime; effect decelerates near upper bound.",
+      "regime": "decelerating"
+    },
+    "PctRecImmig10": {
+      "confidence": 0.3,
+      "direction": 0,
+      "rationale": "Recent immigrant share has ambiguous crime relationship; abstaining.",
+      "regime": "steady"
+    },
+    "PctRecImmig5": {
+      "confidence": 0.3,
+      "direction": 0,
+      "rationale": "Recent immigrant share has ambiguous crime relationship; abstaining.",
+      "regime": "steady"
+    },
+    "PctRecImmig8": {
+      "confidence": 0.3,
+      "direction": 0,
+      "rationale": "Recent immigrant share has ambiguous crime relationship; abstaining.",
+      "regime": "steady"
+    },
+    "PctRecentImmig": {
+      "confidence": 0.3,
+      "direction": 0,
+      "rationale": "Recent immigrants as share of population has mixed crime associations; abstaining.",
+      "regime": "steady"
+    },
+    "PctSameCity85": {
+      "confidence": 0.5,
+      "direction": -1,
+      "rationale": "City residential stability associated with lower crime; modest effect.",
+      "regime": "decelerating"
+    },
+    "PctSameHouse85": {
+      "confidence": 0.55,
+      "direction": -1,
+      "rationale": "Residential stability associated with lower crime; effect decelerates.",
+      "regime": "decelerating"
+    },
+    "PctSameState85": {
+      "confidence": 0.45,
+      "direction": -1,
+      "rationale": "State residential stability associated with lower crime; modest effect.",
+      "regime": "decelerating"
+    },
+    "PctSpeakEnglOnly": {
+      "confidence": 0.45,
+      "direction": -1,
+      "rationale": "English-only speaking communities tend to be less diverse and may have lower crime; modest effect.",
+      "regime": "decelerating"
+    },
+    "PctTeen2Par": {
+      "confidence": 0.65,
+      "direction": -1,
+      "rationale": "Teens in two-parent families associated with lower crime; decelerating effect.",
+      "regime": "decelerating"
+    },
+    "PctUnemployed": {
+      "confidence": 0.65,
+      "direction": 1,
+      "rationale": "Unemployment is a strong positive predictor of violent crime; effect decelerates.",
+      "regime": "decelerating"
+    },
+    "PctUsePubTrans": {
+      "confidence": 0.55,
+      "direction": 1,
+      "rationale": "Public transit use indicates urban density, associated with higher crime; effect decelerates.",
+      "regime": "decelerating"
+    },
+    "PctVacMore6Mos": {
+      "confidence": 0.55,
+      "direction": 1,
+      "rationale": "Long-term vacancies indicate neighborhood decline; positive association with crime.",
+      "regime": "decelerating"
+    },
+    "PctVacantBoarded": {
+      "confidence": 0.65,
+      "direction": 1,
+      "rationale": "Boarded-up vacancies are a strong indicator of neighborhood decay and higher crime.",
+      "regime": "decelerating"
+    },
+    "PctWOFullPlumb": {
+      "confidence": 0.6,
+      "direction": 1,
+      "rationale": "Lack of full plumbing indicates poverty and poor housing conditions, associated with crime.",
+      "regime": "decelerating"
+    },
+    "PctWorkMom": {
+      "confidence": 0.3,
+      "direction": 0,
+      "rationale": "Working mothers have mixed effects on crime; abstaining.",
+      "regime": "steady"
+    },
+    "PctWorkMomYoungKids": {
+      "confidence": 0.3,
+      "direction": 0,
+      "rationale": "Working mothers with young kids has ambiguous crime relationship; abstaining.",
+      "regime": "steady"
+    },
+    "PctYoungKids2Par": {
+      "confidence": 0.65,
+      "direction": -1,
+      "rationale": "Young kids in two-parent families associated with lower crime; effect decelerates.",
+      "regime": "decelerating"
+    },
+    "PersPerFam": {
+      "confidence": 0.45,
+      "direction": 1,
+      "rationale": "Larger family size can indicate crowding; modest positive association.",
+      "regime": "decelerating"
+    },
+    "PersPerOccupHous": {
+      "confidence": 0.55,
+      "direction": 1,
+      "rationale": "More persons per occupied house indicates crowding, associated with higher crime.",
+      "regime": "decelerating"
+    },
+    "PersPerOwnOccHous": {
+      "confidence": 0.45,
+      "direction": 1,
+      "rationale": "More persons per owned house; modest positive association with crime.",
+      "regime": "decelerating"
+    },
+    "PersPerRentOccHous": {
+      "confidence": 0.5,
+      "direction": 1,
+      "rationale": "Crowding in rental housing associated with higher crime; effect decelerates.",
+      "regime": "decelerating"
+    },
+    "PolicAveOTWorked": {
+      "confidence": 0.45,
+      "direction": 1,
+      "rationale": "More police overtime may reflect higher crime demand; modest positive association.",
+      "regime": "decelerating"
+    },
+    "PolicCars": {
+      "confidence": 0.45,
+      "direction": 1,
+      "rationale": "More police cars may reflect higher crime areas (reactive); modest positive association.",
+      "regime": "decelerating"
+    },
+    "PolicOperBudg": {
+      "confidence": 0.45,
+      "direction": 1,
+      "rationale": "Higher police budget may reflect higher crime areas; modest positive association.",
+      "regime": "decelerating"
+    },
+    "PolicReqPerOffic": {
+      "confidence": 0.5,
+      "direction": 1,
+      "rationale": "More requests per officer indicates higher crime burden; positive association.",
+      "regime": "decelerating"
+    },
+    "PopDens": {
+      "confidence": 0.6,
+      "direction": 1,
+      "rationale": "Higher population density associated with higher violent crime; effect decelerates at extremes.",
+      "regime": "decelerating"
+    },
+    "RacialMatchCommPol": {
+      "confidence": 0.45,
+      "direction": -1,
+      "rationale": "Better racial match between community and police may improve relations and reduce crime; modest effect.",
+      "regime": "decelerating"
+    },
+    "RentHighQ": {
+      "confidence": 0.5,
+      "direction": -1,
+      "rationale": "Higher rents indicate affluence; modest negative association with crime.",
+      "regime": "decelerating"
+    },
+    "RentLowQ": {
+      "confidence": 0.5,
+      "direction": -1,
+      "rationale": "Higher rents indicate more affluent areas; modest negative association with crime.",
+      "regime": "decelerating"
+    },
+    "RentMedian": {
+      "confidence": 0.55,
+      "direction": -1,
+      "rationale": "Higher median rent associated with more affluent, lower-crime areas.",
+      "regime": "decelerating"
+    },
+    "TotalPctDiv": {
+      "confidence": 0.65,
+      "direction": 1,
+      "rationale": "Total divorce rate is a positive predictor of crime; effect decelerates.",
+      "regime": "decelerating"
+    },
+    "agePct12t21": {
+      "confidence": 0.6,
+      "direction": 1,
+      "rationale": "Higher proportion of young people (peak crime age) associated with more violent crime; effect decelerates at extremes.",
+      "regime": "decelerating"
+    },
+    "agePct12t29": {
+      "confidence": 0.6,
+      "direction": 1,
+      "rationale": "Similar to agePct12t21; broader young adult range still positively associated with crime.",
+      "regime": "decelerating"
+    },
+    "agePct16t24": {
+      "confidence": 0.6,
+      "direction": 1,
+      "rationale": "Core crime-prone age group; positive association expected to decelerate at high values.",
+      "regime": "decelerating"
+    },
+    "agePct65up": {
+      "confidence": 0.6,
+      "direction": -1,
+      "rationale": "Older populations associated with lower crime rates; negative effect decelerates near upper bound.",
+      "regime": "decelerating"
+    },
+    "blackPerCap": {
+      "confidence": 0.55,
+      "direction": -1,
+      "rationale": "Higher black per capita income associated with lower crime; effect decelerates.",
+      "regime": "decelerating"
+    },
+    "householdsize": {
+      "confidence": 0.5,
+      "direction": 1,
+      "rationale": "Larger households can indicate crowding and stress linked to crime, but effect likely plateaus at extreme values.",
+      "regime": "decelerating"
+    },
+    "indianPerCap": {
+      "confidence": 0.45,
+      "direction": -1,
+      "rationale": "Higher income for this group associated with lower crime; modest confidence.",
+      "regime": "decelerating"
+    },
+    "medFamInc": {
+      "confidence": 0.7,
+      "direction": -1,
+      "rationale": "Higher family income strongly reduces violent crime; effect decelerates at high values.",
+      "regime": "decelerating"
+    },
+    "medIncome": {
+      "confidence": 0.7,
+      "direction": -1,
+      "rationale": "Higher median income strongly associated with lower violent crime; effect decelerates at high income levels.",
+      "regime": "decelerating"
+    },
+    "pctWFarmSelf": {
+      "confidence": 0.45,
+      "direction": -1,
+      "rationale": "Farm/self-employment associated with rural areas with lower crime; modest negative association.",
+      "regime": "decelerating"
+    },
+    "pctWInvInc": {
+      "confidence": 0.55,
+      "direction": -1,
+      "rationale": "Investment income indicates wealth, associated with lower crime; effect decelerates.",
+      "regime": "decelerating"
+    },
+    "pctWPubAsst": {
+      "confidence": 0.65,
+      "direction": 1,
+      "rationale": "Public assistance receipt is a poverty indicator, positively associated with violent crime; effect decelerates.",
+      "regime": "decelerating"
+    },
+    "pctWRetire": {
+      "confidence": 0.5,
+      "direction": -1,
+      "rationale": "Retirement income suggests older, more stable population; modest negative association.",
+      "regime": "decelerating"
+    },
+    "pctWSocSec": {
+      "confidence": 0.3,
+      "direction": 0,
+      "rationale": "Social security receipt reflects older population (lower crime) but also poverty; mixed signals, abstaining on direction.",
+      "regime": "steady"
+    },
+    "pctWWage": {
+      "confidence": 0.55,
+      "direction": -1,
+      "rationale": "Higher wage employment share suggests economic stability, modestly reducing crime; effect levels off.",
+      "regime": "decelerating"
+    },
+    "perCapInc": {
+      "confidence": 0.7,
+      "direction": -1,
+      "rationale": "Per capita income is a strong negative predictor of crime; effect decelerates.",
+      "regime": "decelerating"
+    },
+    "population": {
+      "confidence": 0.55,
+      "direction": 1,
+      "rationale": "Larger populations tend to have more crime infrastructure and anonymity effects, but the relationship saturates at very large cities; already right-skewed so tail is sparse.",
+      "regime": "decelerating"
+    },
+    "racePctAsian": {
+      "confidence": 0.5,
+      "direction": -1,
+      "rationale": "Higher Asian percentage tends to correlate with lower crime rates; effect likely levels off.",
+      "regime": "decelerating"
+    },
+    "racePctHisp": {
+      "confidence": 0.45,
+      "direction": 1,
+      "rationale": "Some positive association with crime in raw data, but confounded by socioeconomic factors; modest confidence.",
+      "regime": "decelerating"
+    },
+    "racePctWhite": {
+      "confidence": 0.6,
+      "direction": -1,
+      "rationale": "Higher white percentage negatively correlated with violent crime in this dataset; effect decelerates near upper bound.",
+      "regime": "decelerating"
+    },
+    "racepctblack": {
+      "confidence": 0.65,
+      "direction": 1,
+      "rationale": "Historically correlated with crime in US data due to socioeconomic confounds; effect likely decelerates as it approaches 1.",
+      "regime": "decelerating"
+    },
+    "whitePerCap": {
+      "confidence": 0.6,
+      "direction": -1,
+      "rationale": "Higher white per capita income associated with lower crime; decelerating effect.",
+      "regime": "decelerating"
+    }
+  },
+  "meta": {
+    "elicited_utc": "2026-07-26T09:59:08+00:00",
+    "model": "global.anthropic.claude-sonnet-4-6",
+    "prompt_version": "v3",
+    "provider": "aws_bedrock",
+    "saw_target_values": false,
+    "source": "uci_metadata"
+  },
+  "target": {
+    "lower": 0.0,
+    "rationale": "The target is explicitly normalized into the decimal range 0.00-1.00 using equal-interval binning, making both bounds operative by construction.",
+    "support": "interval",
+    "upper": 1.0
+  }
+}

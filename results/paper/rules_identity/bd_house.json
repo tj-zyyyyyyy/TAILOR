@@ -1,0 +1,27 @@
+{
+  "dataset_key": "bd_house",
+  "dataset_label": "Bangladesh House Prices",
+  "feature_rules": {
+    "Floor_area": {
+      "confidence": 0.75,
+      "direction": 1,
+      "rationale": "Larger floor areas command higher prices, but the marginal value per additional square foot tends to diminish at very large sizes due to thinner buyer pools and market saturation at the luxury end.",
+      "regime": "decelerating"
+    }
+  },
+  "meta": {
+    "elicited_utc": "2026-07-26T09:52:47+00:00",
+    "model": "global.anthropic.claude-sonnet-4-6",
+    "prompt_version": "v3-names-only",
+    "provider": "aws_bedrock",
+    "saw_target_values": false,
+    "source": "kaggle_column_names",
+    "variant": "identity"
+  },
+  "target": {
+    "lower": null,
+    "rationale": "identity-transform ablation",
+    "support": "real",
+    "upper": null
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "dataset_key": "automobile_price",
+  "dataset_label": "Automobile Price",
+  "feature_rules": {
+    "bore": {
+      "confidence": 0.35,
+      "direction": 1,
+      "rationale": "Larger bore can indicate larger displacement and higher performance, weakly associated with higher price, but the relationship is indirect and likely levels off.",
+      "regime": "decelerating"
+    },
+    "city-mpg": {
+      "confidence": 0.65,
+      "direction": -1,
+      "rationale": "Same logic as highway-mpg: very high city MPG signals economy/compact vehicles. Price declines further but levels off as it approaches the floor of economy-car pricing.",
+      "regime": "decelerating"
+    },
+    "compression-ratio": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Compression ratio above 23 is physically unusual for production cars; the observed max already covers diesel extremes. No reliable directional extrapolation.",
+      "regime": "steady"
+    },
+    "curb-weight": {
+      "confidence": 0.65,
+      "direction": 1,
+      "rationale": "Heavier vehicles tend to be larger and more expensive, but beyond ~4000 lbs the relationship flattens as weight reflects utility/SUV bulk rather than luxury content.",
+      "regime": "decelerating"
+    },
+    "engine-size": {
+      "confidence": 0.75,
+      "direction": 1,
+      "rationale": "Engine displacement is a strong positive driver of price. Beyond 326 cc, vehicles are large luxury or performance cars, and price tends to rise steeply with displacement.",
+      "regime": "accelerating"
+    },
+    "height": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Vehicle height beyond the observed max would indicate very tall SUVs/vans; the price relationship is ambiguous and non-monotonic. Abstaining.",
+      "regime": "steady"
+    },
+    "highway-mpg": {
+      "confidence": 0.65,
+      "direction": -1,
+      "rationale": "Higher highway MPG generally correlates with smaller, less expensive economy cars. Beyond the observed max (~54 mpg), price likely continues to fall but at a diminishing rate as ultra-efficient vehicles cluster in a narrow economy segment.",
+      "regime": "decelerating"
+    },
+    "horsepower": {
+      "confidence": 0.75,
+      "direction": 1,
+      "rationale": "Higher horsepower strongly drives price upward, especially at the high end where performance vehicles command premium pricing. Beyond 262 hp, the price-horsepower relationship tends to steepen (supercar territory).",
+      "regime": "accelerating"
+    },
+    "length": {
+      "confidence": 0.55,
+      "direction": 1,
+      "rationale": "Longer vehicles are generally larger and more expensive, but beyond ~208 inches (already full-size) the marginal price effect diminishes.",
+      "regime": "decelerating"
+    },
+    "normalized-losses": {
+      "confidence": 0.5,
+      "direction": 1,
+      "rationale": "Higher normalized losses indicate riskier/more expensive-to-insure vehicles, which tend to be pricier. Beyond 256, price likely continues to rise at a roughly steady rate.",
+      "regime": "steady"
+    },
+    "peak-rpm": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Peak RPM has a complex relationship with price \u2014 high-revving engines appear in both economy cars and sports cars. No reliable directional prior beyond the observed range.",
+      "regime": "steady"
+    },
+    "stroke": {
+      "confidence": 0.2,
+      "direction": 0,
+      "rationale": "Stroke is an engine geometry parameter with no clear monotonic price relationship beyond the observed range. Abstaining.",
+      "regime": "steady"
+    },
+    "wheel-base": {
+      "confidence": 0.6,
+      "direction": 1,
+      "rationale": "Longer wheelbase correlates with larger, more expensive vehicles. Beyond ~121 inches the effect likely continues but at a slower rate as it enters full-size luxury territory.",
+      "regime": "decelerating"
+    },
+    "width": {
+      "confidence": 0.5,
+      "direction": 1,
+      "rationale": "Wider vehicles tend to be larger and pricier, but beyond ~72 inches the relationship weakens as width is constrained by road/regulatory standards.",
+      "regime": "decelerating"
+    }
+  },
+  "meta": {
+    "elicited_utc": "2026-07-26T09:57:50+00:00",
+    "model": "global.anthropic.claude-sonnet-4-6",
+    "prompt_version": "v3",
+    "provider": "aws_bedrock",
+    "saw_target_values": false,
+    "source": "uci_metadata"
+  },
+  "target": {
+    "lower": 0.0,
+    "rationale": "Automobile price is a non-negative monetary amount by definition; it cannot be negative. There is no fixed upper bound \u2014 luxury/exotic vehicles can command arbitrarily high prices.",
+    "support": "lower",
+    "upper": null
+  }
+}
