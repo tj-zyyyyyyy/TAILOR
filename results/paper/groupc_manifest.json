@@ -1,0 +1,548 @@
+{
+  "artifacts": {
+    "results/paper/groupc_fit_provenance.jsonl": {
+      "rows": 150,
+      "sha256": "6762d146bc5ce7b8fd58d5cd427bf771a6b2c898d8195961fde71dd9232f9166"
+    },
+    "results/paper/groupc_rows.csv": {
+      "rows": 200,
+      "sha256": "3745d641d62c04d636670ee7a30638c476ba803279a291e280d1ca1f01bb1168"
+    },
+    "results/paper/groupc_rows_mean.csv": {
+      "rows": 4,
+      "sha256": "5e9753010003d2e13abec596c40c0cee96fe3c0a75e4da13ed783b3b23b4351e"
+    },
+    "results/paper/groupc_summary.csv": {
+      "rows": 4,
+      "sha256": "f6748f5c0bacad3c0aa4e5a5c313eebf83202da3abe3daf66c427ecccc322380"
+    }
+  },
+  "command": [
+    "/private/tmp/groupc-venv/bin/python",
+    "-m",
+    "experiments.paper.groupc"
+  ],
+  "completed_utc": "2026-07-27T16:19:07+00:00",
+  "dataset_count": 50,
+  "datasets": {
+    "abalone": {
+      "n": 4177,
+      "p": 7,
+      "sha256": "062e15e47b193062eb76bfddf5beb7f8cae3d345774f48053c7a906c24041566"
+    },
+    "air_quality_it": {
+      "n": 7674,
+      "p": 12,
+      "sha256": "9993a3664238b6fe47a7a2b23a9228a2dc5eb0f95a527a849b47683b95de40a2"
+    },
+    "airfoil": {
+      "n": 1503,
+      "p": 3,
+      "sha256": "54304d3254187bca87b302c4807acf2a6098f4168738a0ffdf99d8a1af2c1af9"
+    },
+    "ames_house": {
+      "n": 1460,
+      "p": 19,
+      "sha256": "927303c94e7b3472f66cd6d27da8dc7676c996d649c8c3c20f337ae5ad4a8ef2"
+    },
+    "appliances_energy": {
+      "n": 19735,
+      "p": 24,
+      "sha256": "774f7f3a51762103fdcb5146d7c250a2887f468be7b6ec3a2dec504ce0b49ec1"
+    },
+    "auto_mpg": {
+      "n": 398,
+      "p": 4,
+      "sha256": "f0e042d17ccf9f1546bc057e81ddb7b4bb31fa3e9a484da7e96fd45c3fd8da2b"
+    },
+    "automobile_price": {
+      "n": 201,
+      "p": 14,
+      "sha256": "86434e1d23b4a6c2eb7b9bfb60871e88c8ad7458a61dadd2b041dc0a75205a22"
+    },
+    "bd_house": {
+      "n": 3865,
+      "p": 1,
+      "sha256": "7e19e4188dbd6dd95c8716228b1ef670ceb66806678fbd14b66ed89d23860dc8"
+    },
+    "bengaluru_house": {
+      "n": 13320,
+      "p": 1,
+      "sha256": "6b7eee5d8dc63fa0aa8398f928adaa7ad7aadf56d8c1734db9b272c285a1f31e"
+    },
+    "big_mart": {
+      "n": 8523,
+      "p": 3,
+      "sha256": "bccb859839584f4548ae6c8eab70ad2aaa176862fc4dd16288ddb3f8e1809cbd"
+    },
+    "bike_sharing": {
+      "n": 17379,
+      "p": 4,
+      "sha256": "5e73d9d8bad3d5dee8180d0b2d4f31785b7151c33b218185e49d7ecde9bdb3f5"
+    },
+    "ca_housing": {
+      "n": 20640,
+      "p": 4,
+      "sha256": "ce7c25a9f18277d1dd9add76fb96e5c0574008e7110fef624270cf74b7d3e737"
+    },
+    "cars_msrp": {
+      "n": 28126,
+      "p": 1,
+      "sha256": "58abfc8151fdb5a10221a59f86f7590be3cf04eb3b19603fd2e40e0e26c50b01"
+    },
+    "cars_rohith": {
+      "n": 10000,
+      "p": 3,
+      "sha256": "22e415463f37efe1678b04f2216f106880c23d405e9f34443d9c02bd3fe8a3bb"
+    },
+    "cars_scraped": {
+      "n": 2840,
+      "p": 1,
+      "sha256": "026454a5753f34ab8f5a7521405bf62b66abd995fe9c3d5c8ecd3d0a04cd4dd7"
+    },
+    "cars_vrajesh": {
+      "n": 7400,
+      "p": 2,
+      "sha256": "c0a5e745c1d11db5ab7639eb731ce57851584488b6da393f233bc9662c2a77c1"
+    },
+    "ccpp": {
+      "n": 9568,
+      "p": 4,
+      "sha256": "0a7a3a43482e4a68232f27e557b32bee0cb6426c56c407965bd0eb8b07859bce"
+    },
+    "communities_crime": {
+      "n": 1994,
+      "p": 109,
+      "sha256": "c17441688528d959961afd5ef8137dc56abb848bbec034edd62d458916705b0f"
+    },
+    "concrete": {
+      "n": 1030,
+      "p": 6,
+      "sha256": "2ee785ed3eea5adfeab28463bf26d7b64659d8b757fc77760455a6063838a97c"
+    },
+    "crop_farm": {
+      "n": 3000,
+      "p": 5,
+      "sha256": "04ca3abd1a2ac126c3a034c0b06fdab7dedf9377cd953d81ccb7774a338d8de4"
+    },
+    "crop_yield_india": {
+      "n": 19689,
+      "p": 3,
+      "sha256": "81e7b84291f54e3c1f3cf0cc278b20899f0c73ed4853ea95cb5a69030e2dabcb"
+    },
+    "electrical_grid_stability": {
+      "n": 10000,
+      "p": 12,
+      "sha256": "405f3f02e5450cfbc4463b1e0eb3d8e79ff7fb1b4e3d8342cf651ecca5e00bd9"
+    },
+    "energy_efficiency": {
+      "n": 768,
+      "p": 6,
+      "sha256": "ef1b756c336d2a842aa209ca86eed87b2f0c613420850b32312b4106fa2ae0be"
+    },
+    "family_income": {
+      "n": 41544,
+      "p": 22,
+      "sha256": "7b3d1481e4cd68e6baefc0bdd2af81a7944d3e4f94bfce6ca45fe03f656893b6"
+    },
+    "forest_fires": {
+      "n": 517,
+      "p": 5,
+      "sha256": "0d52c73ea0a5830868598c01d5d3bc25348687ee519bd42b83dd8d3d0808d3bb"
+    },
+    "gas_turbine_emissions": {
+      "n": 36733,
+      "p": 10,
+      "sha256": "93d4ebd2659682cf6eff2a5c4a1806d007bbfb588a1115f370452589810c1739"
+    },
+    "greenhouse_yield": {
+      "n": 10400,
+      "p": 13,
+      "sha256": "29b6e36503d1272ee38863c329f3f494bf26e1ab306983392cc8bf45ebab7f46"
+    },
+    "india_house": {
+      "n": 29451,
+      "p": 3,
+      "sha256": "61763110b321608b6b7710adfb55c3c51a970922ce7199485a6d2981482b49ab"
+    },
+    "insurance_usa": {
+      "n": 1337,
+      "p": 3,
+      "sha256": "a96e6dde82bf1021d30e7835a1da40cac8552bfd96d2026c1f4ccf665c8c7e7c"
+    },
+    "kc_house": {
+      "n": 21613,
+      "p": 10,
+      "sha256": "b9d026fd975d7f5b33817709819ae58e02c7dbcd1fd945a1ce77444aba065d12"
+    },
+    "life_exp": {
+      "n": 2848,
+      "p": 10,
+      "sha256": "91fef3e25148867529a1cd3fb1d9e944b09e8176e0cd77143249d6f0f9065668"
+    },
+    "life_exp_wb": {
+      "n": 3118,
+      "p": 10,
+      "sha256": "68dc46dd030acdcabc7795328d95f2067c9a32cbde1f76e7810cf636f71df5e3"
+    },
+    "life_exp_who": {
+      "n": 2864,
+      "p": 15,
+      "sha256": "9871eefdd622c6292fe800391dcee4f4d765157b3875b9fcfadd46e106dd0ca8"
+    },
+    "mumbai_rent": {
+      "n": 5000,
+      "p": 2,
+      "sha256": "9901c77741ddc42dca358a25fee96824d6727b172c1a2b757c36b5ad652065d1"
+    },
+    "paris_house": {
+      "n": 10000,
+      "p": 4,
+      "sha256": "9ab132d937133d7fb92ef05c19dd282045153107e2e0195f6659910fee4a15c4"
+    },
+    "parkinsons_telemonitoring": {
+      "n": 5875,
+      "p": 17,
+      "sha256": "32b1092db99d820f37bcf6dfacd445ad09268d4081f3e603cc4613021fe42969"
+    },
+    "pm25_beijing": {
+      "n": 34368,
+      "p": 10,
+      "sha256": "be862600cd8663aa09ba8bc8550c33e5cd3a3a3b25a814a2a9fbb44db9ae9359"
+    },
+    "power_gen": {
+      "n": 17280,
+      "p": 115,
+      "sha256": "d6344b27297f27eb7405b477608ca322f3fd0b9d372ea299ab16d5d1a183ff7c"
+    },
+    "real_estate": {
+      "n": 414,
+      "p": 5,
+      "sha256": "61f87f032e18c5e7da6eaf8d61cc3ef7747cf2d4f3a1f3db90ad4f102e292ca8"
+    },
+    "retail_sim": {
+      "n": 15000,
+      "p": 8,
+      "sha256": "221952580552f657b4607c6acc1c207400d413cccd578d2e515283dc461923c0"
+    },
+    "rice_yield": {
+      "n": 16124,
+      "p": 72,
+      "sha256": "055daf846aa17ac852511f055f7d8fb711a3cd691a309ef71949ade2275c29bf"
+    },
+    "seoul_bike_sharing": {
+      "n": 8760,
+      "p": 4,
+      "sha256": "bf62f2870d9396be211324c44ac6faaa441c2fa01cfefa05450be505f5ddc4a9"
+    },
+    "superconductivity": {
+      "n": 21263,
+      "p": 78,
+      "sha256": "dc49a96cc7bf3b0331116d772cb791ca0003528504a8866be1622e7ed1f8c837"
+    },
+    "tehran_house": {
+      "n": 3479,
+      "p": 1,
+      "sha256": "c5167da987d990555ffc6201ebf25bf1eb8a4b8f04d1e4e668c10f69cd9475a2"
+    },
+    "toyota_corolla": {
+      "n": 1436,
+      "p": 5,
+      "sha256": "aa1a03f8ee070da38ab87d32258fcf89037ba675829b5f3d69cc78762a5b5b6c"
+    },
+    "uae_cars": {
+      "n": 10000,
+      "p": 1,
+      "sha256": "69dc5d2addce4da748fa737885731a904396906c67a7d3cdd74be683c8fb2ea8"
+    },
+    "us_sales": {
+      "n": 7991,
+      "p": 2,
+      "sha256": "b15df494a1e727d756eae96c07228c833685d7d2c63985111a48adb3b4afb42e"
+    },
+    "used_cars": {
+      "n": 4009,
+      "p": 1,
+      "sha256": "35e918a5c7ae53fbc4961e6db559e235d294313558cdd39a3d6915966336c455"
+    },
+    "walmart": {
+      "n": 6435,
+      "p": 4,
+      "sha256": "83decce42ffc284b453e316efc4a015079da1a033d4c84a6abe98bf3be7f8524"
+    },
+    "wine_quality": {
+      "n": 6497,
+      "p": 11,
+      "sha256": "03652a618e60067f846bafd4296f23fd515852dc9b986d5cbf75c4a9c535ce06"
+    }
+  },
+  "fingerprint": "e8aaf53036df192f2b2c7eef4adc86e8ad603866fcdbdf2e53417b65d8599fc7",
+  "identity": {
+    "dependencies": {
+      "R/R": "4.6.0",
+      "R/RegEnRF": "1.0.0",
+      "R/glmnet": "5.0",
+      "R/package/Matrix/built": "R 4.6.0; aarch64-apple-darwin23; 2026-04-25 08:58:56 UTC; unix",
+      "R/package/Matrix/description_sha256": "24fc205067619b8247191d4c447743c6d02a01d079e61695e6c918623a67c910",
+      "R/package/Matrix/library": "/Library/Frameworks/R.framework/Versions/4.6/Resources/library/Matrix",
+      "R/package/Matrix/version": "1.7-5",
+      "R/package/Rcpp/built": "R 4.6.0; aarch64-apple-darwin23; 2026-04-25 15:39:45 UTC; unix",
+      "R/package/Rcpp/description_sha256": "8cb54c138ea7006777f50b62bfc7409f38d446697f6b17ae27bc097662ee331f",
+      "R/package/Rcpp/library": "/Users/basilkuok/Library/R/arm64/4.6/library/Rcpp",
+      "R/package/Rcpp/version": "1.1.1-1.1",
+      "R/package/RcppEigen/built": "R 4.6.0; aarch64-apple-darwin23; 2026-04-25 15:42:58 UTC; unix",
+      "R/package/RcppEigen/description_sha256": "94403f20357c23b324e777ceed10a990ec92e33d46f20be745487b894908378b",
+      "R/package/RcppEigen/library": "/Users/basilkuok/Library/R/arm64/4.6/library/RcppEigen",
+      "R/package/RcppEigen/version": "0.3.4.0.2",
+      "R/package/RegEnRF/built": "R 4.6.0; ; 2026-07-27 09:05:19 UTC; unix",
+      "R/package/RegEnRF/description_sha256": "05594b293c6ef7fd7ff195d508822a85a42bf35bbfdfcc932b98841325c38732",
+      "R/package/RegEnRF/library": "/Users/basilkuok/Documents/AIDF/AIDF_Project/Publication/Publication_Guide_and_Reading_Materials/LGBM-Extrapolation-Submission/.groupc_r_lib/RegEnRF",
+      "R/package/RegEnRF/version": "1.0.0",
+      "R/package/codetools/built": "R 4.6.0; ; 2026-04-25 08:58:51 UTC; unix",
+      "R/package/codetools/description_sha256": "d16260cc528e8e73e0a99c1af00cad381347e13e53b207a9deb15ff6a0225ebb",
+      "R/package/codetools/library": "/Library/Frameworks/R.framework/Versions/4.6/Resources/library/codetools",
+      "R/package/codetools/version": "0.2-20",
+      "R/package/foreach/built": "R 4.6.0; ; 2026-04-25 23:16:42 UTC; unix",
+      "R/package/foreach/description_sha256": "42b0ad6d9e927fcb9363d560c37495c989f294521c955fe750a4ea6e20bc1592",
+      "R/package/foreach/library": "/Users/basilkuok/Library/R/arm64/4.6/library/foreach",
+      "R/package/foreach/version": "1.5.2",
+      "R/package/glmnet/built": "R 4.6.0; aarch64-apple-darwin23; 2026-07-27 09:05:00 UTC; unix",
+      "R/package/glmnet/description_sha256": "c805f0f8f7f0625b73fbf11b353cc6731f1d6fb58ab145484b81b2e94406743a",
+      "R/package/glmnet/library": "/Users/basilkuok/Documents/AIDF/AIDF_Project/Publication/Publication_Guide_and_Reading_Materials/LGBM-Extrapolation-Submission/.groupc_r_lib/glmnet",
+      "R/package/glmnet/version": "5.0",
+      "R/package/grDevices/built": "R 4.6.0; aarch64-apple-darwin23; 2026-04-25 08:58:15 UTC; unix",
+      "R/package/grDevices/description_sha256": "0ebaeb1c1cffffc7fb794b0a25421c9011d38bd09af7132e01802f0cbe3b979a",
+      "R/package/grDevices/library": "/Library/Frameworks/R.framework/Resources/library/grDevices",
+      "R/package/grDevices/version": "4.6.0",
+      "R/package/graphics/built": "R 4.6.0; aarch64-apple-darwin23; 2026-04-25 08:58:18 UTC; unix",
+      "R/package/graphics/description_sha256": "ad1e66359b23ffe17b83f52dd20a6b4eb4dc042362a72e3c1e874e714f5f4405",
+      "R/package/graphics/library": "/Library/Frameworks/R.framework/Resources/library/graphics",
+      "R/package/graphics/version": "4.6.0",
+      "R/package/grid/built": "R 4.6.0; aarch64-apple-darwin23; 2026-04-25 08:58:33 UTC; unix",
+      "R/package/grid/description_sha256": "8fb6b6a493a2b1a2b61c976e66f00c75f39f866685b2728166bd14de9df4aec0",
+      "R/package/grid/library": "/Library/Frameworks/R.framework/Resources/library/grid",
+      "R/package/grid/version": "4.6.0",
+      "R/package/iterators/built": "R 4.6.0; ; 2026-04-25 15:43:40 UTC; unix",
+      "R/package/iterators/description_sha256": "bf06aa9d952d4f62e4b7c115ba0cd8b937a89a201f0dbfc047e0cf7a31f7a7cb",
+      "R/package/iterators/library": "/Users/basilkuok/Library/R/arm64/4.6/library/iterators",
+      "R/package/iterators/version": "1.0.14",
+      "R/package/lattice/built": "R 4.6.0; aarch64-apple-darwin23; 2026-04-25 08:58:51 UTC; unix",
+      "R/package/lattice/description_sha256": "31df17ea425b840517f82925dc9fa41ffd691b6d3b525591152dc9fce2cba422",
+      "R/package/lattice/library": "/Library/Frameworks/R.framework/Versions/4.6/Resources/library/lattice",
+      "R/package/lattice/version": "0.22-9",
+      "R/package/methods/built": "R 4.6.0; aarch64-apple-darwin23; 2026-04-25 08:58:28 UTC; unix",
+      "R/package/methods/description_sha256": "f86359baef245e1f60391a5bd0771eca0f7282bc97a995e3bc1d9df070b4e629",
+      "R/package/methods/library": "/Library/Frameworks/R.framework/Resources/library/methods",
+      "R/package/methods/version": "4.6.0",
+      "R/package/randomForest/built": "R 4.6.0; aarch64-apple-darwin23; 2026-04-25 16:01:25 UTC; unix",
+      "R/package/randomForest/description_sha256": "46f964b944e9e77e4ad6fd4c129312b9928fc015eaa80d639c894a80e004e616",
+      "R/package/randomForest/library": "/Users/basilkuok/Documents/AIDF/AIDF_Project/Publication/Publication_Guide_and_Reading_Materials/LGBM-Extrapolation-Submission/.groupc_r_lib/randomForest",
+      "R/package/randomForest/version": "4.7-1.2",
+      "R/package/shape/built": "R 4.6.0; ; 2026-04-25 15:46:22 UTC; unix",
+      "R/package/shape/description_sha256": "2403c3cd06ee47382abb13aec822a267a3ab55e8c0d33ba5a0cdf6a08dfd71ee",
+      "R/package/shape/library": "/Users/basilkuok/Library/R/arm64/4.6/library/shape",
+      "R/package/shape/version": "1.4.6.1",
+      "R/package/splines/built": "R 4.6.0; aarch64-apple-darwin23; 2026-04-25 08:58:35 UTC; unix",
+      "R/package/splines/description_sha256": "1ce80a049052950ab28223aa8d3157281c5903e5b7060594e2aabff10f3122a2",
+      "R/package/splines/library": "/Library/Frameworks/R.framework/Resources/library/splines",
+      "R/package/splines/version": "4.6.0",
+      "R/package/stats/built": "R 4.6.0; aarch64-apple-darwin23; 2026-04-25 08:58:20 UTC; unix",
+      "R/package/stats/description_sha256": "1b01fd137bc24561f97cd53d697b482f092881c41e2cc1ba6037d5ceb1ac3162",
+      "R/package/stats/library": "/Library/Frameworks/R.framework/Resources/library/stats",
+      "R/package/stats/version": "4.6.0",
+      "R/package/survival/built": "R 4.6.0; aarch64-apple-darwin23; 2026-04-25 08:59:17 UTC; unix",
+      "R/package/survival/description_sha256": "5518f9821e794ae867d0db6a9105d54b7f5028f3583849a3ccf2e1efdcbedea3",
+      "R/package/survival/library": "/Library/Frameworks/R.framework/Versions/4.6/Resources/library/survival",
+      "R/package/survival/version": "3.8-6",
+      "R/package/utils/built": "R 4.6.0; aarch64-apple-darwin23; 2026-04-25 08:58:11 UTC; unix",
+      "R/package/utils/description_sha256": "8838f17c96c172bd0c16154832b124eb5781a6e890c2ffed47fbc4df52b4f5af",
+      "R/package/utils/library": "/Library/Frameworks/R.framework/Resources/library/utils",
+      "R/package/utils/version": "4.6.0",
+      "R/randomForest": "4.7-1.2",
+      "R/runtime/BLAS": "/Library/Frameworks/R.framework/Versions/4.6/Resources/lib/libRblas.0.dylib",
+      "R/runtime/LAPACK": "3.12.1",
+      "R/runtime/R_home": "/Library/Frameworks/R.framework/Resources",
+      "R/runtime/library_paths": "/Users/basilkuok/Documents/AIDF/AIDF_Project/Publication/Publication_Guide_and_Reading_Materials/LGBM-Extrapolation-Submission/.groupc_r_lib | /Users/basilkuok/Library/R/arm64/4.6/library | /Library/Frameworks/R.framework/Versions/4.6/Resources/library",
+      "R/runtime/locale": "C.UTF-8/C.UTF-8/C.UTF-8/C/C.UTF-8/C.UTF-8",
+      "R/runtime/os": "Darwin 25.4.0 arm64",
+      "R/runtime/platform": "aarch64-apple-darwin23",
+      "R/runtime/reference_library": "/Users/basilkuok/Documents/AIDF/AIDF_Project/Publication/Publication_Guide_and_Reading_Materials/LGBM-Extrapolation-Submission/.groupc_r_lib",
+      "R/runtime/reference_stack_marker_sha256": "7aa7f4b0c81d91f6c6ceea6973baf5de25aa2268555faa65d72491af2c49adf1",
+      "R/runtime/version_string": "R version 4.6.0 (2026-04-24)",
+      "adaXT": "1.5.1",
+      "engression": "0.1.14",
+      "lightgbm": "4.6.0",
+      "numpy": "2.4.6",
+      "pandas": "3.0.3",
+      "pydantic": "2.13.4",
+      "python": "3.13.2",
+      "scikit-learn": "1.8.0",
+      "scipy": "1.16.3",
+      "torch": "2.12.0",
+      "ucimlrepo": "0.0.7"
+    },
+    "expected_keys": [
+      "abalone",
+      "air_quality_it",
+      "airfoil",
+      "ames_house",
+      "appliances_energy",
+      "auto_mpg",
+      "automobile_price",
+      "bd_house",
+      "bengaluru_house",
+      "big_mart",
+      "bike_sharing",
+      "ca_housing",
+      "cars_msrp",
+      "cars_rohith",
+      "cars_scraped",
+      "cars_vrajesh",
+      "ccpp",
+      "communities_crime",
+      "concrete",
+      "crop_farm",
+      "crop_yield_india",
+      "electrical_grid_stability",
+      "energy_efficiency",
+      "family_income",
+      "forest_fires",
+      "gas_turbine_emissions",
+      "greenhouse_yield",
+      "india_house",
+      "insurance_usa",
+      "kc_house",
+      "life_exp",
+      "life_exp_wb",
+      "life_exp_who",
+      "mumbai_rent",
+      "paris_house",
+      "parkinsons_telemonitoring",
+      "pm25_beijing",
+      "power_gen",
+      "real_estate",
+      "retail_sim",
+      "rice_yield",
+      "seoul_bike_sharing",
+      "superconductivity",
+      "tehran_house",
+      "toyota_corolla",
+      "uae_cars",
+      "us_sales",
+      "used_cars",
+      "walmart",
+      "wine_quality"
+    ],
+    "models": {
+      "engression": {
+        "params": {
+          "add_bn": true,
+          "batch_size": null,
+          "beta": 1,
+          "device": "cpu",
+          "hidden_dim": 100,
+          "lr": 0.001,
+          "noise_dim": 100,
+          "num_epochs": 500,
+          "num_layer": 2,
+          "resblock": false,
+          "standardize": true,
+          "verbose": false
+        },
+        "prediction_sample_size": 100,
+        "seed": 42,
+        "selection": "fixed published/default configuration; no tuning",
+        "torch_threads": 1
+      },
+      "rerf": {
+        "RegEnRF_version": "1.0.0",
+        "engine": "independent CRAN RegEnRF black box",
+        "glmnet_version": "5.0",
+        "implementation": "RegEnRF 1.0.0 by Umberto Minora; not author-released software",
+        "lambda": 0.1,
+        "lambda_source": "documented RegEnRF 1.0.0 reference-package example; not an author default",
+        "mtry": "randomForest default on the matrix supplied to RegEnRF",
+        "nodesize": "package/randomForest regression default (5)",
+        "ntree": "package/randomForest default (500); fit-time verified",
+        "numerical_status": "require glmnet jerr=0; fail unexpected fit/predict warnings; allow only the RegEnRF 1.0.0 raw-y vector/matrix recycling deprecation on R 4.6",
+        "randomForest_version": "4.7-1.2",
+        "response_scale": "raw outer-training response, exactly as in the package example",
+        "selection": "fixed reference-example lambda + default forest configuration; no tuning; independent package, not author software or the paper-tuned RERF",
+        "single_feature_transport": "when and only when p=1, append one exact duplicate of the informative feature"
+      },
+      "xtrapolation": {
+        "anchor_ties": "exact current-engine full-row numpy.argsort semantics, including cutoff ties",
+        "configuration_source_commit": "3f70e0df2a9836cec45b2e00d30409919574ba54",
+        "deployment": "order-1 bound midpoint on every outer-validation row",
+        "derivative": {
+          "criteria": "PartialQuadratic",
+          "no_locpol": false,
+          "num_rotate": 0,
+          "num_trees": 200,
+          "pen": 0.0,
+          "penalize_intercept": true,
+          "rf_pars": {
+            "min_samples_leaf": 10,
+            "n_jobs": 1,
+            "seed": 42
+          },
+          "smoothed_predictions": false
+        },
+        "engine": "January-2026 author engine / adaXT 1.5.1; not the historical adaXT 1.0.0 forest-weight implementation",
+        "engine_source_commit": "e02601db4bdec32449948ae0049cce44c498b56a",
+        "extrapolation": {
+          "aggregation": "intersection-corrected",
+          "alpha": 0.0,
+          "beta": 0.0,
+          "dist": "rfnn",
+          "nn": 100,
+          "num_trees": 200,
+          "rf_pars": {
+            "n_jobs": 1,
+            "seed": 42
+          }
+        },
+        "features": "derivatives/Taylor directions on fold.feats (canonical k=1); all finalized continuous features condition both forests",
+        "orders": [
+          1
+        ],
+        "pilot": "outer-fold LightGBM; in-sample support predictions",
+        "point_prediction": "Proposition-1 lower/upper midpoint; deliberately not the 2024 code third channel (forest-weighted median-derivative continuation)",
+        "rank_deficient_blocks": "Moore-Penrose minimum-norm least-squares argmin; rank tolerance = 3*eps(float64)*sigma_max; actual per-fold rank/fallback counts required in checkpoint provenance",
+        "selection": "fixed hybrid of the published biomass derivative grid cell and abalone RF-neighbour speed-up; no tuning",
+        "streaming_batches": {
+          "directions": 400,
+          "support": 2048,
+          "targets": 256
+        },
+        "support": "all retained outer-training rows"
+      }
+    },
+    "protocol": {
+      "outer_folds": 5,
+      "q_border": 0.9,
+      "q_ood": 0.9,
+      "random_state": 42,
+      "routing_k": 1
+    },
+    "schema": 1,
+    "source": {
+      "branch": "agent/faithful-group-c-baselines",
+      "commit": "ca38801df3f511d8c9b116c00913e269c18bad0f",
+      "relevant_tree": {
+        "file_count": 55,
+        "schema": 1,
+        "sha256": "f08739f44fa92b3fac07705d126a9686b4636f242dcbed13e6829d19511b6df6"
+      }
+    }
+  },
+  "row_counts": {
+    "engression": 50,
+    "lgbm": 50,
+    "rerf": 50,
+    "xtrapolation": 50
+  },
+  "schema": 1,
+  "started_utc": "2026-07-27T09:19:08+00:00",
+  "status": "complete"
+}
