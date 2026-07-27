@@ -192,7 +192,7 @@ def compute_anchor_weights(
         )
 
         if config.dist == "rfnn":
-            # Keep only top nn neighbors
+            # Keep only top nn neighbors using the upstream current-engine NumPy semantics.
             for i in range(n0):
                 nn_max = min(int(np.sum(weights[i, :] > 0)), config.nn)
                 top_indices = np.argsort(weights[i, :])[-nn_max:]
@@ -307,6 +307,210 @@ def DDv(f, v: np.ndarray):
 # =============================================================================
 
 
+_CRITERIA_MAP = {
+    "SquaredError": SquaredError,
+    "PartialLinear": PartialLinear,
+    "PartialQuadratic": PartialQuadratic,
+}
+
+
+def fit_rf_weight_forest(
+    X: np.ndarray,
+    Y: np.ndarray,
+    rf_pars: dict | None = None,
+    num_trees: int = 1000,
+    criteria: Literal[
+        "SquaredError", "PartialLinear", "PartialQuadratic"
+    ] = "PartialQuadratic",
+) -> RandomForest:
+    """Fit the adaXT forest used to construct the authors' forest weights.
+
+    Keeping fitting separate from leaf-hash extraction lets callers compute sufficient statistics
+    and sparse target weights without refitting the forest or changing its leaves.
+    """
+    if criteria not in _CRITERIA_MAP:
+        raise ValueError(
+            f"Invalid criteria '{criteria}'. Choose from: {list(_CRITERIA_MAP)}"
+        )
+    rf = RandomForest(
+        "Gradient",
+        sampling="honest_tree",
+        n_estimators=num_trees,
+        criteria=_CRITERIA_MAP[criteria],
+        **(rf_pars or {}),
+    )
+    rf.fit(X, np.asarray(Y).flatten())
+    return rf
+
+
+def forest_weighted_raw_quadratic_moments(
+    forest: RandomForest,
+    Xeval: np.ndarray,
+    coordinate: np.ndarray,
+    fval: np.ndarray,
+) -> tuple[np.ndarray, np.ndarray]:
+    """Compute exact forest-weighted raw moments from adaXT leaf hashes.
+
+    For every evaluation row this returns ``sum_j w_ij x_j**k`` for ``k=0,...,4``
+    and ``sum_j w_ij f_j x_j**k`` for ``k=0,...,2``, where ``w`` is exactly the
+    row-scaled forest weight used by :meth:`adaXT.random_forest.RandomForest.predict_weights`.
+
+    adaXT's honest trees retain the prediction-sample indices in each leaf, including repeated
+    bootstrap indices.  Iterating those arrays directly is important: a repeated index receives
+    the leaf weight repeatedly in adaXT's ``_tree_based_weights`` implementation.  Aggregating a
+    leaf once and assigning its seven sufficient statistics to all evaluation rows in that leaf
+    avoids every dense ``len(Xeval) x n_train`` tree matrix.
+    """
+    Xeval = np.ascontiguousarray(Xeval, dtype=float)
+    coordinate = np.asarray(coordinate, dtype=float).reshape(-1)
+    fval = np.asarray(fval, dtype=float).reshape(-1)
+    trees = getattr(forest, "trees", None)
+    n_train = getattr(forest, "X_n_rows", None)
+    if not trees or n_train is None:
+        raise TypeError("leaf-hash moments require a fitted adaXT RandomForest")
+    if len(coordinate) != n_train or len(fval) != n_train:
+        raise ValueError("coordinate/fval length does not match the fitted forest")
+
+    coordinate_basis = np.empty((n_train, 5), dtype=float)
+    coordinate_basis[:, 0] = 1.0
+    for power in range(1, 5):
+        coordinate_basis[:, power] = (
+            coordinate_basis[:, power - 1] * coordinate
+        )
+    response_basis = coordinate_basis[:, :3] * fval[:, None]
+
+    moments = np.zeros((len(Xeval), 5), dtype=float)
+    response_moments = np.zeros((len(Xeval), 3), dtype=float)
+    for tree in trees:
+        evaluation_leaves = tree.predict_leaf(Xeval)
+        support_leaves = tree.predict_leaf(None)
+        for leaf_id, evaluation_indices in evaluation_leaves.items():
+            support_indices = support_leaves.get(leaf_id)
+            if support_indices is None or len(support_indices) == 0:
+                continue
+            support_indices = np.asarray(support_indices, dtype=np.intp)
+            evaluation_indices = np.asarray(evaluation_indices, dtype=np.intp)
+            leaf_scale = 1.0 / len(support_indices)
+            # Advanced indexing intentionally retains duplicate honest-sample indices.
+            leaf_moments = np.sum(
+                coordinate_basis[support_indices] * leaf_scale, axis=0
+            )
+            leaf_response_moments = np.sum(
+                response_basis[support_indices] * leaf_scale, axis=0
+            )
+            moments[evaluation_indices] += leaf_moments
+            response_moments[evaluation_indices] += leaf_response_moments
+
+    forest_scale = 1.0 / len(trees)
+    moments *= forest_scale
+    response_moments *= forest_scale
+    return moments, response_moments
+
+
+def predict_rf_weights_sparse(
+    forest: RandomForest, X: np.ndarray
+) -> list[dict[int, float]]:
+    """Return exact positive forest weights as one sparse dictionary per target.
+
+    The accumulation follows adaXT's implementation: within each tree every occurrence of an
+    honest-sample index adds ``1 / leaf_size`` (so bootstrap duplicates are not collapsed), tree
+    rows are summed, and the result is divided by the number of trees.  Only leaves reached by the
+    supplied targets are visited and no target-by-training matrix is allocated.
+    """
+    X = np.ascontiguousarray(X, dtype=float)
+    trees = getattr(forest, "trees", None)
+    n_train = getattr(forest, "X_n_rows", None)
+    if not trees or n_train is None:
+        raise TypeError("sparse weights require a fitted adaXT RandomForest")
+
+    rows: list[dict[int, float]] = [dict() for _ in range(len(X))]
+    for tree in trees:
+        target_leaves = tree.predict_leaf(X)
+        support_leaves = tree.predict_leaf(None)
+        for leaf_id, target_indices in target_leaves.items():
+            support_indices = support_leaves.get(leaf_id)
+            if support_indices is None or len(support_indices) == 0:
+                continue
+            leaf_scale = 1.0 / len(support_indices)
+            # Build the tree's leaf row first, matching adaXT's repeated ``+= val`` operation.
+            leaf_weights: dict[int, float] = {}
+            for support_index in support_indices:
+                index = int(support_index)
+                leaf_weights[index] = leaf_weights.get(index, 0.0) + leaf_scale
+            for target_index in target_indices:
+                row = rows[int(target_index)]
+                for support_index, tree_weight in leaf_weights.items():
+                    row[support_index] = (
+                        row.get(support_index, 0.0) + tree_weight
+                    )
+
+    forest_scale = 1.0 / len(trees)
+    for row in rows:
+        for support_index in row:
+            row[support_index] *= forest_scale
+    return rows
+
+
+def _authors_top_rfnn_indices(
+    sparse_row: dict[int, float], n_train: int, nn: int
+) -> np.ndarray:
+    """Apply upstream's positive-count and full-row ``np.argsort`` semantics.
+
+    A unique cutoff is resolved from the sparse positive support. If an equal-weight group
+    straddles that cutoff, NumPy's default quicksort can retain a non-obvious subset based on the
+    full row layout. In that case only, materialize one length-``n_train`` row and run the exact
+    upstream expression. A target-by-training matrix is never formed.
+    """
+    positive_items = [
+        (index, weight) for index, weight in sparse_row.items() if weight > 0
+    ]
+    n_anchor = min(len(positive_items), nn)
+    if n_anchor == 0:
+        raise RuntimeError("rfnn forest returned no positive-weight anchor")
+    if n_anchor == len(positive_items):
+        return np.sort(
+            np.fromiter(
+                (index for index, _ in positive_items),
+                dtype=np.intp,
+                count=n_anchor,
+            )
+        )
+
+    indices = np.fromiter(
+        (index for index, _ in positive_items),
+        dtype=np.intp,
+        count=len(positive_items),
+    )
+    values = np.fromiter(
+        (weight for _, weight in positive_items),
+        dtype=float,
+        count=len(positive_items),
+    )
+    cutoff = np.partition(values, len(values) - n_anchor)[len(values) - n_anchor]
+    above = indices[values > cutoff]
+    tied = indices[values == cutoff]
+    needed_from_tie = n_anchor - len(above)
+    if needed_from_tie == len(tied):
+        return np.sort(np.concatenate((above, tied)))
+
+    dense_row = np.zeros(n_train, dtype=float)
+    dense_row[indices] = values
+    return np.sort(np.argsort(dense_row)[-n_anchor:])
+
+
+def predict_rfnn_anchor_indices_sparse(
+    forest: RandomForest, X: np.ndarray, nn: int
+) -> list[np.ndarray]:
+    """Return the authors' RF-nearest anchor indices without dense weight rows."""
+    if nn < 1:
+        raise ValueError("nn must be positive")
+    rows = predict_rf_weights_sparse(forest, X)
+    return [
+        _authors_top_rfnn_indices(row, forest.X_n_rows, nn)
+        for row in rows
+    ]
+
+
 def rf_weights_adaXT(
     X: np.ndarray,
     Y: np.ndarray,
@@ -334,28 +538,13 @@ def rf_weights_adaXT(
     Returns:
         Weight matrix of shape (n_eval, n_train) where each row sums to 1.
     """
-    rf_pars = rf_pars or {}
-
-    criteria_map = {
-        "SquaredError": SquaredError,
-        "PartialLinear": PartialLinear,
-        "PartialQuadratic": PartialQuadratic,
-    }
-
-    if criteria not in criteria_map:
-        raise ValueError(
-            f"Invalid criteria '{criteria}'. "
-            f"Choose from: {list(criteria_map.keys())}"
-        )
-
-    rf = RandomForest(
-        "Gradient",
-        sampling="honest_tree",
-        n_estimators=num_trees,
-        criteria=criteria_map[criteria],
-        **rf_pars,
+    rf = fit_rf_weight_forest(
+        X,
+        Y,
+        rf_pars=rf_pars,
+        num_trees=num_trees,
+        criteria=criteria,
     )
-    rf.fit(X, Y.flatten())
 
     def predict_weights_batched(X_eval: np.ndarray | None) -> np.ndarray:
         """Predict weights in batches to reduce memory usage."""
@@ -402,24 +591,220 @@ def fit_derivatives_adaXT(
     Returns:
         Derivative estimates at each training point.
     """
-    rf_pars = rf_pars or {}
-
-    criteria_map = {
-        "SquaredError": SquaredError,
-        "PartialLinear": PartialLinear,
-        "PartialQuadratic": PartialQuadratic,
-    }
-
-    rf = RandomForest(
-        "Gradient",
-        sampling="honest_tree",
-        n_estimators=num_trees,
-        criteria=criteria_map[criteria],
-        **rf_pars,
+    rf = fit_rf_weight_forest(
+        X,
+        Y,
+        rf_pars=rf_pars,
+        num_trees=num_trees,
+        criteria=criteria,
     )
-    rf.fit(X, Y.flatten())
 
     return rf.predict(X) if Xeval is None else rf.predict(Xeval)
+
+
+def _unpenalized_quadratic_rows(
+    fval: np.ndarray,
+    coordinate: np.ndarray,
+    anchor_coordinate: np.ndarray,
+    weights: np.ndarray,
+) -> np.ndarray:
+    """Solve independent weighted quadratic fits for a batch of anchor rows.
+
+    With ``pen=0`` the authors' global RFLocPol system is block diagonal. Each row here is exactly
+    one of its 3-by-3 normal-equation blocks; batching changes storage and evaluation order only.
+    The returned columns are the raw polynomial coefficients ``beta_0, beta_1, beta_2``.
+    """
+    fval = np.asarray(fval, dtype=float).reshape(-1)
+    coordinate = np.asarray(coordinate, dtype=float).reshape(-1)
+    anchor_coordinate = np.asarray(anchor_coordinate, dtype=float).reshape(-1)
+    weights = np.asarray(weights, dtype=float)
+    if weights.shape != (len(anchor_coordinate), len(coordinate)):
+        raise ValueError(
+            "weight shape does not match anchor/support coordinates: "
+            f"{weights.shape} != {(len(anchor_coordinate), len(coordinate))}"
+        )
+
+    difference = coordinate[None, :] - anchor_coordinate[:, None]
+    weighted_response = weights * fval[None, :]
+    power_value = np.ones_like(difference)
+    moments = []
+    response_moments = []
+    for power in range(5):
+        moments.append(np.einsum("bi,bi->b", weights, power_value))
+        if power < 3:
+            response_moments.append(
+                np.einsum("bi,bi->b", weighted_response, power_value)
+            )
+        power_value *= difference
+
+    n_batch = weights.shape[0]
+    gram = np.empty((n_batch, 3, 3), dtype=float)
+    for row in range(3):
+        for col in range(3):
+            gram[:, row, col] = moments[row + col]
+    rhs = np.stack(response_moments, axis=1)
+    return np.linalg.solve(gram, rhs[..., None])[..., 0]
+
+
+def _unpenalized_quadratic_from_raw_moments(
+    raw_moments: np.ndarray,
+    raw_response_moments: np.ndarray,
+    anchor_coordinate: np.ndarray,
+    diagnostics: dict | None = None,
+) -> np.ndarray:
+    """Translate raw moments and solve each weighted least-squares quadratic.
+
+    Full-rank normal equations retain the direct solve used by the paper-era code. If a local
+    coordinate has fewer than three independent polynomial values, the least-squares argmin is
+    non-unique; that block uses its canonical Moore-Penrose minimum-norm solution. Rank is
+    determined by ``sigma > 3 * eps(float64) * sigma_max``, NumPy's standard square-3x3 tolerance.
+    """
+    raw_moments = np.asarray(raw_moments, dtype=float)
+    raw_response_moments = np.asarray(raw_response_moments, dtype=float)
+    anchor = np.asarray(anchor_coordinate, dtype=float).reshape(-1)
+    if raw_moments.shape != (len(anchor), 5):
+        raise ValueError("raw coordinate moments must have shape (n_anchor, 5)")
+    if raw_response_moments.shape != (len(anchor), 3):
+        raise ValueError("raw response moments must have shape (n_anchor, 3)")
+
+    anchor2 = anchor * anchor
+    anchor3 = anchor2 * anchor
+    anchor4 = anchor2 * anchor2
+    centered = np.empty_like(raw_moments)
+    centered[:, 0] = raw_moments[:, 0]
+    centered[:, 1] = raw_moments[:, 1] - anchor * raw_moments[:, 0]
+    centered[:, 2] = (
+        raw_moments[:, 2]
+        - 2.0 * anchor * raw_moments[:, 1]
+        + anchor2 * raw_moments[:, 0]
+    )
+    centered[:, 3] = (
+        raw_moments[:, 3]
+        - 3.0 * anchor * raw_moments[:, 2]
+        + 3.0 * anchor2 * raw_moments[:, 1]
+        - anchor3 * raw_moments[:, 0]
+    )
+    centered[:, 4] = (
+        raw_moments[:, 4]
+        - 4.0 * anchor * raw_moments[:, 3]
+        + 6.0 * anchor2 * raw_moments[:, 2]
+        - 4.0 * anchor3 * raw_moments[:, 1]
+        + anchor4 * raw_moments[:, 0]
+    )
+
+    centered_response = np.empty_like(raw_response_moments)
+    centered_response[:, 0] = raw_response_moments[:, 0]
+    centered_response[:, 1] = (
+        raw_response_moments[:, 1]
+        - anchor * raw_response_moments[:, 0]
+    )
+    centered_response[:, 2] = (
+        raw_response_moments[:, 2]
+        - 2.0 * anchor * raw_response_moments[:, 1]
+        + anchor2 * raw_response_moments[:, 0]
+    )
+
+    gram = np.empty((len(anchor), 3, 3), dtype=float)
+    for row in range(3):
+        for col in range(3):
+            gram[:, row, col] = centered[:, row + col]
+
+    singular_values = np.linalg.svd(gram, compute_uv=False)
+    rank_rtol = float(3.0 * np.finfo(np.float64).eps)
+    rank_tolerance = rank_rtol * singular_values[:, :1]
+    ranks = np.sum(singular_values > rank_tolerance, axis=1)
+    full_rank = ranks == 3
+    coefficients = np.empty_like(centered_response)
+    if np.any(full_rank):
+        coefficients[full_rank] = np.linalg.solve(
+            gram[full_rank], centered_response[full_rank, :, None]
+        )[..., 0]
+
+    deficient = ~full_rank
+    if np.any(deficient):
+        deficient_gram = gram[deficient]
+        u, values, vh = np.linalg.svd(deficient_gram, full_matrices=False)
+        inverse_values = np.zeros_like(values)
+        retained = values > rank_tolerance[deficient]
+        np.divide(1.0, values, out=inverse_values, where=retained)
+        projected_rhs = np.einsum(
+            "bij,bj->bi",
+            np.swapaxes(u, 1, 2),
+            centered_response[deficient],
+        )
+        coefficients[deficient] = np.einsum(
+            "bij,bj->bi",
+            np.swapaxes(vh, 1, 2),
+            inverse_values * projected_rhs,
+        )
+
+    if diagnostics is not None:
+        diagnostics["total_local_quadratics"] = (
+            diagnostics.get("total_local_quadratics", 0) + len(anchor)
+        )
+        diagnostics["rank_deficient_local_quadratics"] = (
+            diagnostics.get("rank_deficient_local_quadratics", 0)
+            + int(np.count_nonzero(deficient))
+        )
+        rank_counts = diagnostics.setdefault("rank_counts", [0, 0, 0, 0])
+        for rank in range(4):
+            rank_counts[rank] += int(np.count_nonzero(ranks == rank))
+        diagnostics["rank_tolerance_relative"] = rank_rtol
+        diagnostics["rank_deficient_solver"] = "Moore-Penrose minimum-norm"
+    return coefficients
+
+
+def fit_order1_locpol_streamed(
+    X: np.ndarray,
+    fval: np.ndarray,
+    xtra_features: list[int],
+    *,
+    rf_pars: dict | None,
+    num_trees: int,
+    criteria: Literal["SquaredError", "PartialLinear", "PartialQuadratic"],
+    diagnostics: dict | None = None,
+) -> np.ndarray:
+    """Fit paper RFLocPol order-one derivatives without materializing an ``n x n`` matrix.
+
+    A separate paper ``rfpoly-e_j`` forest is fit for each extrapolation coordinate. Per-leaf raw
+    coordinate/response moments are assigned to the training anchors using adaXT leaf hashes, then
+    translated to anchor-centered moments before independent 3-by-3 solves. This specialization is
+    valid only for the predeclared paper-era ``pen=0`` configuration; callers enforce that contract.
+    """
+    X = np.asarray(X, dtype=float)
+    fval = np.asarray(fval, dtype=float).reshape(-1)
+    if X.ndim != 2 or len(X) != len(fval):
+        raise ValueError("X/fval shape mismatch")
+
+    n, d = X.shape
+    derivatives = np.empty((2, n, len(xtra_features)), dtype=float)
+    derivatives[0, :, :] = fval[:, None]
+
+    for output_col, feature in enumerate(xtra_features):
+        var_order = np.array([feature] + [j for j in range(d) if j != feature])
+        X_forest = X[:, var_order]
+        forest = fit_rf_weight_forest(
+            X_forest,
+            fval,
+            rf_pars=rf_pars,
+            num_trees=num_trees,
+            criteria=criteria,
+        )
+        coordinate = X[:, feature]
+        raw_moments, raw_response_moments = (
+            forest_weighted_raw_quadratic_moments(
+                forest, X_forest, coordinate, fval
+            )
+        )
+        coefficients = _unpenalized_quadratic_from_raw_moments(
+            raw_moments,
+            raw_response_moments,
+            coordinate,
+            diagnostics=diagnostics,
+        )
+        derivatives[1, :, output_col] = coefficients[:, 1]
+
+    return derivatives
 
 
 # =============================================================================

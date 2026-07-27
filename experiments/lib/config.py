@@ -83,28 +83,22 @@ MLP_PARAMS = dict(                  # target standardized internally (Transforme
 PYGAM_LAM = 0.6                     # pygam default; gridsearch would be tuning => not used
 
 # --- RERF (Zhang, Nettleton & Zhu, JSM 2017 / arXiv:1904.10416) — the 'rerf' row ---
-# The paper CV-selects (lambda, mtry, nodesize) over 600 configurations; the protocol lock forbids
-# per-dataset tuning (and the faithful grid costs ~37 days single-threaded here), so lambda is
-# fixed. It is fixed on a fit-scope-STANDARDIZED y because that is the scale glmnet — the paper's
-# own Lasso — defines lambda on; a raw-scale constant would vary in effective strength by 3.9e11
-# across this suite and reduce the Lasso stage to plain OLS on 35 of 51 datasets.
-RERF_LASSO_ALPHA = 0.05        # HOST CHOICE inside the paper's grid [1e-3, 1e2] (the paper does not
-                               # select this value for us): keeps a mean 60% of the coefficients
-                               # over the 51 datasets and degenerates to plain RF on only 2. This is
-                               # roughly 20x LESS regularized than the paper's own CV-selected
-                               # lambda on the one directly comparable point (concrete: RERF's
-                               # selected lambda = 1.0), not consistent with it. The paper's
-                               # internal "1.0 vs 0.08" (RERF vs Lasso-alone, both on glmnet's
-                               # standardized-y scale) is a same-paper comparison and is NOT
-                               # commensurable with this repo's raw-scale `lasso` row
-                               # (LASSO_PARAMS, alpha=0.01): "0.05 > 0.01" says nothing, since the
-                               # two constants are defined on different y scales.
-RERF_LASSO_MAX_ITER = 10_000   # matches LASSO_PARAMS / ENET_PARAMS
-RERF_N_ESTIMATORS = 500        # the paper never states ntree; it uses R randomForest, whose
-                               # regression default is 500 (also == QRF_PARAMS n_estimators)
-RERF_MIN_SAMPLES_LEAF = 5      # the paper's "nodesize": "the default value of 5 as well as 1"
-                               # mtry = max(1, p // 3) (the paper's max{1, floor(p/3)}) needs p,
-                               # so it is computed at fit time rather than pinned here
+# No author software was released. We therefore use the independent CRAN RegEnRF package as the
+# black box, rather than maintaining a local reimplementation of its glmnet-plus-randomForest
+# procedure. A single fixed setting is taken literally from that package's documented example:
+# lambda=0.1 on the raw outer-training response, with the package/engine defaults and no tuning.
+# RegEnRF/glmnet require p>1, so a p=1 fold is transported by adding one exact duplicate of its
+# informative feature; a zero dummy would materially change randomForest's default feature draws.
+# This is a reference-package benchmark instantiation—not author software or the paper's
+# per-dataset tuned RERF—and that distinction is preserved in its label and run manifest.
+RERF_LAMBDA = 0.1                 # RegEnRF 1.0.0 documented example on raw y; no tuning
+RERF_N_ESTIMATORS = 500           # randomForest regression default, verified on the fitted object
+RERF_MIN_SAMPLES_LEAF = 5         # randomForest regression nodesize default
+RERF_REGENRF_VERSION = '1.0.0'    # exact top-level/reference releases are checked at fit + predict
+RERF_GLMNET_VERSION = '5.0'
+RERF_RANDOMFOREST_VERSION = '4.7-1.2'
+# mtry = max(1, floor(p/3)), randomForest's regression default, is computed from the matrix handed
+# to RegEnRF (two identical columns for the exceptional p=1 transport, otherwise the original p).
 
 # Deterministic training-row caps for methods whose documented complexity makes full-data
 # fitting infeasible on the largest datasets (fixed policy; seeded subsample, leak-free).

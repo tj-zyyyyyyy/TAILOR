@@ -11,9 +11,10 @@ in-range predictions equal plain LightGBM by construction.
 
 The benchmark covers 50 public regression datasets (18 UCI, 32 Kaggle) and compares TAILOR
 against standalone models, routed replacement correctors, and three methods designed for
-extrapolation, at three routing dimensions (k = 1, 3, 5). Every table and figure in the paper
-ships prebuilt under `results/paper/`, and every command that produced them is below. No LLM
-access is needed to reproduce any number: the elicited priors are frozen under `results/`.
+extrapolation. The main comparison uses the canonical routing dimension \(k=1\); TAILOR and the
+setting-matched Group A/B rows additionally have \(k=3,5\) ablations. Every table and figure in
+the paper ships prebuilt under `results/paper/`, and every command that produced them is below.
+No LLM access is needed to reproduce any number: the elicited priors are frozen under `results/`.
 
 ## Repository layout
 
@@ -28,7 +29,7 @@ experiments/
     base_lgbm.py        base LightGBM model
     oof.py              out-of-fold LightGBM predictions (residual targets)
     mixture.py          core-preserving mixture assembly
-    specialists/        ridge / linear-tree wrappers + RERF and engression estimators
+    specialists/        ridge / linear-tree wrappers + engression and CRAN RegEnRF adapter
     evaluation/         pooled per-stratum RMSE + table aggregation
     llm.py              AWS Bedrock plumbing (offline elicitation only)
     col_types.py        CLI: LLM column-type calibration for the Kaggle suite
@@ -42,10 +43,11 @@ experiments/
     gam_rules.py        prior schema (support/link + shape rules) + JSON I/O
     gam_generator.py    gated magnitude estimation + synthetic tail generator
     gam_corrector.py    weighted LightGBM refit on real + synthetic; OOD-only deployment
-    xtrapolation_corrector.py  Xtrapolation as an OOD-only routed row (opt-in)
+    xtrapolation_corrector.py  paper-era Xtrapolation midpoint with the fold LGBM pilot
     config.py           protocol constants (k, quantiles, depth multipliers, W0, ...)
   paper/                paper-deliverables pipeline (writes results/paper/ only)
     groupb.py           CLI: Group B OOD-replacement correctors (Table 4)
+    groupc.py           CLI: fail-closed clean Engression/RERF/Xtrapolation evaluation
     rules_variants.py   CLI: random / identity prior-variant writers (Table 5)
     ablation.py         CLI: orchestrates all ablation runs into results/paper/runs/
     analysis.py         CLI: builds Tables 3, 4, 5, 6, 7, B1, B2 from stored runs
@@ -55,9 +57,10 @@ experiments/
     config.py           paper-side constants (row lists, bootstrap seed)
     runlog.py           progress log writer (results/paper/log.jsonl, runtime only)
 tests/                  unit tests (pytest)
+requirements-rerf.R     checksum-pinned isolated R package setup for the RERF row
 third_party/
   xtrapolation/         vendored Xtrapolation (MIT); see VENDORED.md for the upstream commit
-                        and the single edit made to it
+                        and every host edit/specialization made to it
 datasets/
   kaggle/               local Kaggle CSVs (34 datasets, 32 usable)
   uci/                  UCI download cache (gitignored; populated on first use)
@@ -83,6 +86,7 @@ suffices. Then:
 ```bash
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
+Rscript requirements-rerf.R
 ```
 
 UCI datasets download from the UCI repository on first use. To cache them locally
@@ -94,7 +98,20 @@ export UCI_CACHE_DIR=datasets/uci
 
 Versions in `requirements.txt` are pinned to the environment used for the reported results.
 `xgboost`, `catboost`, `quantile-forest`, `pygam`, `engression`/`torch`, and `adaXT`/`pydantic`
-are optional: each baseline row is imported lazily, and a missing package only drops that row.
+are optional to the generic benchmark: each baseline row is imported lazily, and a missing package
+only drops that row. The clean Group-C runner is deliberately stricter and requires every one of
+its dependencies. The RERF row additionally requires exact `RegEnRF`, `glmnet`, and
+`randomForest` releases installed into gitignored `.groupc_r_lib/` by
+`requirements-rerf.R`. RegEnRF and glmnet use checksum-pinned CRAN source archives. On the target
+R 4.6 arm64 macOS laptop, randomForest uses the checksum-pinned official CRAN binary because its
+source build requires an unavailable Fortran compiler; other platforms use the pinned source
+archive and must have a working toolchain. Installation is staged and any package-install warning
+is fatal, so an older same-version package elsewhere cannot be accepted after a failed build.
+Bootstrap dependencies are resolved from compatible CRAN releases rather than falsely described
+as archive-pinned. The runner requires all three direct packages to resolve inside the isolated
+library, enforces their releases at fit and predict time, and records recursive R package
+versions, build fields, DESCRIPTION hashes, library paths, artifact-marker checksum, and
+R/BLAS/LAPACK runtime metadata before doing any model work.
 `boto3`/`python-dotenv` are needed only to re-run the LLM elicitation, never to reproduce the
 benchmark.
 
@@ -157,29 +174,74 @@ python -m experiments.paper.merge_rows --into results/benchmark_all --source /tm
 `merge_rows` re-verifies the fresh LightGBM row against the stored one per dataset before
 replacing anything, and rebuilds the mean and summary blocks exactly as `run_benchmark` does.
 
-Three published extrapolation-designed methods are opt-in rows: they appear in no default run,
-but they are present in the released tables as Table 4 Group X. `rerf` (Zhang, Nettleton and Zhu
-2017; Lasso trend plus a random forest on its residual) and `engression` (Shen and Meinshausen
-2025) are registry rows. `xtrapolation` (Pfister and Buhlmann; vendored under
-`third_party/xtrapolation/`) is a routed row deployed on OOD points only, so its core and border
-columns equal LightGBM by construction, in the same slot as TAILOR. Every hyperparameter is
-pinned as a fixed constant, with the source of each value recorded in `experiments/lib/config.py`
-and `experiments/method/config.py`. They were spliced into the stored tables with:
+Three published extrapolation-designed methods form Group C and are evaluated by a dedicated
+fail-closed runner:
+
+- `engression` uses the official Python package with a fixed published/default architecture,
+  deterministic fit seed, and deterministic Monte-Carlo prediction seed.
+- `rerf` calls the independently authored CRAN `RegEnRF` 1.0.0 package directly as a black box;
+  Zhang, Nettleton and Zhu did not release author software. The fixed `lambda=0.1`, raw response,
+  and underlying `glmnet`/`randomForest` defaults follow the package's documented example
+  literally. For a single-feature fold only, the transport adds an exact copy of that feature so
+  RegEnRF satisfies its `p>1` requirement without letting a zero dummy corrupt randomForest's
+  default feature draws. This is explicitly an independent reference-package row, not the
+  paper's CV-tuned RERF or an author implementation.
+- `xtrapolation` uses the pinned current author engine with the fold LightGBM as pilot. It
+  estimates derivatives over the complete retained outer-training support along the benchmark's
+  declared shifted feature (canonical `k=1`), while every continuous feature remains available to
+  both forests as conditioning information. It serves the Proposition-1 order-1 bound midpoint on
+  every validation row. Its fixed configuration combines two declared paper-era real-data
+  settings: 200 derivative trees, `min_samples_leaf=10`, and penalty 0 from the biomass grid, plus
+  100 RF-nearest anchors and a 200-tree anchor forest from the abalone speed-up. It is a fixed
+  hybrid on the 2026 engine (`adaXT==1.5.1`), not a reproduction of the historical
+  `adaXT==1.0.0` forest weights. Rank-deficient local quadratics use the canonical Moore-Penrose
+  minimum-norm member of the same unpenalized least-squares argmin; actual fallback and rank counts
+  are recorded for every outer fold in checkpoint provenance.
+
+The fixed configuration is intentional: Group A and the LightGBM reference are also fixed and
+untuned. No Group-C method performs hyperparameter CV, so no outer-validation target can influence
+training. The exact parameters, source commit, dependency versions, and finalized dataset hashes
+are recorded in the completion manifest.
+
+Do **not** use `run_benchmark --add` to publish Group C. That generic convenience path can drop a
+failed row and preserve its stale stored predecessor. Instead run, from a clean committed tree:
 
 ```bash
-python -m experiments.method.run_benchmark --catalog all --add rerf,engression,xtrapolation
+python -m experiments.paper.groupc
 ```
 
-Xtrapolation is the expensive row: its bounds are evaluated at every held-out beyond-range point
-along every routing feature, which takes several hours.
+The command atomically checkpoints each model/dataset unit under gitignored `.groupc_runs/` and
+resumes only when its source/config/dependency/data fingerprint matches. It publishes nothing
+until all three methods and a fresh LightGBM consistency twin cover the same 50 datasets. Final
+artifacts are `groupc_rows.csv`, `groupc_rows_mean.csv`, `groupc_summary.csv`,
+`groupc_fit_provenance.jsonl`, and `groupc_manifest.json` under `results/paper/`.
+The manifest also hashes the current relevant implementation tree (`experiments/`,
+`third_party/xtrapolation/`, and root `requirements*` files). Paper analysis recomputes that hash:
+a result-only commit stays valid, while any later implementation or dependency-specification
+change makes the completed run fail closed as stale.
+
+Xtrapolation is the expensive row because it uses full support, full-feature forest conditioning,
+and predicts every validation point. On the largest datasets its pinned 200+200 forests can take
+hours per dataset on one CPU core. Its penalty-zero local-polynomial and bound calculations use
+leaf sufficient statistics, sparse RF-neighbour supports, and exact bounded batches without
+changing the current-engine estimator. The runner is resume-safe, and model/dataset shards are
+supported:
+
+```bash
+python -m experiments.paper.groupc --models engression,rerf
+python -m experiments.paper.groupc --models xtrapolation
+python -m experiments.paper.groupc --finalize-only
+```
 
 The TAILOR row is included wherever a prior JSON exists in `results/uci_rules/` or
 `results/kaggle_rules/`; a dataset whose prior abstains reproduces plain LightGBM exactly.
 
 ### The released benchmark tables
 
-`results/benchmark_all/` (k=1) and `results/benchmark_all_k3/` (k=3) each carry 25 rows: the 12
-default rows, 10 registry baselines, and the 3 Group X rows. Each was built in two passes:
+`results/benchmark_all/` (k=1) and `results/benchmark_all_k3/` (k=3) carry the mixed historical
+benchmark rows. Group C in the main paper table is no longer read from that mixed file:
+`analysis.py` requires the checksum-verified clean `results/paper/groupc_rows.csv`. Group A/B
+inputs remain unchanged. The generic mixed tables can still be rebuilt for diagnostics:
 
 ```bash
 # k = 1, the canonical table
@@ -194,11 +256,16 @@ python -m experiments.method.run_benchmark --catalog all --k 3 --out results/ben
     --add rerf,engression,xtrapolation
 ```
 
+Those `--add` commands are explicitly not the publication-quality Group-C workflow.
+Accordingly, the `k=3` and `k=5` appendix builders do not read their historical Group-C rows:
+those cells remain blank unless a separate, setting-matched clean runner is added. The completed
+clean Group-C artifact authorizes only the canonical `k=1` main table.
+
 ## Reproducing the paper tables and figures
 
 `results/paper/` ships with every deliverable already built. Regenerating end-to-end assumes
 `results/benchmark_all/` and `results/benchmark_all_k3/` already exist, since every step below
-reads them. Steps 1 to 4 are independent of each other; steps 5 and 6 read what they produce.
+reads them. Steps 1 to 5 are independent of each other; steps 6 and 7 read what they produce.
 
 ```bash
 # 1. prior-variant JSON dirs (random / identity), seconds
@@ -212,7 +279,10 @@ python -m experiments.paper.ablation
 python -m experiments.method.run_benchmark --catalog all --k 5 --out results/paper/runs/k5 \
     --add xgboost,catboost,gp_rbf,mlp,poly2,rerf,engression,xtrapolation
 
-# 4. Group B corrector rows, once per routing setting (~30 min each)
+# 4. Clean Group C for the main k=1 table (resume-safe, potentially long)
+python -m experiments.paper.groupc
+
+# 5. Group B corrector rows, once per routing setting (~30 min each)
 python -m experiments.paper.groupb
 python -m experiments.paper.groupb --k 3 \
     --out results/paper/groupb_rows_k3.csv \
@@ -221,19 +291,19 @@ python -m experiments.paper.groupb --k 5 \
     --out results/paper/groupb_rows_k5.csv \
     --stored results/paper/runs/k5/table_core_border_ood.csv
 
-# 5. Tables 3, 4, 5, 6, 7, B1, B2 (reads 1-4, seconds)
+# 6. Tables 3, 4, 5, 6, 7, B1, B2 (reads 1-5, seconds)
 python -m experiments.paper.analysis
 
-# 6. Figures 2 and 3 (reads 5; Figure 3 refits three folds, a few minutes)
+# 7. Figures 2 and 3 (reads 6; Figure 3 refits three folds, a few minutes)
 python -m experiments.paper.figures
 ```
 
-Step 4 must cover all three routing settings. `analysis.py` builds Table 4 from
+Step 5 must cover all three routing settings. `analysis.py` builds Table 4 from
 `groupb_rows.csv`, Table 6 from `groupb_rows_k3.csv`, and Table 7 from `groupb_rows_k5.csv`; a
 missing or short file is not an error, it silently emits that table's Group B block as
 label-only placeholder rows.
 
-The `--stored` table in step 4 must match `--k`. The train-OOD drop, and therefore the retained
+The `--stored` table in step 5 must match `--k`. The train-OOD drop, and therefore the retained
 fit, changes with the routing dimension, so the LightGBM fold-identity check only passes against
 the k-matched table.
 
@@ -259,21 +329,21 @@ The `k=3` row of Table 5 reads the released `results/benchmark_all_k3/`; `k=5` i
 
 | Paper float | File under `results/paper/` | Built by | Reads |
 |---|---|---|---|
-| Table 3 (datasets) | `table3_datasets.csv` | step 5 | `benchmark_all/`, both rules dirs |
-| Table 4 (main, k=1) | `table4_main.csv`, `table4_main_per_dataset.csv` | step 5 | `benchmark_all/`, `groupb_rows.csv` |
-| Table 5 (ablations) | `table5_ablation.csv` | step 5 | `benchmark_all/`, `benchmark_all_k3/`, `runs/` |
-| Table 6 (k=3) | `table_main_k3.csv`, `table_main_k3_per_dataset.csv` | step 5 | `benchmark_all_k3/`, `groupb_rows_k3.csv` |
-| Table 7 (k=5) | `table_main_k5.csv`, `table_main_k5_per_dataset.csv` | step 5 | `runs/k5/`, `groupb_rows_k5.csv` |
-| Table B1 (per dataset) | `tableB1_per_dataset.csv` | step 5 | `benchmark_all/`, both rules dirs |
-| Table B2 (prior stats) | `tableB2_prior_stats.csv` | step 5 | both rules dirs |
-| Figure 2 (benchmark) | `fig2_benchmark.pdf`, `fig2_benchmark_{a,b,c}.csv` | step 6 | Tables 4 and B1 |
-| Figure 3 (case study) | `fig3_case.pdf`, `fig3_case_meta.json` | step 6 | `instr_canonical.jsonl`, refits three folds |
+| Table 3 (datasets) | `table3_datasets.csv` | step 6 | `benchmark_all/`, both rules dirs |
+| Table 4 (main, k=1) | `table4_main.csv`, `table4_main_per_dataset.csv` | step 6 | unchanged Group A/TAILOR from `benchmark_all/`, `groupb_rows.csv`, clean `groupc_rows.csv` |
+| Table 5 (ablations) | `table5_ablation.csv` | step 6 | `benchmark_all/`, `benchmark_all_k3/`, `runs/` |
+| Table 6 (k=3) | `table_main_k3.csv`, `table_main_k3_per_dataset.csv` | step 6 | `benchmark_all_k3/`, `groupb_rows_k3.csv` |
+| Table 7 (k=5) | `table_main_k5.csv`, `table_main_k5_per_dataset.csv` | step 6 | `runs/k5/`, `groupb_rows_k5.csv` |
+| Table B1 (per dataset) | `tableB1_per_dataset.csv` | step 6 | `benchmark_all/`, both rules dirs |
+| Table B2 (prior stats) | `tableB2_prior_stats.csv` | step 6 | both rules dirs |
+| Figure 2 (benchmark) | `fig2_benchmark.pdf`, `fig2_benchmark_{a,b,c}.csv` | step 7 | Tables 4 and B1 |
+| Figure 3 (case study) | `fig3_case.pdf`, `fig3_case_meta.json` | step 7 | `instr_canonical.jsonl`, refits three folds |
 
 `instr_canonical.jsonl` is the per-route injection and abstention accounting. It is written by the
 canonical ablation variant in step 2, through the `TAILOR_INSTRUMENT` hook.
 
 Statistics are deterministic: the paired dataset bootstrap uses 10,000 resamples under a fixed
-seed (`BOOT_SEED` in `experiments/paper/config.py`), so step 5 is byte-reproducible from unchanged
+seed (`BOOT_SEED` in `experiments/paper/config.py`), so step 6 is byte-reproducible from unchanged
 inputs. So is step 1: the random control seeds each draw from a blake2b digest of the dataset and
 feature name, not from Python's salted `hash()`.
 

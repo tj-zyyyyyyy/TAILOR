@@ -128,11 +128,15 @@ def test_only_accepts_a_routed_row():
     n = 400
     X = pd.DataFrame({'x0': rng.uniform(0, 10, n), 'x1': rng.uniform(0, 10, n)})
     y = pd.Series(2.0 * X['x0'] + rng.normal(0, 0.3, n), name='y')
+    diagnostics = {}
     t = run_xy(X, y, dataset_key='synth', dataset_label='synth', route_feature='x0',
-               n_splits=3, only=('xtrapolation',))
+               n_splits=3, only=('xtrapolation',), run_diagnostics=diagnostics)
     assert set(t['model']) == {'lgbm', 'xtrapolation'}
-    # ood-only deployment: core and border must equal the lgbm row exactly
-    lg = t[t['model'] == 'lgbm'].iloc[0]
+    # Published Xtrapolation serves every stratum; the row must be complete and finite.
     xt = t[t['model'] == 'xtrapolation'].iloc[0]
-    assert np.isclose(float(xt['RMSE_core']), float(lg['RMSE_core']), rtol=1e-12)
-    assert np.isclose(float(xt['RMSE_border']), float(lg['RMSE_border']), rtol=1e-12)
+    assert np.isfinite(xt[['RMSE_core', 'RMSE_border', 'RMSE_ood']].to_numpy(dtype=float)).all()
+    assert int(xt['n_overall']) == int(xt['n_core'] + xt['n_border'] + xt['n_ood'])
+    assert [record['fold'] for record in diagnostics['xtrapolation']] == [0, 1, 2]
+    for record in diagnostics['xtrapolation']:
+        assert record['total_local_quadratics'] == record['retained_train_rows']
+        assert sum(record['rank_counts']) == record['total_local_quadratics']

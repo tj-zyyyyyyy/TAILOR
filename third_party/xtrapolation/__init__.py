@@ -1,7 +1,7 @@
-"""Vendored Xtrapolation (Pfister & Buhlmann, to appear JMLR; arXiv:2402.09758).
+"""Vendored Xtrapolation (Pfister & Bühlmann, arXiv:2402.09758).
 
-Upstream is not a PyPI package, so the two library files are vendored verbatim except for one
-change: ``import jax`` is made lazy (see VENDORED.md). Upstream commit SHA is in VENDORED.md.
+Upstream is not a PyPI package, so its two library files are vendored here. The lazy ``jax`` import
+and estimator-preserving order-one streaming specialization are documented in VENDORED.md.
 
 Packaging note (not a source edit): upstream's own ``xtrapolation.py`` does
 ``from xtrapolation.helpers import ...``, assuming ``xtrapolation`` is importable as a top-level

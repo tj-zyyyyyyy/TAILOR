@@ -8,6 +8,15 @@ STORED_ALL_DIR = REPO_ROOT / 'results' / 'benchmark_all'
 STORED_ALL = STORED_ALL_DIR / 'table_core_border_ood.csv'
 STORED_K3 = REPO_ROOT / 'results' / 'benchmark_all_k3' / 'table_core_border_ood.csv'
 
+# Group C is regenerated independently and fail-closed. The mixed legacy benchmark table is never
+# an authority for these rows after this runner exists.
+GROUPC_MODELS = ('engression', 'rerf', 'xtrapolation')
+GROUPC_CSV = PAPER_OUT / 'groupc_rows.csv'
+GROUPC_MEAN_CSV = PAPER_OUT / 'groupc_rows_mean.csv'
+GROUPC_SUMMARY_CSV = PAPER_OUT / 'groupc_summary.csv'
+GROUPC_MANIFEST = PAPER_OUT / 'groupc_manifest.json'
+GROUPC_PROVENANCE = PAPER_OUT / 'groupc_fit_provenance.jsonl'
+
 # Group B replacement specialists (additive-spline row left blank in the paper).
 GROUPB_SPECIALISTS = ('ridge', 'lineartree', 'poly2', 'mlp')
 
@@ -20,10 +29,9 @@ BOOT_B = 10000
 TIE_TOL_LOG = 1e-4
 
 # Table 4 model rows: (paper label, stored/emitted model name, group).
-# Group X = models whose design target IS beyond-range behavior: engression and rerf are
-# standalone rows (they serve every stratum, like group A), xtrapolation is routed OOD-only
-# (core == border == LightGBM, like group B). They share a block in the paper table because
-# what distinguishes them from A/B is the design intent, not the deployment.
+# Internal group code X = the paper's comparison block of methods designed for extrapolation.
+# All three now serve every stratum as their published/fixed black box predicts. Xtrapolation is
+# still a routed implementation internally only because it consumes the fold's LightGBM pilot.
 TABLE4_ROWS = (
     ('LightGBM (reference)', 'lgbm', 'A'),
     ('Ridge', 'ridge', 'A'),
@@ -45,8 +53,8 @@ TABLE4_ROWS = (
     ('Linear tree (residual, border)', 'ood_repl_lineartree_res_border', 'B'),
     ('Polynomial (residual, border)', 'ood_repl_poly2_res_border', 'B'),
     ('MLP (residual, border)', 'ood_repl_mlp_res_border', 'B'),
-    ('Engression', 'engression', 'X'),
-    ('RERF', 'rerf', 'X'),
-    ('Xtrapolation', 'xtrapolation', 'X'),
+    ('Engression (fixed published config.)', 'engression', 'X'),
+    ('RegEnRF 1.0.0 (independent; fixed $\\lambda=0.1$)', 'rerf', 'X'),
+    ('Xtrapolation (LightGBM pilot)', 'xtrapolation', 'X'),
     ('TAILOR (ours)', 'gam', 'C'),
 )

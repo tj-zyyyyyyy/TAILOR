@@ -13,6 +13,7 @@ baseline rows are nonetheless fitted independently via the registry (no core-pre
 """
 
 import warnings
+from collections.abc import MutableMapping
 
 import numpy as np
 
@@ -73,7 +74,8 @@ def model_names(include_gam=False, extra_baselines=(), routed=()):
 
 def run_xy(X, y, *, dataset_key, dataset_label, k=K_DEFAULT, q_border=Q_BORDER, q_ood=Q_OOD,
            n_splits=CV_SPLITS, random_state=RANDOM_STATE, route_feature=None,
-           extra_baselines=(), gam_prior=None, gam_only=False, only=None):
+           extra_baselines=(), gam_prior=None, gam_only=False, only=None,
+           run_diagnostics=None):
     """Run the merged k-fold min-max protocol on an in-memory (X, y) and return the Table-1 subset.
 
     Real datasets reach this via run_dataset; the test DGPs call it directly.
@@ -84,9 +86,12 @@ def run_xy(X, y, *, dataset_key, dataset_label, k=K_DEFAULT, q_border=Q_BORDER, 
     'gam', and/or ROUTED_ROWS entries such as 'xtrapolation') skips the default baseline/corrector
     rows and returns just {lgbm, *only} — the folds and base LGBM are identical to a full run, so
     run_benchmark can splice the fresh rows into an existing baseline table. ``gam_only=True`` is
-    shorthand for ``only=('gam',)``.
+    shorthand for ``only=('gam',)``. When ``run_diagnostics`` is a mutable mapping, routed-model
+    diagnostics are appended by model and fold without changing prediction or aggregation.
     """
     include_gam = gam_prior is not None
+    if run_diagnostics is not None and not isinstance(run_diagnostics, MutableMapping):
+        raise TypeError('run_diagnostics must be a mutable mapping or None')
     if gam_only and not include_gam:
         raise ValueError('gam_only=True requires a gam_prior')
     if gam_only:
@@ -131,6 +136,17 @@ def run_xy(X, y, *, dataset_key, dataset_label, k=K_DEFAULT, q_border=Q_BORDER, 
                 continue
             try:
                 preds[name] = ROUTED_PREDICTORS[name](fold, f_lgb_val, base_model)
+                if run_diagnostics is not None:
+                    model_diagnostics = preds[name].attrs.get(
+                        f'{name}_locpol_diagnostics'
+                    )
+                    if model_diagnostics is not None:
+                        run_diagnostics.setdefault(name, []).append({
+                            'fold': int(fold_i),
+                            'retained_train_rows': int(len(fold.Z_tr)),
+                            'route_features': [str(feature) for feature in fold.feats],
+                            **model_diagnostics,
+                        })
             except Exception as exc:  # noqa: BLE001  (drop the row, never the dataset)
                 dropped.add(name)
                 warnings.warn(f'{dataset_key}: routed row {name!r} dropped '

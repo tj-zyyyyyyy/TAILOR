@@ -21,3 +21,9 @@ datasets/uci/
 
 # Runtime progress log (recreated by the paper pipeline)
 results/paper/log.jsonl
+
+# Resume-safe scratch checkpoints for the fail-closed Group-C evaluation.
+.groupc_runs/
+
+# Isolated checksum-pinned R package stack used by the Group-C RegEnRF bridge.
+.groupc_r_lib/

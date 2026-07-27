@@ -23,11 +23,81 @@ from xtrapolation.helpers import (
     transform_features_by_gradient,
     apply_feature_transform,
     rf_weights_adaXT,
+    fit_rf_weight_forest,
+    fit_order1_locpol_streamed,
+    predict_rfnn_anchor_indices_sparse,
     fit_derivatives_adaXT,
     penalized_locpol,
     locpol_predict,
     Dv,
 )
+
+
+def _project_gradient_batch(
+    gradient_batch: np.ndarray, direction_batch: np.ndarray
+) -> np.ndarray:
+    """Projection seam kept small so tests can assert bounded temporary shapes."""
+    return gradient_batch @ direction_batch.T
+
+
+def _directional_extrema_streamed(
+    gradients: np.ndarray,
+    directions: np.ndarray,
+    *,
+    support_batch_size: int,
+    direction_batch_size: int,
+) -> tuple[np.ndarray, np.ndarray]:
+    """Return exact column minima/maxima of ``gradients @ directions.T`` in batches."""
+    gradients = np.asarray(gradients, dtype=float)
+    directions = np.asarray(directions, dtype=float)
+    if gradients.ndim != 2 or directions.ndim != 2:
+        raise ValueError("gradients and directions must be 2-D")
+    if gradients.shape[1] != directions.shape[1]:
+        raise ValueError("gradient/direction feature-count mismatch")
+    if gradients.shape[0] == 0 or directions.shape[0] == 0:
+        raise ValueError("gradient support and directions must be non-empty")
+    if support_batch_size < 1 or direction_batch_size < 1:
+        raise ValueError("stream batch sizes must be positive")
+
+    if gradients.shape[1] == 1:
+        # Exact d_xtra=1 specialization. Prediction constructs signed unit directions, so their
+        # values are -1, 0, or +1; this formula is also exact for any finite scalar direction.
+        gradient_min = np.min(gradients[:, 0])
+        gradient_max = np.max(gradients[:, 0])
+        scalar_directions = directions[:, 0]
+        negative = scalar_directions < 0
+        lower = np.where(
+            negative,
+            gradient_max * scalar_directions,
+            gradient_min * scalar_directions,
+        )
+        upper = np.where(
+            negative,
+            gradient_min * scalar_directions,
+            gradient_max * scalar_directions,
+        )
+        zero = scalar_directions == 0
+        lower[zero] = 0.0
+        upper[zero] = 0.0
+        return lower, upper
+
+    lower = np.full(directions.shape[0], np.inf)
+    upper = np.full(directions.shape[0], -np.inf)
+    for direction_start in range(0, len(directions), direction_batch_size):
+        direction_stop = min(direction_start + direction_batch_size, len(directions))
+        direction_slice = directions[direction_start:direction_stop]
+        slice_lower = np.full(len(direction_slice), np.inf)
+        slice_upper = np.full(len(direction_slice), -np.inf)
+        for support_start in range(0, len(gradients), support_batch_size):
+            support_stop = min(support_start + support_batch_size, len(gradients))
+            projected = _project_gradient_batch(
+                gradients[support_start:support_stop], direction_slice
+            )
+            slice_lower = np.minimum(slice_lower, projected.min(axis=0))
+            slice_upper = np.maximum(slice_upper, projected.max(axis=0))
+        lower[direction_start:direction_stop] = slice_lower
+        upper[direction_start:direction_stop] = slice_upper
+    return lower, upper
 
 
 class Xtrapolation:
@@ -66,6 +136,7 @@ class Xtrapolation:
         self.weights_: list[np.ndarray] | None = None
         self.predict_weights_: np.ndarray | None = None
         self.derivatives_: np.ndarray | list[np.ndarray] | None = None
+        self.locpol_diagnostics_: dict | None = None
 
     # -------------------------------------------------------------------------
     # Random Forest Weight Fitting
@@ -232,6 +303,160 @@ class Xtrapolation:
                     derivatives[k] = derivatives[k] @ Vt
 
         return derivatives
+
+    def fit_derivatives_order1_streamed(
+        self,
+        X: np.ndarray,
+        fval: np.ndarray,
+        no_xtra_features: list | None = None,
+    ) -> np.ndarray:
+        """Fit the paper's unpenalized order-one RFLocPol estimator in bounded memory."""
+        if tuple(self.orders.tolist()) != (1,):
+            raise ValueError("streamed RFLocPol supports the paper's order-one procedure only")
+        if self.deriv_config.no_locpol:
+            raise ValueError("streamed RFLocPol requires no_locpol=False")
+        if self.deriv_config.pen != 0:
+            raise ValueError("exact streamed RFLocPol requires pen=0")
+        if self.deriv_config.num_rotate != 0:
+            raise ValueError("streamed RFLocPol requires num_rotate=0")
+        if self.deriv_config.smoothed_predictions:
+            raise ValueError("streamed RFLocPol requires unsmoothed pilot values")
+
+        X = np.asarray(X, dtype=float)
+        xtra_features, _ = get_feature_indices(X.shape[1], no_xtra_features)
+        diagnostics: dict = {}
+        derivatives = fit_order1_locpol_streamed(
+            X,
+            fval,
+            xtra_features,
+            rf_pars=self.deriv_config.rf_pars,
+            num_trees=self.deriv_config.num_trees,
+            criteria=self.deriv_config.criteria,
+            diagnostics=diagnostics,
+        )
+        self.locpol_diagnostics_ = diagnostics
+        self.derivatives_ = derivatives
+        return derivatives
+
+    def prediction_bounds_order1_streamed(
+        self,
+        X: np.ndarray,
+        fval: np.ndarray,
+        x0: np.ndarray,
+        no_xtra_features: list | None = None,
+        *,
+        target_batch_size: int = 16,
+        direction_batch_size: int = 400,
+        support_batch_size: int = 2048,
+    ) -> np.ndarray:
+        """Compute the fixed paper-era order-one bounds without dense support matrices.
+
+        This is an algebraic specialization of :meth:`prediction_bounds`: ``pen=0`` splits
+        RFLocPol into independent local-quadratic blocks, and ``alpha=0`` makes each directional
+        quantile exactly a minimum/maximum. Forests, anchor selection, derivatives, intersection
+        and crossing correction are otherwise unchanged.
+        """
+        if self.extra_config.dist != "rfnn":
+            raise ValueError("streamed bounds require the published rfnn anchor reduction")
+        if self.extra_config.alpha != 0:
+            raise ValueError("streamed bounds require alpha=0")
+        if self.extra_config.aggregation != "intersection-corrected":
+            raise ValueError("streamed bounds require intersection-corrected aggregation")
+        if self.extra_config.nn < 1:
+            raise ValueError("the number of rfnn anchors must be positive")
+        if target_batch_size < 1:
+            raise ValueError("target_batch_size must be positive")
+
+        X = np.asarray(X, dtype=float)
+        x0 = np.asarray(x0, dtype=float)
+        fval = np.asarray(fval, dtype=float).reshape(-1)
+        if X.ndim != 2 or x0.ndim != 2 or X.shape[1] != x0.shape[1]:
+            raise ValueError("X/x0 must be 2-D with the same feature count")
+        if len(X) != len(fval):
+            raise ValueError("X/fval shape mismatch")
+
+        xtra_features, no_xtra_list = get_feature_indices(
+            X.shape[1], no_xtra_features
+        )
+        self.fit_derivatives_order1_streamed(
+            X,
+            fval,
+            no_xtra_features,
+        )
+        gradients = np.asarray(self.derivatives_[1], dtype=float)
+
+        transform = transform_features_by_gradient(gradients)
+        X_transformed = apply_feature_transform(
+            X, transform, xtra_features, no_xtra_list
+        )
+        x0_transformed = apply_feature_transform(
+            x0, transform, xtra_features, no_xtra_list
+        )
+        anchor_forest = fit_rf_weight_forest(
+            X_transformed,
+            fval,
+            rf_pars=self.extra_config.rf_pars,
+            num_trees=self.extra_config.num_trees,
+            criteria="SquaredError",
+        )
+
+        bounds = np.empty((len(x0), 1, 3), dtype=float)
+        # A dense prediction-weight matrix is intentionally never retained.
+        self.predict_weights_ = None
+        for target_start in range(0, len(x0), target_batch_size):
+            target_stop = min(target_start + target_batch_size, len(x0))
+            anchor_rows = predict_rfnn_anchor_indices_sparse(
+                anchor_forest,
+                x0_transformed[target_start:target_stop],
+                self.extra_config.nn,
+            )
+
+            anchor_parts = []
+            owner_parts = []
+            for local_target, anchors in enumerate(anchor_rows):
+                anchor_parts.append(anchors)
+                owner_parts.append(np.full(len(anchors), local_target, dtype=int))
+
+            anchor_indices = np.concatenate(anchor_parts)
+            owners = np.concatenate(owner_parts)
+            target_rows = target_start + owners
+            directions = (
+                x0[target_rows][:, xtra_features]
+                - X[anchor_indices][:, xtra_features]
+            )
+            distances = np.sqrt(np.sum(directions**2, axis=1))
+            unit_directions = np.zeros_like(directions)
+            nonzero = distances > np.finfo(float).eps
+            unit_directions[nonzero] = (
+                directions[nonzero] / distances[nonzero, None]
+            )
+            derivative_min, derivative_max = _directional_extrema_streamed(
+                gradients,
+                unit_directions,
+                support_batch_size=support_batch_size,
+                direction_batch_size=direction_batch_size,
+            )
+            derivative_min *= distances
+            derivative_max *= distances
+
+            lower_by_anchor = fval[anchor_indices] + derivative_min
+            upper_by_anchor = fval[anchor_indices] + derivative_max
+            n_target_batch = target_stop - target_start
+            lower = np.full(n_target_batch, -np.inf)
+            upper = np.full(n_target_batch, np.inf)
+            np.maximum.at(lower, owners, lower_by_anchor)
+            np.minimum.at(upper, owners, upper_by_anchor)
+
+            crossed = upper < lower
+            crossing_average = (lower + upper) / 2.0
+            lower[crossed] = crossing_average[crossed]
+            upper[crossed] = crossing_average[crossed]
+            midpoint = (lower + upper) / 2.0
+            bounds[target_start:target_stop, 0, 0] = lower
+            bounds[target_start:target_stop, 0, 1] = upper
+            bounds[target_start:target_stop, 0, 2] = midpoint
+
+        return bounds
 
     def fit_derivatives_oracle(
         self, X: np.ndarray, ff: Callable, no_xtra_features: list | None = None

@@ -48,48 +48,34 @@ GAM_MAX_SYNTH = 30000         # runtime cap on synthetic rows per fold
 GAM_MODEL = LLM_MODEL         # Bedrock model id (doc/default); real value = MODEL_ID in .env
 GAM_PROMPT_VERSION = 'v3'     # version-pinned prompt (data-independence; no per-dataset prompt sweeping)
 
-# --- Xtrapolation (Pfister & Buhlmann, to appear JMLR; arXiv:2402.09758) ------
-# A routed row, not a registry row: it wraps the fold's own base LGBM and is deployed OOD-only,
-# so RMSE_core == RMSE_border == LGBM by construction (same slot as the gam row). Values follow
-# the authors' only current real-data script (experiments/prediction_intervals/abalone.py in the
-# upstream repo); the upstream README targets a stale API and is not a precedent.
-XTRA_ORDERS = (1,)            # order-1 only: the code raises for order > 1 whenever p > 1, so on
-                              # this suite (median p = 5) a bounded linear continuation is all the
-                              # method can express
-XTRA_MIN_SAMPLES_LEAF = 120   # HOST CHOICE, and the one parameter the authors cross-validate
-                              # ({180, 120, 60} per dataset by inner CV). The protocol lock forbids
-                              # per-dataset tuning, so the pin follows the same rule already used
-                              # elsewhere in this work: the median of the source paper's own grid,
-                              # NOT the value that reads best or worst on this suite. This measurably
-                              # moves the served value (a five-dataset probe swept all three grid
-                              # points: airfoil alone moves from ood ratio 1.6635 at 60 to 0.9669 at
-                              # 120, a 66%-loss-to-7%-win flip), so pinning the median rather than an
-                              # endpoint is what keeps the choice defensible in a comparison whose
-                              # conclusion is that this rival loses. It is also not a case of
-                              # defaulting to safety: adaXT's own default of min_samples_leaf=1
-                              # produces runaway midpoints (2100x the training y-range on a synthetic
-                              # probe), so the under-regularized end of the grid is not a safe
-                              # fallback either.
-XTRA_MAX_TRAIN_ROWS = 5_000   # NOT a pure runtime knob. XTRA_EXTRA's alpha=0.0 makes the bounds the
-                              # GLOBAL min/max of the derivative estimates over the support rows, and
-                              # the served midpoint is f(anchor) + ((min+max)/2)*distance, a
-                              # mid-range, the most subsample-sensitive location statistic available.
-                              # Shrinking the support to this cap shrinks both derivative extremes and
-                              # SHIFTS the published value (not just the runtime) on any dataset large
-                              # enough to trigger it: retained train is roughly 0.81*n, so the cap
-                              # binds around n > 6.2k. The value stays fixed and pre-registered (same
-                              # policy as SVR/GP: a deterministic seeded row-cap subsample; cost is
-                              # linear in the retained row count through a per-anchor quantile).
-_XTRA_RF = dict(seed=RANDOM_STATE, n_jobs=1, min_samples_leaf=XTRA_MIN_SAMPLES_LEAF)
+# --- Xtrapolation (Pfister & Bühlmann, arXiv:2402.09758) ----------------------
+# A routed row because it uses the fold's fitted LightGBM as its nonparametric pilot. Unlike the
+# earlier host wrapper, the published method is evaluated on every validation row and retains the
+# complete outer-training support. Derivatives/Taylor directions use the benchmark's declared
+# shifted coordinate (canonical k=1); every finalized continuous feature remains in both forests
+# as conditioning information. This is a fixed hybrid of two declared paper-era settings: the
+# derivative settings are one exact cell from the biomass experiment (lambda=0, min leaf=10), and
+# the 100-RF-neighbour reduction is the abalone speed-up. It is not tuned on this benchmark.
+XTRA_ORDERS = (1,)            # bounded linear continuation along the declared routing coordinate
+XTRA_MIN_SAMPLES_LEAF = 10    # published biomass grid cell ({40, 30, 20, 10}); fixed, not tuned
+_XTRA_DERIV_RF = dict(
+    seed=RANDOM_STATE, n_jobs=1, min_samples_leaf=XTRA_MIN_SAMPLES_LEAF)
+_XTRA_ANCHOR_RF = dict(seed=RANDOM_STATE, n_jobs=1)  # authors do not share derivative leaf size
 XTRA_DERIV = dict(            # -> DerivativeConfig (derivative estimation)
-    num_trees=50, num_rotate=0, no_locpol=True, criteria='PartialQuadratic',
-    smoothed_predictions=False, pen=0.0, penalize_intercept=False, rf_pars=dict(_XTRA_RF),
+    num_trees=200, num_rotate=0, no_locpol=False, criteria='PartialQuadratic',
+    smoothed_predictions=False, pen=0.0, penalize_intercept=True,
+    rf_pars=dict(_XTRA_DERIV_RF),
 )
 XTRA_EXTRA = dict(            # -> ExtrapolationConfig (bound construction)
-    nn=200, dist='rfnn', num_trees=50, alpha=0.0, beta=0.0,
-    aggregation='intersection-corrected', rf_pars=dict(_XTRA_RF),
+    nn=100, dist='rfnn', num_trees=200, alpha=0.0, beta=0.0,
+    aggregation='intersection-corrected', rf_pars=dict(_XTRA_ANCHOR_RF),
 )
 # Upstream never passes a seed to adaXT; unseeded, two runs on identical input disagreed by up to
 # 5.5% of the y-range. Seeding BOTH rf_pars dicts makes the row byte-reproducible.
+# These batching constants bound temporary matrices only. Because lambda=0 makes RFLocPol's normal
+# equations independent 3x3 blocks, changing them cannot change the fitted statistical estimator.
+XTRA_TARGET_BATCH_SIZE = 256  # sparse RF supports replace the former target-by-training matrix
+XTRA_DIRECTION_BATCH_SIZE = 400
+XTRA_SUPPORT_BATCH_SIZE = 2_048
 
 ROUTED_ROWS = ('xtrapolation',)   # opt-in rows that need the fold + base model (not registry rows)
