@@ -52,8 +52,9 @@ GAM_PROMPT_VERSION = 'v3'     # version-pinned prompt (data-independence; no per
 # A routed row because it uses the fold's fitted LightGBM as its nonparametric pilot. Unlike the
 # earlier host wrapper, the published method is evaluated on every validation row and retains the
 # complete outer-training support. Derivatives/Taylor directions use the benchmark's declared
-# shifted coordinate (canonical k=1); every finalized continuous feature remains in both forests
-# as conditioning information. This is a fixed hybrid of two declared paper-era settings: the
+# shifted coordinate (canonical k=1); every other encoded model feature may condition both forests
+# but cannot become an extrapolation direction or distance. This is a fixed hybrid of two declared
+# paper-era settings: the
 # derivative settings are one exact cell from the biomass experiment (lambda=0, min leaf=10), and
 # the 100-RF-neighbour reduction is the abalone speed-up. It is not tuned on this benchmark.
 XTRA_ORDERS = (1,)            # bounded linear continuation along the declared routing coordinate

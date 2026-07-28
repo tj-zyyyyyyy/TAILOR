@@ -5,7 +5,7 @@ from types import SimpleNamespace
 import numpy as np
 import pandas as pd
 
-from experiments.lib.data import uci
+from experiments.lib.data import feature_roles, geometry_columns, uci
 from experiments.method import fold_setup
 
 
@@ -33,6 +33,43 @@ def test_uci_loader_drops_missing_target_only_and_preserves_feature_nans(monkeyp
     assert isinstance(X.index, pd.RangeIndex) and isinstance(y.index, pd.RangeIndex)
     assert X['measurement'].isna().sum() == 2            # original NaN + inf -> NaN survive
     assert y.notna().all()
+
+
+def test_uci_loader_retains_model_context_but_marks_only_continuous_geometry(monkeypatch):
+    features = pd.DataFrame({
+        'measurement': [1.0, 2.0, 3.0, 4.0],
+        'count': [1, 2, 3, 4],
+        'group': ['a', 'b', 'a', 'b'],
+        'word_count': ['two', 'four', 'two', 'four'],
+        'identifier': [100, 101, 102, 103],
+    })
+    targets = pd.DataFrame({'target': [10.0, 20.0, 30.0, 40.0]})
+    variables = pd.DataFrame({
+        'name': [*features.columns, 'target'],
+        'role': ['Feature', 'Feature', 'Feature', 'Feature', 'ID', 'Target'],
+        'type': [
+            'Continuous', 'Integer', 'Categorical', 'Integer', 'Integer', 'Continuous',
+        ],
+    })
+    raw = SimpleNamespace(
+        data=SimpleNamespace(features=features, targets=targets),
+        variables=variables,
+    )
+    monkeypatch.setattr(uci, '_fetch_ucirepo_cached', lambda _uci_id: raw)
+
+    X, _ = uci.load_uci_dataset({
+        'uci_id': 999_998,
+        'label': 'Mixed fixture',
+        'target_name': 'target',
+    })
+    assert set(X) == {'measurement', 'count', 'group', 'word_count'}
+    assert feature_roles(X) == {
+        'measurement': 'continuous',
+        'count': 'numeric',
+        'group': 'categorical',
+        'word_count': 'categorical',
+    }
+    assert geometry_columns(X) == ['measurement']
 
 
 def test_fold_scaler_is_fitted_on_retained_rows_and_thresholds_are_translated():

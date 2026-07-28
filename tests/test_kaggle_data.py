@@ -9,6 +9,8 @@ import json
 from experiments.lib.data import (
     DATASETS,
     KAGGLE_DATASETS,
+    feature_roles,
+    geometry_columns,
     load_col_types,
     load_kaggle_dataset,
     load_raw_numeric,
@@ -65,7 +67,7 @@ def test_catalog_files_exist_with_target_column():
         assert spec['target_name'] in header.columns, key
 
 
-# ---------- LLM-elicited continuous-only type filter ----------
+# ---------- shared model features versus Continuous geometry ----------
 
 def _write_schema(monkeypatch, tmp_path, key, types):
     monkeypatch.setattr('experiments.lib.data.kaggle.COL_TYPES_DIR', tmp_path)
@@ -73,45 +75,107 @@ def _write_schema(monkeypatch, tmp_path, key, types):
 
 
 @needs_data
-def test_continuous_filter_keeps_only_continuous(monkeypatch, tmp_path):
+def test_type_schema_keeps_model_features_but_marks_only_continuous_geometry(
+    monkeypatch, tmp_path
+):
     full, _ = load_kaggle_dataset('kc_house', apply_type_filter=False)
     assert 'bedrooms' in full.columns and 'sqft_living' in full.columns
-    _write_schema(monkeypatch, tmp_path, 'kc_house',
-                  {'sqft_living': 'Continuous', 'sqft_lot': 'Continuous',
-                   'bedrooms': 'Integer', 'waterfront': 'Binary', 'view': 'Categorical'})
+    types = {column: 'Continuous' for column in full.columns}
+    types.update({'bedrooms': 'Integer', 'waterfront': 'Binary', 'view': 'Categorical'})
+    _write_schema(monkeypatch, tmp_path, 'kc_house', types)
     assert load_col_types('kc_house') is not None
-    X, _ = load_kaggle_dataset('kc_house')                       # filter on by default
-    assert set(X.columns) == {'sqft_living', 'sqft_lot'}         # only Continuous survive
-    X_raw, _ = load_kaggle_dataset('kc_house', apply_type_filter=False)
-    assert X_raw.shape[1] == full.shape[1]                       # bypass keeps the full set
+    X, _ = load_kaggle_dataset('kc_house')
+    assert list(X.columns) == list(full.columns)
+    roles = feature_roles(X)
+    assert roles['bedrooms'] == 'numeric'
+    assert roles['waterfront'] == roles['view'] == 'categorical'
+    assert {'bedrooms', 'waterfront', 'view'}.isdisjoint(geometry_columns(X))
+    assert {'sqft_living', 'sqft_lot'} <= set(geometry_columns(X))
 
 
 @needs_data
-def test_continuous_filter_absent_is_noop(monkeypatch, tmp_path):
+def test_eda_categorical_roles_override_saved_numeric_schema(monkeypatch, tmp_path):
+    full, _ = load_kaggle_dataset('life_exp_wb', apply_type_filter=False)
+    roles = feature_roles(full)
+    categorical = {
+        column for column, role in roles.items() if role == 'categorical'
+    }
+    assert {'Region', 'IncomeGroup'} <= categorical
+    types = {
+        column: 'Continuous'
+        for column, role in roles.items()
+        if role != 'categorical'
+    }
+    # These stale labels must be ignored because EDA owns explicit categories.
+    types.update({column: 'Continuous' for column in categorical})
+    _write_schema(monkeypatch, tmp_path, 'life_exp_wb', types)
+    X, _ = load_kaggle_dataset('life_exp_wb')
+    loaded_roles = feature_roles(X)
+    assert all(loaded_roles[column] == 'categorical' for column in categorical)
+    assert categorical.isdisjoint(geometry_columns(X))
+
+
+@needs_data
+def test_type_schema_is_required(monkeypatch, tmp_path):
     monkeypatch.setattr('experiments.lib.data.kaggle.COL_TYPES_DIR', tmp_path)  # empty dir
-    assert load_col_types('kc_house') is None
-    filtered, _ = load_kaggle_dataset('kc_house')
-    full, _ = load_kaggle_dataset('kc_house', apply_type_filter=False)
-    assert list(filtered.columns) == list(full.columns)         # no schema -> unchanged
+    with pytest.raises(ValueError, match='missing required feature-role schema'):
+        load_kaggle_dataset('kc_house')
+
+
+def test_invalid_type_schema_fails_closed(monkeypatch, tmp_path):
+    _write_schema(monkeypatch, tmp_path, 'kc_house', {'sqft_living': 'Continous'})
+    with pytest.raises(ValueError, match='invalid feature-role schema'):
+        load_col_types('kc_house')
 
 
 @needs_data
-def test_continuous_filter_empty_drops_dataset(monkeypatch, tmp_path):
+def test_incomplete_type_schema_fails_closed(monkeypatch, tmp_path):
     _write_schema(monkeypatch, tmp_path, 'kc_house', {'bedrooms': 'Integer', 'view': 'Categorical'})
-    with pytest.raises(ValueError, match='no Continuous features'):
+    with pytest.raises(ValueError, match='schema omits numeric field'):
         load_kaggle_dataset('kc_house')
 
 
 @needs_data
 def test_type_calibration_card_and_prompt():
     from experiments.lib.col_types import build_type_prompt, fetch_type_card
-    card = fetch_type_card('kc_house')                            # unfiltered columns + describe-stats
+    card = fetch_type_card('kc_house')                            # numeric columns + describe-stats
     assert card['features'] and all('stats' in f for f in card['features'])
+    categorical = {
+        column
+        for column, role in feature_roles(
+            load_kaggle_dataset('kc_house', apply_type_filter=False)[0]
+        ).items()
+        if role == 'categorical'
+    }
+    assert categorical.isdisjoint(
+        {feature['name'] for feature in card['features']}
+    )
     _, user = build_type_prompt(card)
     assert 'Continuous|Integer|Categorical|Binary' in user
     assert 'bedrooms' in user and 'obs range' in user            # names + stats reach the prompt
     with pytest.raises(ValueError, match='Kaggle-only'):
         fetch_type_card('concrete')                              # UCI keys use provider metadata
+
+
+def test_type_calibration_requires_exact_card_coverage(monkeypatch):
+    import experiments.lib.col_types as col_types
+    card = {
+        'dataset_key': 'demo',
+        'label': 'Demo',
+        'target': {'name': 'y'},
+        'features': [
+            {'name': 'x0', 'stats': {}},
+            {'name': 'x1', 'stats': {}},
+        ],
+    }
+    monkeypatch.setattr(col_types, 'load_dotenv', lambda: None)
+    monkeypatch.setattr(
+        col_types,
+        'bedrock_chat',
+        lambda *args, **kwargs: ('test-model', '{"types":{"x0":"Continuous"}}'),
+    )
+    with pytest.raises(ValueError, match='exactly the requested numeric columns'):
+        col_types.calibrate_types(card)
 
 
 # ---------- string-to-numeric converters ----------
@@ -164,7 +228,12 @@ def test_loader_contract(key):
     assert list(X.index) == list(range(len(X)))           # clean RangeIndex
     assert y.notna().all() and np.isfinite(y).all()       # NaN-target rows dropped
     assert y.name == spec['target_name']
-    assert all(X.dtypes == float)
+    roles = feature_roles(X)
+    assert set(roles) == set(X.columns)
+    assert geometry_columns(X)
+    for column, role in roles.items():
+        if role != 'categorical':
+            assert X[column].dtype == float
     for col in X.columns:
         assert not _LGBM_FORBIDDEN.search(col), col
     for banned in spec['exclude_columns']:
@@ -173,10 +242,15 @@ def test_loader_contract(key):
 
 @needs_data
 def test_insurance_semantics():
-    # raw select/convert layer (pre type-filter): numeric + boolean survive, free-text dropped
+    # Raw select/convert layer retains useful numeric and categorical fields; free text stays out.
     X, y = load_kaggle_dataset('insurance_usa', apply_type_filter=False)
     assert {'age', 'bmi'} <= set(X.columns)
-    assert not {'monthly_premium_est', 'charges_per_child'} & set(X.columns)
+    # All three exclusions are algebraic/binning functions of the response.
+    assert not {
+        'monthly_premium_est',
+        'charges_per_child',
+        'insurance_tier',
+    } & set(X.columns)
     assert y.min() > 0
 
 
@@ -191,6 +265,26 @@ def test_bengaluru_conversions_applied():
     X, _ = load_kaggle_dataset('bengaluru_house', apply_type_filter=False)  # converter layer, pre type-filter
     assert {'total_sqft', 'size'} <= set(X.columns)       # string columns rescued by converters
     assert X['total_sqft'].max() > 100                    # areas parsed to numbers
+    assert X['total_sqft'].dtype == X['size'].dtype == float
+    assert feature_roles(X)['size'] == 'continuous'
+
+
+@needs_data
+def test_converter_field_rejects_categorical_saved_role(monkeypatch, tmp_path):
+    types = dict(load_col_types('bengaluru_house'))
+    types['size'] = 'Categorical'
+    _write_schema(monkeypatch, tmp_path, 'bengaluru_house', types)
+    with pytest.raises(ValueError, match='converted numeric field'):
+        load_kaggle_dataset('bengaluru_house')
+
+
+@needs_data
+def test_listing_converters_override_raw_eda_categorical_label():
+    X, _ = load_kaggle_dataset('house_jenil', apply_type_filter=False)
+    converted = {'bedRoom', 'bathroom', 'noOfFloor'}
+    assert converted <= set(X.columns)
+    assert all(X[column].dtype == float for column in converted)
+    assert all(feature_roles(X)[column] == 'continuous' for column in converted)
 
 
 @needs_data
@@ -206,3 +300,23 @@ def test_load_raw_numeric_dispatch():
     X, y = load_raw_numeric('insurance_usa')
     assert isinstance(X, pd.DataFrame) and len(X) == len(y)
     assert y.dtype == float
+
+
+@needs_data
+@pytest.mark.parametrize(
+    ('key', 'categorical_columns'),
+    [
+        ('life_exp_wb', {'Region', 'IncomeGroup'}),
+        ('rice_yield', {'State Name'}),
+        ('bd_house', {'Floor_no', 'Occupancy_status', 'City'}),
+        ('life_exp', {'Year', 'Status'}),
+    ],
+)
+def test_quartet_categorical_features_survive_for_model_fitting(
+    key, categorical_columns
+):
+    X, _ = load_kaggle_dataset(key)
+    roles = feature_roles(X)
+    assert categorical_columns <= set(X.columns)
+    assert all(roles[column] == 'categorical' for column in categorical_columns)
+    assert categorical_columns.isdisjoint(geometry_columns(X))

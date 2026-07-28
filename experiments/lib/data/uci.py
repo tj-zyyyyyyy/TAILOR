@@ -1,15 +1,15 @@
 """UCI catalog backend: the 20-dataset catalog, loader, and elicitation-card metadata.
 
 Backend convention (mirrored by ``kaggle.py``): ``DATASETS`` catalog dict, ``load(key) -> (X, y)``
-(finalized via ``common.finalize``), and ``card_meta(key)`` (schema + prose + describe-stats for
-the offline GAM-prior elicitation). The continuous-only column schema comes from the provider
-metadata ``variables[type]`` — the source of truth for "which columns are extrapolatable axes".
+(finalized via ``common.finalize``), and ``card_meta(key)``. Provider ``variables[type]`` metadata
+defines two distinct sets: every useful feature enters model fitting, while only Continuous
+features are eligible for extrapolation geometry.
 """
 
 import pandas as pd
 from ucimlrepo import fetch_ucirepo
 
-from experiments.lib.data.common import finalize
+from experiments.lib.data.common import finalize, geometry_columns
 
 # UCI regression datasets.
 DATASETS = {'airfoil': {'label': 'Airfoil Self-Noise',
@@ -19,6 +19,8 @@ DATASETS = {'airfoil': {'label': 'Airfoil Self-Noise',
                                'chord-length',
                                'free-stream-velocity',
                                'suction-side-displacement-thickness'],
+             # Provider metadata currently mislabels the 27-level physical angle as Binary.
+             'type_overrides': {'attack-angle': 'Continuous'},
              'target_name': 'scaled-sound-pressure'},
  'ccpp': {'label': 'Combined Cycle Power Plant',
           'uci_id': 294,
@@ -34,6 +36,10 @@ DATASETS = {'airfoil': {'label': 'Airfoil Self-Noise',
                                          'X6_orientation',
                                          'X7_glazing_area',
                                          'X8_glazing_area_distribution'],
+                       'type_overrides': {
+                           'X6_orientation': 'Categorical',
+                           'X8_glazing_area_distribution': 'Categorical',
+                       },
                        'target_name': 'Y1'},
  'concrete': {'label': 'Concrete Compressive Strength',
               'uci_id': 165,
@@ -71,12 +77,13 @@ DATASETS = {'airfoil': {'label': 'Airfoil Self-Noise',
                                     'hum',
                                     'windspeed'],
                   'target_name': 'cnt',
-                  'drop_columns': ['casual', 'registered']},  # leakage: casual+registered = cnt (target); rest dropped by Continuous-type filter
+                  'drop_columns': ['casual', 'registered']},  # leakage: casual+registered = cnt
  'seoul_bike_sharing': {'label': 'Seoul Bike Sharing Demand',
                         'uci_id': 560,
                         'target_name': 'Rented Bike Count',
                         'target_aliases': ['Rented Bike count', 'Rented_Bike_Count', 'Rented Bike Count ']},
- 'auto_mpg': {'label': 'Auto MPG', 'uci_id': 9, 'target_name': 'mpg'},
+ 'auto_mpg': {'label': 'Auto MPG', 'uci_id': 9, 'target_name': 'mpg',
+              'type_overrides': {'origin': 'Categorical'}},
  'superconductivity': {'label': 'Superconductivity Data',
                        'uci_id': 464,
                        'target_name': 'critical_temp',
@@ -101,21 +108,21 @@ DATASETS = {'airfoil': {'label': 'Airfoil Self-Noise',
  'abalone': {'label': 'Abalone',
              'uci_id': 1,
              'target_name': 'Rings',
-             'target_aliases': ['rings']},  # categorical Sex dropped (numeric-only invariant)
+             'target_aliases': ['rings']},
  'forest_fires': {'label': 'Forest Fires',
                   'uci_id': 162,
                   'target_name': 'area',
-                  'target_aliases': ['Area', 'burned_area']},  # categoricals month/day dropped (numeric-only invariant)
+                  'target_aliases': ['Area', 'burned_area']},
  'appliances_energy': {'label': 'Appliances Energy Prediction',
                        'uci_id': 374,
                        'target_name': 'Appliances',
                        'target_aliases': ['appliances'],
-                       'drop_columns': ['rv1', 'rv2']},  # documented random-noise columns (Continuous-typed -> survive the type filter)
+                       'drop_columns': ['rv1', 'rv2']},  # documented random-noise columns
  'parkinsons_telemonitoring': {'label': 'Parkinsons Telemonitoring',
                                'uci_id': 189,
                                'target_name': 'total_UPDRS',
                                'target_aliases': ['total_UPDRS', 'total UPDRS'],
-                               'drop_columns': ['motor_UPDRS']},  # leakage: alternate UPDRS target; subject# (ID) dropped by the type filter
+                               'drop_columns': ['motor_UPDRS', 'subject#', 'subject']},
  'yacht_hydrodynamics': {'label': 'Yacht Hydrodynamics',
                          'uci_id': 243,
                          'feature_names': ['longitudinal_position_center_buoyancy',
@@ -129,15 +136,18 @@ DATASETS = {'airfoil': {'label': 'Airfoil Self-Noise',
  'automobile_price': {'label': 'Automobile Price',
                       'uci_id': 10,
                       'target_name': 'price',
-                      'target_aliases': ['Price']},  # categorical columns dropped by the Continuous-type filter
+                      'target_aliases': ['Price']},
  'communities_crime': {'label': 'Communities and Crime',
                        'uci_id': 183,
                        'target_name': 'ViolentCrimesPerPop',
-                       'target_aliases': ['violent_crimes_per_pop', 'ViolentCrimesPerPop']},  # IDs / fold column dropped by the type filter
+                       'target_aliases': ['violent_crimes_per_pop', 'ViolentCrimesPerPop'],
+                       'drop_columns': [
+                           'state', 'county', 'community', 'communityname', 'fold',
+                       ]},
  'electrical_grid_stability': {'label': 'Electrical Grid Stability',
                                'uci_id': 471,
                                'target_name': 'stab',
-                               'target_aliases': ['stability', 'stab']},  # 'stabf' (categorical target variant) dropped by the type filter
+                               'target_aliases': ['stability', 'stab']},  # stabf is an alternate target, not a feature
  'gas_turbine_emissions': {'label': 'Gas Turbine Emissions',
                            'uci_id': 551,
                            'target_name': 'CO',
@@ -165,16 +175,11 @@ def _drop_configured_columns(X, ds):
     return X
 
 
-def _continuous_feature_names(raw):
-    """Original-name set of role=Feature columns whose UCI metadata ``type`` is Continuous.
-
-    This is the single source of truth for "which columns are extrapolatable axes": we keep ONLY
-    Continuous columns and drop Categorical / Binary / Integer ones (the latter covers ordinals,
-    counts, codes, and IDs — "beyond-range" is ill-defined for them).
-    """
+def _feature_types(raw):
+    """Provider ``{original feature name: type}`` map for model/geometry role separation."""
     v = raw.variables
     feats = v[v['role'] == 'Feature']
-    return set(feats[feats['type'] == 'Continuous']['name'])
+    return dict(zip(feats['name'], feats['type']))
 
 
 def _fetch_ucirepo_cached(uci_id):
@@ -202,7 +207,7 @@ def _fetch_ucirepo_cached(uci_id):
 
 
 def load_uci_dataset(ds, raw=None):
-    """Load a UCI dataset ENTRY and return numeric X/y with stable column names.
+    """Load a UCI dataset entry and return mixed-feature X/y with stable column names.
 
     ``raw`` reuses an already-fetched ucimlrepo object (``card_meta`` passes the one it fetched
     for metadata) instead of downloading again; None fetches it.
@@ -219,14 +224,23 @@ def load_uci_dataset(ds, raw=None):
     y = raw.data.targets.copy() if raw.data.targets is not None else None
 
     X = _rename_features_if_possible(X, ds)
-    # Map the UCI Continuous decision (original column names) onto the (possibly renamed) columns.
+    # Map provider feature types (original names) onto the possibly renamed columns.
     # _rename_features_if_possible renames in place (same order/count) or returns X untouched, so
     # X.columns is positionally aligned with the original columns; some datasets (energy_efficiency,
     # real_estate) rename to names that differ from variables.name, so matching by final name alone
     # would miss them.
     _orig_cols = list(raw.data.features.columns)
-    _cont_orig = _continuous_feature_names(raw)
-    types = {fin: 'Continuous' for orig, fin in zip(_orig_cols, X.columns) if orig in _cont_orig}
+    _types_orig = _feature_types(raw)
+    types = {
+        fin: _types_orig.get(orig)
+        for orig, fin in zip(_orig_cols, X.columns)
+        if orig in _types_orig
+    }
+    types.update({
+        column: label
+        for column, label in ds.get('type_overrides', {}).items()
+        if column in X.columns
+    })
 
     target_candidates = [ds['target_name']] + ds.get('target_aliases', [])
 
@@ -258,11 +272,11 @@ def load_uci_dataset(ds, raw=None):
         else:
             y = pd.Series(y, name=ds['target_name'])
 
-    X = _drop_configured_columns(X, ds)   # leakage / documented-noise columns only (categoricals handled by the type filter)
-    # Keep ONLY Continuous-typed features (engineered datetime columns, not in variables, drop out
-    # too); then the shared tail: drop unusable-target rows, coerce, RangeIndex.
+    X = _drop_configured_columns(X, ds)
+    # Date/ID/Other provider types remain excluded; Continuous/Integer/Categorical/Binary features
+    # survive and are encoded only inside each retained outer-training fold.
     return finalize(X, y, ds['target_name'], types,
-                    empty_error=f"No continuous feature columns for {ds.get('label', ds['uci_id'])}.")
+                    empty_error=f"No usable feature columns for {ds.get('label', ds['uci_id'])}.")
 
 
 def load(key):
@@ -316,9 +330,11 @@ def card_meta(key: str) -> dict:
                 raw_desc[name] = _clean(row.get('description'))
                 raw_units[name] = _clean(row.get('units'))
 
-    X, _ = load_uci_dataset(ds, raw=raw)    # column names only; no values leave this call
+    X, _ = load_uci_dataset(ds, raw=raw)
+    # Prior elicitation is an extrapolation task: categorical/integer predictors train the models
+    # but never receive a smooth rule.
     features = [{'name': c, 'raw_description': raw_desc.get(c), 'units': raw_units.get(c)}
-                for c in X.columns]
+                for c in geometry_columns(X)]
 
     tname = ds['target_name']
     return {

@@ -1,18 +1,14 @@
 """Merged-protocol fold under min-max routing and a strict information firewall.
 
-Per fold, routing is calibrated in two passes on the raw numeric train fold: unusable
-calibration columns (all-NaN or constant) are removed, top-k features
-are selected, and the raw OOD thresholds tau_ood = Q_ood(x_full) are frozen on the COMPLETE
-train fold.  The train ``ood`` rows are then removed, and only the retained rows define the
-border thresholds tau_border = Q_border(x_retained).  Only after the removal is the definitive
-imputer/scaler fitted on the retained core+border rows and applied to retained train plus
-validation.  Thus train-ood feature values affect only the frozen OOD quantile thresholds,
-never the border threshold, imputation, standardization, coefficient estimation, or
-synthetic-label estimation.
+Routing is calibrated only on raw Continuous features. After train-OOD removal, one definitive
+retained-training preprocessor median-scales numeric predictors and one-hot encodes categorical
+predictors for every fitted model. Categorical indicators may condition predictions but cannot be
+selected as routes, define strata, receive extrapolation derivatives, or be transported.
 """
 
 from collections import namedtuple
 
+from experiments.lib.data.common import feature_roles, geometry_columns
 from experiments.lib.preprocessing import fit_fold_preprocessor
 from experiments.method.minmax_router import (
     core_mask,
@@ -23,7 +19,8 @@ from experiments.method.minmax_router import (
 
 FoldData = namedtuple(
     'FoldData',
-    'Z_tr y_tr strata_tr core_tr Z_val y_val strata_val core_val feats thr border_bands',
+    'Z_tr y_tr strata_tr core_tr Z_val y_val strata_val core_val feats thr border_bands '
+    'geometry_columns preprocessing',
 )
 
 
@@ -38,8 +35,8 @@ def _usable_calibration_frame(X_train):
 
 def _thresholds_to_z(raw_thr, prep):
     """Translate frozen raw thresholds through the definitive retained-row scaler."""
-    means = dict(zip(prep.columns_, prep.scaler_.mean_))
-    scales = dict(zip(prep.columns_, prep.scaler_.scale_))
+    means = dict(zip(prep.numeric_columns_, prep.scaler_.mean_))
+    scales = dict(zip(prep.numeric_columns_, prep.scaler_.scale_))
     return {
         feat: tuple((value - means[feat]) / scales[feat] for value in values)
         for feat, values in raw_thr.items()
@@ -55,7 +52,11 @@ def prepare_fold(X_all, y_all, tr_idx, val_idx, k, q_border, q_ood, force_feats=
     X_val_raw = X_all.loc[val_idx]
     y_tr_raw = y_all.loc[tr_idx]
     y_val = y_all.loc[val_idx]
-    X_cal = _usable_calibration_frame(X_tr_raw)
+    roles = feature_roles(X_all)
+    continuous = geometry_columns(X_all)
+    if not continuous:
+        raise ValueError('No Continuous feature columns are available for extrapolation geometry.')
+    X_cal = _usable_calibration_frame(X_tr_raw.loc[:, continuous])
 
     if force_feats:
         missing = [f for f in force_feats if f not in X_cal.columns]
@@ -91,8 +92,12 @@ def prepare_fold(X_all, y_all, tr_idx, val_idx, k, q_border, q_ood, force_feats=
     # This is the one definitive fold preprocessor.  Selected axes are retained if they
     # became constant after the OOD drop; an all-NaN retained axis cannot be estimated
     # without crossing the information firewall and is therefore rejected below.
-    prep = fit_fold_preprocessor(X_tr_retained, preserve_columns=feats)
-    missing_after_drop = [feat for feat in feats if feat not in prep.columns_]
+    prep = fit_fold_preprocessor(
+        X_tr_retained,
+        preserve_columns=feats,
+        roles=roles,
+    )
+    missing_after_drop = [feat for feat in feats if feat not in prep.geometry_columns_]
     if missing_after_drop:
         raise ValueError(f'Routing features {missing_after_drop} have no observed retained values; '
                          'cannot impute them without train-ood information.')
@@ -104,4 +109,6 @@ def prepare_fold(X_all, y_all, tr_idx, val_idx, k, q_border, q_ood, force_feats=
         Z_tr=Z_tr, y_tr=y_tr, strata_tr=strata_tr, core_tr=core_mask(strata_tr),
         Z_val=Z_val, y_val=y_val, strata_val=strata_val, core_val=core_mask(strata_val),
         feats=feats, thr=thr, border_bands=border_bands,
+        geometry_columns=list(prep.geometry_columns_),
+        preprocessing=prep.diagnostics(X_val_raw),
     )

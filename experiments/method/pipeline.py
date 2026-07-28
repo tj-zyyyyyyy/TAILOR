@@ -19,7 +19,7 @@ import numpy as np
 
 from experiments.lib.base_lgbm import fit_base_lgbm, predict_lgbm
 from experiments.lib.baselines import BASELINE_REGISTRY, make_baseline
-from experiments.lib.data import load_raw_numeric, lookup_dataset
+from experiments.lib.data import load_raw_features, lookup_dataset
 from experiments.lib.evaluation.aggregation import STRATA, build_table1_subset
 from experiments.lib.evaluation.metrics import squared_errors
 from experiments.lib.splits import kfold_indices
@@ -118,6 +118,12 @@ def run_xy(X, y, *, dataset_key, dataset_label, k=K_DEFAULT, q_border=Q_BORDER, 
 
     for fold_i, (tr_idx, val_idx) in enumerate(kfold_indices(X, n_splits, random_state)):
         fold = prepare_fold(X, y, tr_idx, val_idx, k, q_border, q_ood, force_feats=force_feats)
+        if run_diagnostics is not None:
+            run_diagnostics.setdefault('preprocessing', []).append({
+                'fold': int(fold_i),
+                'retained_train_rows': int(len(fold.Z_tr)),
+                **fold.preprocessing,
+            })
         base_model = fit_base_lgbm(fold.Z_tr, fold.y_tr)
         f_lgb_val = predict_lgbm(base_model, fold.Z_val)
 
@@ -190,7 +196,7 @@ def run_xy(X, y, *, dataset_key, dataset_label, k=K_DEFAULT, q_border=Q_BORDER, 
 def run_dataset(key, k=K_DEFAULT, q_border=Q_BORDER, q_ood=Q_OOD, n_splits=CV_SPLITS,
                 random_state=RANDOM_STATE, extra_baselines=(), gam_prior=None, gam_only=False,
                 only=None):
-    X, y = load_raw_numeric(key)
+    X, y = load_raw_features(key)
     if len(X) < MIN_ROWS:
         raise ValueError(f'only {len(X)} usable rows (< MIN_ROWS={MIN_ROWS})')
     return run_xy(X, y, dataset_key=key, dataset_label=lookup_dataset(key)['label'],

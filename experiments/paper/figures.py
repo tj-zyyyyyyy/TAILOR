@@ -206,7 +206,7 @@ def _prepare_case(key, kind, fold_i, priors):
     """Fit one source fold and retain every object needed by the ICE mechanism panel."""
     from experiments.lib.base_lgbm import fit_base_lgbm, predict_lgbm
     from experiments.lib.baselines import make_baseline
-    from experiments.lib.data import load_raw_numeric
+    from experiments.lib.data import load_raw_features
     from experiments.lib.splits import kfold_indices
     from experiments.method.config import (
         CV_SPLITS,
@@ -225,7 +225,7 @@ def _prepare_case(key, kind, fold_i, priors):
         generate_synthetic_ood,
     )
 
-    X, y = load_raw_numeric(key)
+    X, y = load_raw_features(key)
     splits = list(kfold_indices(X, CV_SPLITS, RANDOM_STATE))
     tr_idx, val_idx = splits[fold_i]
     fold = prepare_fold(X, y, tr_idx, val_idx, K_DEFAULT, Q_BORDER, Q_OOD)

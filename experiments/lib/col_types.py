@@ -1,16 +1,15 @@
 """PREPROCESSING: offline LLM column-type calibration for the Kaggle suite.
 
-The LLM classifies each raw Kaggle column into UCI's taxonomy (Continuous/Integer/Categorical/
+The LLM classifies each numeric Kaggle column into UCI's taxonomy (Continuous/Integer/Categorical/
 Binary) from its name + describe-stats, saved to ``results/kaggle_col_types/{key}.json``. This is
-the Kaggle analogue of UCI's provider ``variables[type]``; ``load_kaggle_dataset`` then keeps ONLY
-Continuous columns, so both suites share the same continuous-only feature filter. It shapes the
-feature matrix every model sees — it is data preprocessing, NOT part of the GAM-prior method (the
-GAM-prior elicitation lives in ``experiments.method.elicit_rules`` and requires this step first).
+the Kaggle analogue of UCI's provider ``variables[type]``. Every legitimate type enters model
+fitting, while only Continuous fields are eligible for routing and extrapolation geometry. It is
+data preprocessing, not part of the GAM-prior method.
 
-Run ONCE per dataset, before any Kaggle pipeline run; a dataset left with no Continuous column is
-dropped (UCI-consistent). UCI keys are never calibrated here — their types come from the provider.
+Run once per dataset before a Kaggle pipeline run. UCI keys are never calibrated here because
+their types come from the provider.
 
-    python -m experiments.lib.col_types                        # all 36 Kaggle keys
+    python -m experiments.lib.col_types                        # all 34 Kaggle keys
     python -m experiments.lib.col_types --datasets kc_house
 """
 
@@ -23,7 +22,12 @@ import os
 from pathlib import Path
 
 from experiments.lib.config import LLM_MODEL
-from experiments.lib.data import COL_TYPES_DIR, KAGGLE_DATASETS, load_kaggle_dataset
+from experiments.lib.data import (
+    COL_TYPES_DIR,
+    KAGGLE_DATASETS,
+    feature_roles,
+    load_kaggle_dataset,
+)
 from experiments.lib.data.common import feature_stats
 from experiments.lib.llm import bedrock_chat, fmt_stats, load_dotenv, parse_json
 
@@ -32,11 +36,11 @@ TYPE_PROMPT_VERSION = 'v3-types'    # version-pinned prompt (the '-types' twin o
 
 
 def fetch_type_card(key: str) -> dict:
-    """Unfiltered Kaggle columns + describe-stats for LLM type classification (Kaggle only).
+    """Unfiltered numeric Kaggle columns + stats for LLM classification (Kaggle only).
 
     UCI keys already carry provider ``variables[type]``, so they are never calibrated here. The card
-    uses the UNFILTERED column set (``apply_type_filter=False``) so the LLM types every column the
-    loader might later keep or drop; names are the sanitized names the loader returns."""
+    uses the unfiltered loader, then omits EDA-owned categorical/boolean fields. Names are the
+    sanitized names the loader returns."""
     if key not in KAGGLE_DATASETS:
         raise ValueError(f'type calibration is Kaggle-only; {key!r} is not a Kaggle key')
     X, _ = load_kaggle_dataset(key, apply_type_filter=False)
@@ -45,10 +49,15 @@ def fetch_type_card(key: str) -> dict:
     # uniform across all models — unlike the METHOD-side elicitation cards, which truncate to the
     # retained range (common.feature_stats(below_quantile=Q_OOD)).
     stats = feature_stats(X)
+    roles = feature_roles(X)
+    numeric_columns = [column for column in X.columns if roles[column] != 'categorical']
     ds = KAGGLE_DATASETS[key]
     return {'dataset_key': key, 'label': ds['label'],
             'target': {'name': ds['target_name']},
-            'features': [{'name': c, 'stats': stats.get(c)} for c in X.columns]}
+            'features': [
+                {'name': column, 'stats': stats[column]}
+                for column in numeric_columns
+            ]}
 
 
 def build_type_prompt(card: dict) -> tuple[str, str]:
@@ -77,8 +86,7 @@ def build_type_prompt(card: dict) -> tuple[str, str]:
 def calibrate_types(card: dict, model: str = None, prompt_version: str = None) -> dict:
     """One Bedrock call classifying each Kaggle column -> a col-types schema dict (ready to save).
 
-    Only the four known labels are kept; a column the model omits or mislabels is simply absent, and
-    the loader then treats it as non-Continuous (dropped) — conservative and UCI-consistent."""
+    Only the four known labels are kept. The loader fails closed if a numeric field is omitted."""
     load_dotenv()
     if model:
         os.environ['MODEL_ID'] = model
@@ -87,6 +95,13 @@ def calibrate_types(card: dict, model: str = None, prompt_version: str = None) -
     data = parse_json(text)
     raw = data.get('types', data)                        # tolerate a bare {col: type} mapping
     types = {k: v for k, v in raw.items() if v in TYPE_LABELS}
+    expected = {feature['name'] for feature in card['features']}
+    if set(types) != expected:
+        raise ValueError(
+            'type calibration did not return exactly the requested numeric columns; '
+            f'missing={sorted(expected - set(types))}, '
+            f'unexpected={sorted(set(types) - expected)}'
+        )
     return {
         'dataset_key': card['dataset_key'], 'dataset_label': card['label'], 'types': types,
         'meta': {

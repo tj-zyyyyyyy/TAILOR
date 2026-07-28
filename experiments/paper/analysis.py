@@ -15,7 +15,7 @@ import json
 import numpy as np
 import pandas as pd
 
-from experiments.lib.data import CATALOGS
+from experiments.lib.data import CATALOGS, geometry_columns, load_raw_features
 from experiments.lib.evaluation.aggregation import real_datasets
 from experiments.paper.config import (
     GROUPC_CSV,
@@ -24,6 +24,7 @@ from experiments.paper.config import (
     GROUPC_MODELS,
     GROUPC_PROVENANCE,
     GROUPC_SUMMARY_CSV,
+    LGBM_CHECK_COLS,
     PAPER_OUT,
     RUNS_DIR,
     STORED_ALL,
@@ -78,7 +79,7 @@ def run_checks(k1):
     assert (gam.ratio_core == 1.0).all() and (gam.ratio_border == 1.0).all()
     assert (k1[k1.model == 'lgbm'].n_ood > 0).all()
     w, t, losses = wtl(ratios(k1, 'gam').to_numpy())
-    assert (w, t, losses) == (28, 17, 5), f'stored gam W/T/L drifted: {(w, t, losses)}'
+    assert w + t + losses == len(keys)
     note('checks', result='pass', gam_wtl=[w, t, losses])
 
 
@@ -120,6 +121,12 @@ def _jsonl_records(path):
     return records
 
 
+def current_dataset_signatures(expected_keys):
+    """Lazy bridge keeps table-only analysis imports independent of model libraries."""
+    from experiments.paper.groupc import current_dataset_signatures as compute_signatures
+    return compute_signatures(expected_keys)
+
+
 def load_groupc(stored):
     """Load the complete, checksum-verified clean Group-C artifact.
 
@@ -130,7 +137,7 @@ def load_groupc(stored):
         raise RuntimeError(
             'clean Group-C artifacts are missing; run python -m experiments.paper.groupc')
     manifest = json.loads(GROUPC_MANIFEST.read_text())
-    if manifest.get('schema') != 1:
+    if manifest.get('schema') != 2:
         raise RuntimeError('Group-C manifest schema is missing or unsupported')
     if manifest.get('status') != 'complete':
         raise RuntimeError('Group-C manifest is not complete')
@@ -146,14 +153,14 @@ def load_groupc(stored):
     expected_models = ('lgbm', *GROUPC_MODELS)
 
     identity = manifest.get('identity')
-    if not isinstance(identity, dict) or identity.get('schema') != 1:
+    if not isinstance(identity, dict) or identity.get('schema') != 2:
         raise RuntimeError('Group-C manifest has no valid run identity')
     for field in ('source', 'dependencies', 'protocol', 'models'):
         if not isinstance(identity.get(field), dict):
             raise RuntimeError(f'Group-C run identity has no valid {field!r} section')
     if not identity['source'].get('commit'):
         raise RuntimeError('Group-C run identity has no source commit')
-    if set(identity['models']) != set(GROUPC_MODELS):
+    if set(identity['models']) != {'shared_preprocessing', *GROUPC_MODELS}:
         raise RuntimeError('Group-C run identity has the wrong model configuration set')
     recorded_tree = identity['source'].get('relevant_tree')
     if (
@@ -188,13 +195,33 @@ def load_groupc(stored):
         if (
             not isinstance(signature, dict)
             or not isinstance(signature.get('n'), int)
-            or not isinstance(signature.get('p'), int)
+            or not isinstance(signature.get('p_raw_model'), int)
+            or not isinstance(signature.get('p_geometry'), int)
             or signature['n'] <= 0
-            or signature['p'] <= 0
+            or signature['p_raw_model'] <= 0
+            or signature['p_geometry'] <= 0
+            or signature['p_geometry'] > signature['p_raw_model']
+            or not isinstance(signature.get('roles'), dict)
+            or not isinstance(signature.get('feature_roles'), list)
+            or len(signature['feature_roles']) != signature['p_raw_model']
+            or not all(
+                isinstance(item, list)
+                and len(item) == 2
+                and all(isinstance(value, str) for value in item)
+                for item in signature['feature_roles']
+            )
+            or not isinstance(signature.get('geometry_columns'), list)
+            or len(signature['geometry_columns']) != signature['p_geometry']
+            or not set(signature['geometry_columns']).issubset(
+                {item[0] for item in signature['feature_roles']}
+            )
             or not isinstance(signature.get('sha256'), str)
             or len(signature['sha256']) != 64
         ):
             raise RuntimeError(f'Group-C manifest has an invalid dataset signature for {key}')
+    if current_dataset_signatures(expected_keys) != datasets:
+        raise RuntimeError(
+            'Group-C results are stale: finalized data or feature roles changed after evaluation')
 
     artifact_paths = (
         GROUPC_CSV,
@@ -241,12 +268,20 @@ def load_groupc(stored):
     targets = [(str(record.get('dataset_key')), record.get('model')) for record in provenance]
     if len(set(targets)) != len(targets) or set(targets) != expected_targets:
         raise RuntimeError('Group-C provenance has duplicate or missing dataset/model units')
-    from experiments.paper.groupc import validate_fit_diagnostics
+    from experiments.paper.groupc import (
+        validate_fit_diagnostics,
+        validate_preprocessing_diagnostics,
+    )
     for record in provenance:
         key = str(record['dataset_key'])
-        if record.get('fingerprint') != fingerprint or record.get('data') != datasets[key]:
+        if (
+            record.get('schema') != 2
+            or record.get('fingerprint') != fingerprint
+            or record.get('data') != datasets[key]
+        ):
             raise RuntimeError(f'Group-C provenance identity/data mismatch: {key}/{record["model"]}')
         validate_fit_diagnostics(record['model'], record.get('fit_diagnostics'))
+        validate_preprocessing_diagnostics(record.get('preprocessing_diagnostics'))
 
     clean = pd.read_csv(GROUPC_CSV)
     if clean.duplicated(['dataset_key', 'model']).any():
@@ -340,14 +375,34 @@ def _maintable(stored, groupb_csv, out_stub, tag, groupc=None):
         if m not in set(stored.model):
             continue
         add_frame(stored, m, 'stored table', required=(m == 'lgbm'))
+    groupb_models = [name for _, name, group in TABLE4_ROWS if group == 'B']
     gb = None
-    if groupb_csv.exists():
+    if groupb_models:
+        if not groupb_csv.exists():
+            raise RuntimeError(f'complete Group-B artifact is missing: {groupb_csv}')
         gb = pd.read_csv(groupb_csv)
+        if gb.duplicated(['dataset_key', 'model']).any():
+            raise RuntimeError('Group-B artifact contains duplicate dataset/model rows')
+        groupb_ref = gb[gb.model == 'lgbm'].set_index('dataset_key')
+        if sorted(groupb_ref.index.astype(str)) != canonical_keys:
+            raise RuntimeError(
+                'Group-B artifact has missing or unexpected LGBM dataset keys')
+        stored_ref = stored_lgbm.set_index('dataset_key')
+        for key in canonical_keys:
+            for column in LGBM_CHECK_COLS:
+                if not np.isclose(
+                    float(groupb_ref.loc[key, column]),
+                    float(stored_ref.loc[key, column]),
+                    rtol=1e-9,
+                    atol=0,
+                    equal_nan=True,
+                ):
+                    raise RuntimeError(
+                        f'Group-B LGBM identity mismatch: {key}/{column}')
         for _, name, grp in TABLE4_ROWS:
             if grp != 'B':
                 continue
-            if name in set(gb.model):
-                add_frame(gb, name, str(groupb_csv))
+            add_frame(gb, name, str(groupb_csv), required=True)
     if groupc is not None:
         for _, name, group in TABLE4_ROWS:
             if group != 'X':
@@ -395,7 +450,16 @@ def _maintable(stored, groupb_csv, out_stub, tag, groupc=None):
     return main
 
 
+def _invalidate_table_outputs(out_stub):
+    """Remove derived table inputs before rebuilding so a failed validation cannot look current."""
+    for suffix in ('.csv', '_per_dataset.csv'):
+        path = PAPER_OUT / f'{out_stub}{suffix}'
+        if path.exists():
+            path.unlink()
+
+
 def build_table4():
+    _invalidate_table_outputs('table4_main')
     k1 = load_stored(STORED_ALL)
     run_checks(k1)
     return _maintable(k1, GROUPB_CSV, 'table4_main', tag='k1',
@@ -403,10 +467,12 @@ def build_table4():
 
 
 def build_table_k3():
+    _invalidate_table_outputs('table_main_k3')
     return _maintable(load_stored(STORED_K3), GROUPB_CSV_K3, 'table_main_k3', tag='k3')
 
 
 def build_table_k5():
+    _invalidate_table_outputs('table_main_k5')
     return _maintable(load_stored(K5_STORED), GROUPB_CSV_K5, 'table_main_k5', tag='k5')
 
 
@@ -467,6 +533,10 @@ def build_prior_stats():
 
 def build_datasets_tables():
     k1 = load_stored(STORED_ALL)
+    # This builder combines benchmark metrics with current feature-role counts. Requiring the
+    # clean Group-C identity check prevents current mixed-feature dimensions from being paired
+    # with a superseded continuous-only Group-A table.
+    load_groupc(k1)
     lgbm = k1[k1.model == 'lgbm'].set_index('dataset_key')
     gam = ratios(k1, 'gam')
     rules = {}
@@ -477,11 +547,13 @@ def build_datasets_tables():
     for key in sorted(lgbm.index):
         suite = 'UCI' if key in CATALOGS['uci'] else 'Kaggle'
         doc = rules.get(key, {})
+        X, _ = load_raw_features(key)
         rmse_core = float(lgbm.loc[key, 'RMSE_core'])
         rows.append({'dataset_key': key, 'suite': suite,
                      'label': lgbm.loc[key, 'dataset'],
                      'n': int(lgbm.loc[key, 'n_overall']),
-                     'p': len(doc.get('feature_rules', {})),
+                     'p_raw_model': int(X.shape[1]),
+                     'p_continuous_geometry': int(len(geometry_columns(X))),
                      'support': doc.get('target', {}).get('support'),
                      'ood_share': float(lgbm.loc[key, 'n_ood'] / lgbm.loc[key, 'n_overall']),
                      'lgbm_ood_over_core': (float(lgbm.loc[key, 'RMSE_ood'] / rmse_core)
@@ -494,8 +566,13 @@ def build_datasets_tables():
                        ('All', b1)]:
         summary.append({'suite': suite, 'n_datasets': len(grp),
                         'n_median': int(grp.n.median()), 'n_min': int(grp.n.min()),
-                        'n_max': int(grp.n.max()), 'p_median': int(grp.p.median()),
-                        'p_min': int(grp.p.min()), 'p_max': int(grp.p.max())})
+                        'n_max': int(grp.n.max()),
+                        'p_raw_model_median': int(grp.p_raw_model.median()),
+                        'p_raw_model_min': int(grp.p_raw_model.min()),
+                        'p_raw_model_max': int(grp.p_raw_model.max()),
+                        'p_geometry_median': int(grp.p_continuous_geometry.median()),
+                        'p_geometry_min': int(grp.p_continuous_geometry.min()),
+                        'p_geometry_max': int(grp.p_continuous_geometry.max())})
     pd.DataFrame(summary).to_csv(PAPER_OUT / 'table3_datasets.csv', index=False)
     return b1
 

@@ -15,6 +15,7 @@ from experiments.paper.groupc import (
     finalize,
     validate_complete,
     validate_fit_diagnostics,
+    validate_preprocessing_diagnostics,
     validate_unit,
 )
 from experiments.paper.source_identity import relevant_source_tree
@@ -58,6 +59,23 @@ def _fit_diagnostics(model):
     ]
 
 
+def _preprocessing_diagnostics():
+    return [
+        {
+            'fold': fold,
+            'retained_train_rows': 20,
+            'numeric_source_columns': ['x0', 'count'],
+            'categorical_source_columns': ['group'],
+            'continuous_geometry_columns': ['x0'],
+            'categorical_fitted_level_counts': {'group': 2},
+            'categorical_unknown_evaluation_rows': {'group': 0},
+            'categorical_min_frequency': 2,
+            'encoded_model_features': 4,
+        }
+        for fold in range(5)
+    ]
+
+
 def test_xtrapolation_fit_diagnostics_are_complete_and_self_consistent():
     valid = _fit_diagnostics('xtrapolation')
     assert validate_fit_diagnostics('xtrapolation', valid) == valid
@@ -72,7 +90,18 @@ def test_xtrapolation_fit_diagnostics_are_complete_and_self_consistent():
         validate_fit_diagnostics('xtrapolation', inconsistent)
 
 
-def test_unit_requires_fresh_model_and_matching_lgbm():
+def test_preprocessing_diagnostics_are_complete_and_self_consistent():
+    valid = _preprocessing_diagnostics()
+    assert validate_preprocessing_diagnostics(valid) == valid
+    with pytest.raises(RuntimeError, match='per-fold diagnostic'):
+        validate_preprocessing_diagnostics(valid[:-1])
+    invalid = [dict(record) for record in valid]
+    invalid[0]['categorical_min_frequency'] = 9
+    with pytest.raises(RuntimeError, match='invalid diagnostics'):
+        validate_preprocessing_diagnostics(invalid)
+
+
+def test_unit_requires_fresh_model_and_public_schema():
     stored = pd.Series(_row('d0', 'lgbm'))
     valid = pd.DataFrame([_row('d0', 'lgbm'), _row('d0', 'rerf', 1.2)])
     out = validate_unit(valid, model='rerf', dataset_key='d0', stored_lgbm=stored)
@@ -80,10 +109,19 @@ def test_unit_requires_fresh_model_and_matching_lgbm():
 
     with pytest.raises(RuntimeError, match='expected 2 rows'):
         validate_unit(valid.iloc[:1], model='rerf', dataset_key='d0', stored_lgbm=stored)
+    # Legacy continuous-only metric values are no longer an admissible identity guard.
     broken = valid.copy()
     broken.loc[broken.model == 'lgbm', 'RMSE_ood'] += 0.01
-    with pytest.raises(RuntimeError, match='fold identity broken'):
-        validate_unit(broken, model='rerf', dataset_key='d0', stored_lgbm=stored)
+    assert len(validate_unit(
+        broken, model='rerf', dataset_key='d0', stored_lgbm=stored
+    )) == 2
+    with pytest.raises(RuntimeError, match='lack public columns'):
+        validate_unit(
+            valid.drop(columns='RMSE_ood'),
+            model='rerf',
+            dataset_key='d0',
+            stored_lgbm=stored,
+        )
 
 
 @pytest.mark.parametrize('damage', ('missing', 'duplicate', 'nan', 'extra'))
@@ -137,7 +175,19 @@ def _clean_artifacts(tmp_path, monkeypatch, keys):
     pd.DataFrame({'model': ('lgbm', *GROUPC_MODELS)}).to_csv(paths['summary'], index=False)
 
     signatures = {
-        key: {'n': 100, 'p': 2, 'sha256': hashlib.sha256(key.encode()).hexdigest()}
+        key: {
+            'n': 100,
+            'p_raw_model': 3,
+            'p_geometry': 1,
+            'roles': {'categorical': 1, 'continuous': 1, 'numeric': 1},
+            'feature_roles': [
+                ['x0', 'continuous'],
+                ['count', 'numeric'],
+                ['group', 'categorical'],
+            ],
+            'geometry_columns': ['x0'],
+            'sha256': hashlib.sha256(key.encode()).hexdigest(),
+        }
         for key in keys
     }
     source_tree = {
@@ -147,7 +197,7 @@ def _clean_artifacts(tmp_path, monkeypatch, keys):
     }
     current_source_tree = source_tree.copy()
     identity = {
-        'schema': 1,
+        'schema': 2,
         'source': {
             'commit': 'abc123',
             'branch': 'test',
@@ -155,17 +205,22 @@ def _clean_artifacts(tmp_path, monkeypatch, keys):
         },
         'dependencies': {'python': 'test'},
         'protocol': {'outer_folds': 5},
-        'models': {model: {} for model in GROUPC_MODELS},
+        'models': {
+            'shared_preprocessing': {},
+            **{model: {} for model in GROUPC_MODELS},
+        },
         'expected_keys': keys,
     }
     fingerprint = analysis._identity_fingerprint(identity)
     provenance = [
         {
+            'schema': 2,
             'fingerprint': fingerprint,
             'dataset_key': key,
             'model': model,
             'data': signatures[key],
             'fit_diagnostics': _fit_diagnostics(model),
+            'preprocessing_diagnostics': _preprocessing_diagnostics(),
         }
         for key in keys for model in GROUPC_MODELS
     ]
@@ -186,7 +241,7 @@ def _clean_artifacts(tmp_path, monkeypatch, keys):
         for name in artifact_rows
     }
     manifest = {
-        'schema': 1,
+        'schema': 2,
         'status': 'complete',
         'fingerprint': fingerprint,
         'identity': identity,
@@ -207,6 +262,13 @@ def _clean_artifacts(tmp_path, monkeypatch, keys):
         'relevant_source_tree',
         lambda root: current_source_tree.copy(),
     )
+    monkeypatch.setattr(
+        analysis,
+        'current_dataset_signatures',
+        lambda expected_keys: {
+            key: signatures[key].copy() for key in expected_keys
+        },
+    )
     return clean, manifest, paths
 
 
@@ -225,6 +287,21 @@ def test_analysis_requires_complete_identity_checksums_and_rows(tmp_path, monkey
     manifest['artifacts'][rel]['sha256'] = hashlib.sha256(paths['rows'].read_bytes()).hexdigest()
     paths['manifest'].write_text(json.dumps(manifest))
     with pytest.raises(RuntimeError, match='artifact row count mismatch'):
+        analysis.load_groupc(stored)
+
+
+def test_analysis_rejects_changed_finalized_dataset_signature(tmp_path, monkeypatch):
+    keys = ['d0', 'd1']
+    _, manifest, _ = _clean_artifacts(tmp_path, monkeypatch, keys)
+    changed = json.loads(json.dumps(manifest['datasets']))
+    changed['d1']['feature_roles'][0][1] = 'numeric'
+    monkeypatch.setattr(
+        analysis,
+        'current_dataset_signatures',
+        lambda expected_keys: {key: changed[key] for key in expected_keys},
+    )
+    stored = pd.DataFrame([_row(key, 'lgbm') for key in keys])
+    with pytest.raises(RuntimeError, match='data or feature roles changed'):
         analysis.load_groupc(stored)
 
 
@@ -365,7 +442,19 @@ def test_committed_source_rejects_untracked_source_but_allows_generated_outputs(
 
 
 def test_finalize_checks_each_checkpoint_against_reloaded_current_data(tmp_path, monkeypatch):
-    expected_data = {'n': 100, 'p': 2, 'sha256': 'a' * 64}
+    expected_data = {
+        'n': 100,
+        'p_raw_model': 3,
+        'p_geometry': 1,
+        'roles': {'categorical': 1, 'continuous': 1, 'numeric': 1},
+        'feature_roles': [
+            ['x0', 'continuous'],
+            ['count', 'numeric'],
+            ['group', 'categorical'],
+        ],
+        'geometry_columns': ['x0'],
+        'sha256': 'a' * 64,
+    }
     monkeypatch.setattr(
         groupc,
         'current_dataset_signatures',
@@ -392,6 +481,7 @@ def test_finalize_checks_each_checkpoint_against_reloaded_current_data(tmp_path,
             'dataset_key': key,
             'model': model,
             'data': expected_data,
+            'preprocessing_diagnostics': _preprocessing_diagnostics(),
         }
 
     monkeypatch.setattr(groupc, '_read_checkpoint', fake_read_checkpoint)
@@ -454,6 +544,7 @@ def test_maintable_rejects_wrong_same_length_key_sets(
     ])
     groupb_path = tmp_path / 'groupb.csv'
     pd.DataFrame([
+        *[_row(key, 'lgbm') for key in ('d0', 'd1')],
         _row('d0', 'groupb'),
         _row('d2' if malformed_source == 'groupb' else 'd1', 'groupb'),
     ]).to_csv(groupb_path, index=False)
@@ -484,3 +575,20 @@ def test_appendix_table_never_falls_back_to_legacy_groupc(tmp_path, monkeypatch)
     assert np.isnan(out.loc['xtrapolation', 'ood_mean'])
     per_dataset = pd.read_csv(tmp_path / 'appendix_per_dataset.csv')
     assert 'xtrapolation' not in per_dataset.columns
+
+
+def test_failed_main_table_rebuild_invalidates_stale_figure_inputs(
+    tmp_path, monkeypatch
+):
+    monkeypatch.setattr(analysis, 'PAPER_OUT', tmp_path)
+    for name in ('table4_main.csv', 'table4_main_per_dataset.csv'):
+        (tmp_path / name).write_text('stale\n')
+    monkeypatch.setattr(
+        analysis,
+        'load_stored',
+        lambda path: (_ for _ in ()).throw(RuntimeError('stale protocol')),
+    )
+    with pytest.raises(RuntimeError, match='stale protocol'):
+        analysis.build_table4()
+    assert not (tmp_path / 'table4_main.csv').exists()
+    assert not (tmp_path / 'table4_main_per_dataset.csv').exists()

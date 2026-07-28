@@ -85,6 +85,55 @@ def test_uses_complete_support_route_axis_and_all_validation_rows(monkeypatch):
     assert list(pred.index) == list(fold.Z_val.index)
 
 
+def test_categorical_indicators_condition_forests_but_are_no_xtra(monkeypatch):
+    import third_party.xtrapolation as upstream
+    from experiments.lib.data.common import FEATURE_ROLES_ATTR
+
+    seen = {}
+
+    class FakeXtrapolation:
+        def __init__(self, **kwargs):
+            pass
+
+        def prediction_bounds_order1_streamed(
+            self, X, fval, x0, no_xtra_features, **kwargs
+        ):
+            seen.update(X=X, x0=x0, no_xtra_features=no_xtra_features)
+            return np.zeros((len(x0), 1, 3))
+
+    monkeypatch.setattr(upstream, 'Xtrapolation', FakeXtrapolation)
+    rng = np.random.RandomState(101)
+    X = pd.DataFrame({
+        'route': rng.uniform(0, 10, 400),
+        'count': rng.randint(0, 4, 400),
+        'group': np.where(np.arange(400) % 2, 'a', 'b'),
+    })
+    X.attrs[FEATURE_ROLES_ATTR] = {
+        'route': 'continuous',
+        'count': 'numeric',
+        'group': 'categorical',
+    }
+    y = pd.Series(
+        2.0 * X['route'] + 3.0 * (X['group'] == 'b') + rng.normal(0, 0.2, 400)
+    )
+    fold = prepare_fold(
+        X, y, X.index[:320], X.index[320:], 1, 0.90, 0.90,
+        force_feats=['route'],
+    )
+    base = fit_base_lgbm(fold.Z_tr, fold.y_tr)
+    xc.predict_xtrapolation(fold, predict_lgbm(base, fold.Z_val), base)
+
+    columns = list(fold.Z_tr.columns)
+    route_index = columns.index('route')
+    categorical_indices = [
+        index for index, column in enumerate(columns) if column.startswith('cat__')
+    ]
+    assert seen['X'].shape[1] > len(fold.geometry_columns)
+    assert route_index not in seen['no_xtra_features']
+    assert set(categorical_indices) <= set(seen['no_xtra_features'])
+    assert columns[route_index] == fold.geometry_columns[0]
+
+
 def test_prediction_is_exactly_the_midpoint_channel_for_every_row():
     from third_party.xtrapolation import DerivativeConfig, ExtrapolationConfig, Xtrapolation
 

@@ -1,13 +1,12 @@
-"""Unified dataset access over the two catalog backends (UCI + Kaggle, disjoint key sets).
+"""Unified mixed-feature access over the UCI and Kaggle catalog backends.
 
-``load_raw_numeric(key)`` is THE loading choke point: every model path and the
-elicitation cards go through it, so the feature matrix is identical everywhere. Each backend module
-follows the same convention — a catalog dict, ``load(key) -> (X, y)`` finalized by
-``common.finalize`` (continuous-only filter, unusable-target row drop, numeric coercion with NaN
-cells preserved, clean RangeIndex), and ``card_meta(key)`` for the offline GAM-prior elicitation.
+``load_raw_features(key)`` is the single loading choke point.  Its frame retains categorical and
+integer predictors for model fitting and carries explicit feature roles; downstream routing and
+extrapolation geometry use only columns marked Continuous.
 """
 
 from experiments.lib.data import kaggle, uci
+from experiments.lib.data.common import feature_roles, geometry_columns  # noqa: F401
 from experiments.lib.data.kaggle import (  # noqa: F401  (re-exported for callers/tests)
     COL_TYPES_DIR,
     KAGGLE_DATASETS,
@@ -21,13 +20,18 @@ from experiments.lib.data.uci import DATASETS
 CATALOGS = {'uci': DATASETS, 'kaggle': KAGGLE_DATASETS}
 
 
-def load_raw_numeric(key):
-    """Load one dataset to (X, y) with NaN cells PRESERVED and a clean RangeIndex.
+def load_raw_features(key):
+    """Load one dataset to mixed-feature ``(X, y)`` with a clean RangeIndex.
 
     Dispatches on key membership: UCI catalog (DATASETS) or the local Kaggle suite
     (KAGGLE_DATASETS) — the two key sets are disjoint.
     """
     return kaggle.load(key) if key in KAGGLE_DATASETS else uci.load(key)
+
+
+def load_raw_numeric(key):
+    """Backward-compatible alias for :func:`load_raw_features`."""
+    return load_raw_features(key)
 
 
 def lookup_dataset(key):
@@ -36,5 +40,5 @@ def lookup_dataset(key):
 
 
 def card_meta(key):
-    """Elicitation-card metadata for a UCI or Kaggle key (same dispatch as load_raw_numeric)."""
+    """Elicitation metadata for a UCI or Kaggle key (Continuous features only)."""
     return kaggle.card_meta(key) if key in KAGGLE_DATASETS else uci.card_meta(key)

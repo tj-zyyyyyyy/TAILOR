@@ -46,7 +46,7 @@ os.environ.setdefault('UCI_CACHE_DIR', str(_REPO_ROOT / 'datasets' / 'uci'))
 
 from experiments.lib.base_lgbm import fit_base_lgbm, predict_lgbm
 from experiments.lib.baselines import make_baseline
-from experiments.lib.data import CATALOGS, load_raw_numeric, lookup_dataset
+from experiments.lib.data import CATALOGS, load_raw_features, lookup_dataset
 from experiments.lib.evaluation.aggregation import STRATA, build_table1_subset, real_datasets
 from experiments.lib.evaluation.metrics import squared_errors
 from experiments.lib.mixture import assemble_mixture
@@ -139,7 +139,7 @@ def run_groupb_xy(X, y, *, dataset_key, dataset_label, k=K_DEFAULT, q_border=Q_B
 
 
 def run_groupb(key, **kw):
-    X, y = load_raw_numeric(key)
+    X, y = load_raw_features(key)
     if len(X) < MIN_ROWS:
         raise ValueError(f'{key}: fewer than {MIN_ROWS} rows')
     return run_groupb_xy(X, y, dataset_key=key, dataset_label=lookup_dataset(key)['label'], **kw)
@@ -176,6 +176,37 @@ def verify_against_stored(fresh, stored, dataset_key, specs):
     return issues
 
 
+def _validate_resume_rows(existing, stored, specs):
+    """Fail closed unless every completed dataset is whole and matches the current reference."""
+    if existing.duplicated(['dataset_key', 'model']).any():
+        raise RuntimeError('existing Group-B output contains duplicate dataset/model rows')
+    expected_models = {
+        'lgbm',
+        *(
+            f'ood_repl_{specialist}_{cell}'
+            for specialist in specs
+            for cell in CELLS
+        ),
+    }
+    done = set()
+    for key, rows in existing.groupby('dataset_key', sort=False):
+        missing = expected_models - set(rows['model'])
+        if missing:
+            raise RuntimeError(
+                f'existing Group-B output is incomplete for {key}: {sorted(missing)}; '
+                'rerun with --force')
+        verify_against_stored(rows, stored, str(key), specs)
+        done.add(str(key))
+    return done
+
+
+def _atomic_csv(path, frame):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_name(f'.{path.name}.tmp-{os.getpid()}')
+    frame.to_csv(tmp, index=False)
+    os.replace(tmp, path)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--datasets', default=None, help='comma-separated key subset')
@@ -186,6 +217,8 @@ def main():
     ap.add_argument('--stored', type=Path, default=STORED_ALL,
                     help='k-matched stored table for the lgbm fold-identity + recomposition '
                          'checks (default results/benchmark_all/table_core_border_ood.csv)')
+    ap.add_argument('--force', action='store_true',
+                    help='discard the selected output CSV before a protocol-changing rerun')
     args = ap.parse_args()
 
     specs = tuple(s for s in args.specs.split(',') if s)
@@ -194,8 +227,12 @@ def main():
     out_csv = args.out
     stored = real_datasets(pd.read_csv(args.stored))
     done = set()
+    accumulated = pd.DataFrame()
+    if args.force and out_csv.exists():
+        out_csv.unlink()
     if out_csv.exists():
-        done = set(pd.read_csv(out_csv)['dataset_key'].unique())
+        accumulated = pd.read_csv(out_csv)
+        done = _validate_resume_rows(accumulated, stored, specs)
         note('groupb', resume=True, already_done=len(done), out=str(out_csv), k=args.k)
 
     out_csv.parent.mkdir(parents=True, exist_ok=True)
@@ -206,9 +243,11 @@ def main():
             with task('groupb', dataset=key, specs=list(specs), k=args.k):
                 rows = run_groupb(key, specs=specs, k=args.k)
                 issues = verify_against_stored(rows, stored, key, specs)
+                _validate_resume_rows(rows, stored, specs)
                 for msg in issues:
                     note('groupb_recomposition_mismatch', dataset=key, detail=msg)
-                rows.to_csv(out_csv, mode='a', header=not out_csv.exists(), index=False)
+                accumulated = pd.concat([accumulated, rows], ignore_index=True)
+                _atomic_csv(out_csv, accumulated)
         except Exception as exc:  # noqa: BLE001  (skip the dataset, keep the batch)
             warnings.warn(f'{key}: SKIPPED ({type(exc).__name__}: {exc})')
     note('groupb', event_detail='batch complete', n_keys=len(keys), k=args.k)

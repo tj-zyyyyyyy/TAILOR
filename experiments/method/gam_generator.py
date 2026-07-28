@@ -244,7 +244,9 @@ def _conditional_slopes(fold, route_feat):
     tau_border, tau_ood, scale = threshold
     route = fold.Z_tr[route_feat].to_numpy(dtype=float)
     slopes = {}
-    for feat in fold.Z_tr.columns:
+    # Categorical one-hot indicators and non-Continuous numeric covariates stay fixed at each
+    # seed's observed value. Only Continuous coordinates define meaningful beyond-range transport.
+    for feat in fold.geometry_columns:
         if feat == route_feat:
             slopes[feat] = scale           # route moves one-for-one (set exactly in _transport)
             continue

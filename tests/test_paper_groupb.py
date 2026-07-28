@@ -3,8 +3,9 @@ all deployed as OOD-only replacement (core+border == LightGBM by construction)."
 
 import numpy as np
 import pandas as pd
+import pytest
 
-from experiments.paper.groupb import CELLS, run_groupb_xy
+from experiments.paper.groupb import CELLS, _validate_resume_rows, run_groupb_xy
 
 
 def _dgp(n=900, seed=0):
@@ -36,3 +37,23 @@ def test_small_border_scope_falls_back_to_lgbm():
         row = t.loc[f'ood_repl_ridge_{cell}']
         for col in ('RMSE_core', 'RMSE_border', 'RMSE_ood'):
             assert np.isclose(row[col], t.loc['lgbm', col], rtol=1e-12)
+
+
+def test_partial_fresh_dataset_is_refused_before_resume_output():
+    def row(model):
+        return {
+            'dataset_key': 'd0',
+            'model': model,
+            'n_core': 10,
+            'n_border': 4,
+            'n_ood': 3,
+            'RMSE_core': 1.0,
+            'RMSE_border': 1.0,
+            'RMSE_ood': 1.0,
+        }
+
+    expected = ['lgbm', *(f'ood_repl_ridge_{cell}' for cell in CELLS)]
+    incomplete = pd.DataFrame([row(model) for model in expected[:-1]])
+    stored = pd.DataFrame([row('lgbm')])
+    with pytest.raises(RuntimeError, match='incomplete'):
+        _validate_resume_rows(incomplete, stored, ('ridge',))

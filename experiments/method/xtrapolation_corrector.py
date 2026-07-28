@@ -5,11 +5,12 @@ Here that pilot is the exact LightGBM fitted for the same outer fold. The suppor
 strictly outer-fold quantities: complete retained training rows and their in-sample pilot values
 define the method; every held-out validation row is predicted by the order-1 bound midpoint.
 
-The benchmark shifts only its declared routing feature (canonical ``k=1``), so derivatives and
-Taylor directions use that same coordinate via Xtrapolation's official ``no_xtra_features``
-mechanism. Every finalized continuous feature remains in both the derivative and anchor forests
-as conditioning information. There is no OOD-only LightGBM substitution or support-row cap.
-Target-specific ``rfnn`` anchors are the authors' published computational reduction.
+The benchmark shifts only its declared Continuous routing feature (canonical ``k=1``).
+Xtrapolation's official ``no_xtra_features`` mechanism marks every other encoded column,
+including categorical indicators and Integer predictors, as conditioning-only: they may split the
+derivative and anchor forests but never become Taylor directions or extrapolation distances. There
+is no OOD-only LightGBM substitution or support-row cap. Target-specific ``rfnn`` anchors are the
+authors' published computational reduction.
 """
 
 import numpy as np

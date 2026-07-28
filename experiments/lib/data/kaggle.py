@@ -1,14 +1,15 @@
-"""Kaggle catalog backend: the 36-dataset local-CSV suite, loader, and elicitation-card metadata.
+"""Kaggle catalog backend: the local-CSV suite, loader, and elicitation-card metadata.
 
 The per-dataset curation specifies the target column, leakage-column exclusions, CSV dialect,
-and string->number converters, plus the EDA-driven schema selection. Only the *types* row of each ``EDA_descriptive_statistics.csv`` is
-read (column_name -> inferred_type) — never the data-derived statistics.
+and string->number converters, plus EDA-driven schema selection. Only the *types* row of each
+``EDA_descriptive_statistics.csv`` is read (column name -> inferred type), never its data-derived
+statistics.
 
 Backend convention (mirrored by ``uci.py``): ``KAGGLE_DATASETS`` catalog dict, ``load(key) ->
-(X, y)`` (finalized via ``common.finalize``), and ``card_meta(key)``. Keys are disjoint from the
-UCI ``DATASETS`` keys — ``load_raw_numeric`` dispatches on membership. The continuous-only column
-schema is the LLM-elicited ``col_types`` JSON (``lib.col_types`` CLI), the Kaggle analogue of
-UCI's provider ``variables[type]``; absent -> no filtering.
+(X, y)`` and ``card_meta(key)``. Continuous, Integer, Categorical, and Binary predictors all enter
+model fitting. The LLM-elicited ``col_types`` schema determines which numeric columns are
+Continuous and therefore eligible for extrapolation geometry; EDA categorical/boolean columns are
+kept as categorical model covariates.
 
 Column names are sanitized at load (LightGBM rejects names containing JSON special characters);
 the elicitation card reads columns through the same loader, so prior feature names always match
@@ -25,12 +26,11 @@ import numpy as np
 import pandas as pd
 from pandas.api.types import is_bool_dtype, is_numeric_dtype
 
-from experiments.lib.data.common import finalize
+from experiments.lib.data.common import finalize, geometry_columns
 
 KAGGLE_ROOT = Path(__file__).resolve().parents[3] / 'datasets' / 'kaggle'
-# LLM-elicited per-column type schemas (the Kaggle analogue of UCI's provider `variables[type]`).
-# Written by `python -m experiments.lib.col_types`; consumed by load_kaggle_dataset to keep ONLY
-# 'Continuous' columns, matching UCI's continuous-only feature filter. Absent -> no filtering.
+# LLM-elicited numeric-column type schemas, analogous to UCI ``variables[type]``. They separate
+# Continuous geometry from model-only Integer/Categorical/Binary predictors and are required.
 COL_TYPES_DIR = Path(__file__).resolve().parents[3] / 'results' / 'kaggle_col_types'
 
 # Identifier / free-text columns dropped for every dataset.
@@ -42,6 +42,7 @@ COMMON_IDS = frozenset({
 
 TRUE_VALUES = {'true', 't', 'yes', 'y', '1'}
 FALSE_VALUES = {'false', 'f', 'no', 'n', '0'}
+VALID_TYPE_LABELS = frozenset({'Continuous', 'Integer', 'Categorical', 'Binary'})
 NUMBER_RE = re.compile(r'[-+]?\d[\d,]*(?:\.\d+)?')
 _LGBM_FORBIDDEN = re.compile(r'[",:\[\]{}\\]')       # JSON special chars LightGBM rejects
 
@@ -148,8 +149,10 @@ KAGGLE_DATASETS = {
                          'train.csv', 'TARGET(PRICE_IN_LACS)',
                          caps={'SQUARE_FT': (None, 1e6), 'LATITUDE': (-90, 90),
                                'LONGITUDE': (-180, 180)}),
+    # cityCode has 9,509 levels in 10,000 rows and behaves as a row identifier, not an
+    # estimable reusable category.
     'paris_house': _spec('Paris Housing Prices', 'mssmartypants__paris-housing-price-prediction',
-                         'ParisHousing.csv', 'price'),
+                         'ParisHousing.csv', 'price', exclude={'cityCode'}),
     'house_jenil': _spec('Indian House Prices (Listings)', 'jenilhareshbhaighori__house-price-prediction',
                          'houses.csv', 'price',
                          conversions={'price': 'indian_house_price', 'bedRoom': 'leading_number',
@@ -160,7 +163,8 @@ KAGGLE_DATASETS = {
                           'TehranHouse.csv', 'Price', exclude={'Price(USD)'},
                           caps={'Area': (None, 1e5)}),
     'mumbai_rent': _spec('Mumbai Rental House Prices', 'bhavyadhingra00020__india-rental-house-price',
-                         'Indian_housing_Mumbai_data.csv', 'price'),
+                         'Indian_housing_Mumbai_data.csv', 'price',
+                         exclude={'priceSqFt'}),  # target-derived price / area leakage
     # Floor_area has 5 errors of 1.08e5-1.96e5 sq ft (legit max ~27k); >5e4 sq ft is impossible.
     'bd_house': _spec('Bangladesh House Prices', 'durjoychandrapaul__house-price-bangladesh',
                       'house_price_bd.csv', 'Price_in_taka',
@@ -168,7 +172,8 @@ KAGGLE_DATASETS = {
                       caps={'Floor_area': (None, 5e4)}),
     'insurance_usa': _spec('Medical Insurance Cost USA', 'ibrahimshahrukh__medical-insurance-cost-dataset-usa',
                            'medical_insurance_2026_kaggle.csv', 'charges',
-                           exclude={'monthly_premium_est', 'charges_per_child'}),
+                           exclude={'monthly_premium_est', 'charges_per_child',
+                                    'insurance_tier'}),
     'family_income': _spec('Family Income and Expenditure', 'grosvenpaul__family-income-and-expenditure',
                            'Family Income and Expenditure.csv', 'Total Household Income'),
     'life_exp': _spec('Countries Life Expectancy', 'amirhosseinmirzaie__countries-life-expectancy',
@@ -295,8 +300,7 @@ def _convert_series(series, conversion, eda_type):
 
 
 def _select_features(spec, frame, eda):
-    """Numeric input columns: EDA numeric/boolean (or pandas-numeric fallback), minus target /
-    excluded / empty / Unnamed."""
+    """Useful numeric/categorical inputs, excluding configured IDs, text, target, and empties."""
     if spec['target_name'] not in frame.columns:
         raise KeyError(f"Target {spec['target_name']!r} is not present in {source_path(spec)}")
     features = []
@@ -308,12 +312,12 @@ def _select_features(spec, frame, eda):
             continue
         if column in spec['conversions']:
             features.append(column)
-        elif eda.get(column, '') in {'numeric', 'boolean'}:
+        elif eda.get(column, '') in {'numeric', 'boolean', 'categorical'}:
             features.append(column)
         elif is_numeric_dtype(frame[column].dtype) or is_bool_dtype(frame[column].dtype):
             features.append(column)
     if not features:
-        raise ValueError(f"No numeric input features selected for {spec['folder']}")
+        raise ValueError(f"No usable input features selected for {spec['folder']}")
     return features
 
 
@@ -340,17 +344,22 @@ def load_col_types(key):
     path = COL_TYPES_DIR / f'{key}.json'
     if not path.exists():
         return None
-    return json.loads(path.read_text()).get('types', {})
+    types = json.loads(path.read_text()).get('types', {})
+    if not isinstance(types, dict) or not all(
+        isinstance(column, str) and label in VALID_TYPE_LABELS
+        for column, label in types.items()
+    ):
+        raise ValueError(f'{key}: invalid feature-role schema in {path}')
+    return types
 
 
 def load_kaggle_dataset(key, apply_type_filter=True):
-    """(X: numeric DataFrame with NaN cells preserved, y: float Series) for one catalog key.
+    """Return mixed-feature ``(X, y)`` for one catalog key.
 
-    ``apply_type_filter`` keeps only Continuous columns when an LLM type schema exists (default,
-    used by every model via load_raw_numeric); the type-calibration step passes False to see the
-    full raw column set it must classify. No schema -> X unchanged (non-breaking); schema present
-    but 0 columns survive -> raise, so the run loop drops the dataset exactly as UCI's numeric-only
-    invariant drops all-categorical ones.
+    ``apply_type_filter`` is retained as a compatibility name. When true, the saved type schema
+    assigns roles to numeric fields; it no longer removes non-Continuous predictors. EDA
+    categorical/boolean fields are retained even though the historical calibration cards omitted
+    them. Encoding is fitted later on retained outer-training rows only.
     """
     spec = KAGGLE_DATASETS[key]
     path = source_path(spec)
@@ -361,30 +370,87 @@ def load_kaggle_dataset(key, apply_type_filter=True):
     eda = _eda_types(spec)
     features = _select_features(spec, frame, eda)
 
-    converted = pd.DataFrame(
-        {column: _convert_series(frame[column], spec['conversions'].get(column),
-                                 eda.get(column, ''))
-         for column in [spec['target_name']] + features},
-        index=frame.index)
-    converted = converted.replace([np.inf, -np.inf], np.nan)
+    safe_features = sanitize_columns(features)
+    safe_by_original = dict(zip(features, safe_features))
+    saved_types = load_col_types(key) if apply_type_filter else None
+    if apply_type_filter and saved_types is None:
+        raise ValueError(
+            f'{key}: missing required feature-role schema in {COL_TYPES_DIR}'
+        )
+    types = {}
+    values = {}
+    for original, safe in zip(features, safe_features):
+        eda_type = eda.get(original, '')
+        # An explicit converter rescues a numeric field even if EDA saw the raw strings as
+        # categorical. Otherwise EDA owns explicit categorical/boolean fields deterministically,
+        # so a stale schema cannot coerce them to numeric or extrapolation geometry.
+        if original in spec['conversions']:
+            label = saved_types.get(safe) if saved_types is not None else 'Continuous'
+            if label is None:
+                raise ValueError(
+                    f'{key}: feature-role schema omits numeric field {safe!r}'
+                )
+            if label not in {'Continuous', 'Integer'}:
+                raise ValueError(
+                    f'{key}: explicitly converted numeric field {safe!r} '
+                    f'cannot have role {label!r}'
+                )
+        elif eda_type == 'categorical':
+            label = 'Categorical'
+        elif eda_type == 'boolean' or is_bool_dtype(frame[original].dtype):
+            label = 'Binary'
+        else:
+            label = saved_types.get(safe) if saved_types is not None else None
+            if label is None and apply_type_filter:
+                raise ValueError(
+                    f'{key}: feature-role schema omits numeric field {safe!r}'
+                )
+            if label is None and (
+                is_numeric_dtype(frame[original].dtype)
+                or original in spec['conversions']
+            ):
+                label = 'Continuous'
+            if label is None:
+                label = 'Categorical'
+        types[safe] = label
+        if label in {'Categorical', 'Binary'}:
+            values[safe] = frame[original].copy()
+        else:
+            values[safe] = _convert_series(
+                frame[original], spec['conversions'].get(original), eda_type
+            )
+
+    target = _convert_series(
+        frame[spec['target_name']],
+        spec['conversions'].get(spec['target_name']),
+        eda.get(spec['target_name'], ''),
+    )
+    converted = pd.DataFrame({spec['target_name']: target, **values}, index=frame.index)
+    numeric_columns = [
+        spec['target_name'],
+        *[column for column, label in types.items()
+          if label in {'Continuous', 'Integer'}],
+    ]
+    converted.loc[:, numeric_columns] = (
+        converted.loc[:, numeric_columns].replace([np.inf, -np.inf], np.nan)
+    )
     if spec['na_sentinels']:
         converted = converted.mask(converted.isin(spec['na_sentinels']))
     for column, (lo, hi) in spec['caps'].items():
-        if column in converted.columns:
+        safe_column = safe_by_original.get(column)
+        if safe_column in converted.columns:
             out = pd.Series(False, index=converted.index)
             if lo is not None:
-                out |= converted[column] < lo
+                out |= converted[safe_column] < lo
             if hi is not None:
-                out |= converted[column] > hi
-            converted.loc[out, column] = np.nan
+                out |= converted[safe_column] > hi
+            converted.loc[out, safe_column] = np.nan
 
     y = converted[spec['target_name']]
-    X = converted[features]
-    X.columns = sanitize_columns(X.columns)
-    types = load_col_types(key) if apply_type_filter else None
+    X = converted[safe_features]
     return finalize(
         X, y, spec['target_name'], types,
-        empty_error=f'{key}: no Continuous features survive the LLM type filter (dataset dropped)',
+        empty_error=f'{key}: no usable model features remain after curation',
         empty_rows_error=f'No rows with a finite target remain for {key}')
 
 
@@ -400,19 +466,18 @@ def card_meta(key: str) -> dict:
     over the whole dataset, so they would carry held-out covariate information into a prior that is
     reused on every fold.
 
-    Smooth rules must be elicited on continuous features ONLY, exactly like UCI (which is
-    continuous-only by provider metadata), so the LLM type schema is required — refuse to elicit
-    smooth rules on the unfiltered columns."""
+    Smooth rules are elicited for Continuous geometry features only. Categorical/integer features
+    still train the model but never receive a rule."""
     ds = KAGGLE_DATASETS[key]
     if load_col_types(key) is None:
         raise ValueError(
             f'{key}: no col_types schema — run `python -m experiments.lib.col_types` '
             'first (the smooth calibration must see continuous features only)')
-    X, _ = load(key)                        # continuous-only (col_types filter active); names only
+    X, _ = load(key)
     return {
         'dataset_key': key, 'label': ds['label'],
         'target': {'name': ds['target_name'], 'description': None, 'units': None},
         'features': [{'name': c, 'gloss': None, 'raw_description': None, 'units': None}
-                     for c in X.columns],
+                     for c in geometry_columns(X)],
         'abstract': '', 'source': 'kaggle_column_names',
     }

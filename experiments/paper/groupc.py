@@ -1,9 +1,10 @@
 """Fail-closed clean runner for the three extrapolation-designed Group-C models.
 
-This runner never reads, splices, or preserves a stored Group-C result. Each model/dataset unit is
-run from the shared outer-fold pipeline and atomically checkpointed only after its fresh LightGBM
-twin matches the canonical fold identity. The public CSV and aggregate files are published only
-when all three models cover the exact same 50 datasets.
+This runner never reads, splices, or preserves a stored Group-C result. The legacy table supplies
+only the canonical dataset keys and public column order. Each model/dataset unit is run through the
+shared outer-fold pipeline and atomically checkpointed; finalization requires the three fresh
+LightGBM twins for a dataset to match one another exactly. Public files are published only when all
+three models cover the exact same 50 datasets.
 
 Long runs resume from ``.groupc_runs/<fingerprint>/``. A checkpoint is reusable only under the
 same committed source, dependency versions, protocol/configuration, expected keys, and finalized
@@ -48,13 +49,20 @@ from experiments.lib.config import (
     RERF_REGENRF_VERSION,
     RERF_RANDOMFOREST_VERSION,
 )
-from experiments.lib.data import CATALOGS, load_raw_numeric, lookup_dataset
+from experiments.lib.data import (
+    CATALOGS,
+    feature_roles,
+    geometry_columns,
+    load_raw_features,
+    lookup_dataset,
+)
 from experiments.lib.evaluation.aggregation import (
     mean_over_datasets,
     real_datasets,
     summary_over_datasets,
 )
 from experiments.lib.specialists.rerf import rerf_reference_versions
+from experiments.lib.preprocessing import CATEGORICAL_MIN_FREQUENCY
 from experiments.method.config import (
     CV_SPLITS,
     K_DEFAULT,
@@ -77,7 +85,6 @@ from experiments.paper.config import (
     GROUPC_MODELS,
     GROUPC_PROVENANCE,
     GROUPC_SUMMARY_CSV,
-    LGBM_CHECK_COLS,
     STORED_ALL,
 )
 from experiments.paper.source_identity import relevant_source_tree
@@ -86,6 +93,7 @@ os.environ.setdefault('UCI_CACHE_DIR', str(REPO_ROOT / 'datasets' / 'uci'))
 
 SCRATCH_ROOT = REPO_ROOT / '.groupc_runs'
 EXPECTED_DATASETS = 50
+SCHEMA = 2
 _NUMERIC_PREFIXES = ('n_', 'RMSE_', 'ratio_')
 _DISTRIBUTIONS = {
     'python': 'Python',
@@ -195,6 +203,17 @@ def dependency_versions() -> dict[str, str]:
 
 def fixed_model_configs() -> dict:
     return {
+        'shared_preprocessing': {
+            'fit_scope': 'retained outer-training rows only',
+            'numeric': 'training-median imputation then StandardScaler',
+            'categorical': (
+                'one-hot; no target encoding; singleton levels pooled on retained training rows; '
+                'unknown validation levels use that infrequent bucket when available; '
+                f'min_frequency={CATEGORICAL_MIN_FREQUENCY}'
+            ),
+            'model_features': 'Continuous + Integer + Categorical + Binary',
+            'geometry_features': 'Continuous only',
+        },
         'engression': {
             'params': ENGRESSION_PARAMS,
             'prediction_sample_size': ENGRESSION_SAMPLE_SIZE,
@@ -236,7 +255,8 @@ def fixed_model_configs() -> dict:
             'support': 'all retained outer-training rows',
             'features': (
                 'derivatives/Taylor directions on fold.feats (canonical k=1); '
-                'all finalized continuous features condition both forests'
+                'every other encoded feature is passed through the author API as '
+                'no_xtra_features and may condition both forests, but cannot be extrapolated'
             ),
             'rank_deficient_blocks': (
                 'Moore-Penrose minimum-norm least-squares argmin; '
@@ -293,7 +313,7 @@ def run_identity(
     keys: list[str],
 ) -> tuple[str, dict]:
     payload = {
-        'schema': 1,
+        'schema': 2,
         'source': source,
         'dependencies': versions,
         'protocol': {
@@ -311,21 +331,36 @@ def run_identity(
 
 
 def dataset_signature(X: pd.DataFrame, y: pd.Series) -> dict[str, object]:
+    roles = feature_roles(X)
     digest = hashlib.sha256()
     digest.update(json.dumps(
-        {'columns': list(X.columns), 'dtypes': [str(x) for x in X.dtypes], 'y_dtype': str(y.dtype)},
+        {
+            'columns': list(X.columns),
+            'dtypes': [str(x) for x in X.dtypes],
+            'roles': [(column, roles[column]) for column in X.columns],
+            'geometry_columns': geometry_columns(X),
+            'y_dtype': str(y.dtype),
+        },
         sort_keys=True,
     ).encode())
     digest.update(pd.util.hash_pandas_object(X, index=True).to_numpy().tobytes())
     digest.update(pd.util.hash_pandas_object(y, index=True).to_numpy().tobytes())
-    return {'n': int(len(X)), 'p': int(X.shape[1]), 'sha256': digest.hexdigest()}
+    return {
+        'n': int(len(X)),
+        'p_raw_model': int(X.shape[1]),
+        'p_geometry': int(len(geometry_columns(X))),
+        'roles': {role: int(list(roles.values()).count(role)) for role in sorted(set(roles.values()))},
+        'feature_roles': [[column, roles[column]] for column in X.columns],
+        'geometry_columns': geometry_columns(X),
+        'sha256': digest.hexdigest(),
+    }
 
 
 def current_dataset_signatures(expected_keys: list[str]) -> dict[str, dict[str, object]]:
     """Reload and hash every finalized input; finalization is never checkpoint-only trust."""
     signatures = {}
     for key in expected_keys:
-        X, y = load_raw_numeric(key)
+        X, y = load_raw_features(key)
         if len(X) < MIN_ROWS:
             raise RuntimeError(f'{key}: only {len(X)} usable rows (< MIN_ROWS={MIN_ROWS})')
         signatures[key] = dataset_signature(X, y)
@@ -339,7 +374,11 @@ def validate_unit(
     dataset_key: str,
     stored_lgbm: pd.Series,
 ) -> pd.DataFrame:
-    """Validate one fresh ``{lgbm, model}`` result; never accept a dropped model row."""
+    """Validate one fresh ``{lgbm, model}`` result; never accept a dropped model row.
+
+    ``stored_lgbm`` supplies only the stable public column order. Its numerical values belong to
+    the superseded continuous-only protocol and are deliberately never compared.
+    """
     if len(rows) != 2:
         raise RuntimeError(f'{dataset_key}/{model}: expected 2 rows, got {len(rows)}')
     if set(rows['model']) != {'lgbm', model}:
@@ -373,13 +412,10 @@ def validate_unit(
     ):
         raise RuntimeError(f'{dataset_key}/{model}: n_overall is not the stratum sum')
 
-    for column in LGBM_CHECK_COLS:
-        fresh = float(indexed.loc['lgbm', column])
-        expected = float(stored_lgbm[column])
-        if not np.isclose(fresh, expected, rtol=1e-9, atol=0, equal_nan=True):
-            raise RuntimeError(
-                f'{dataset_key}/{model}: fresh LGBM {column}={fresh:.17g} '
-                f'!= stored {expected:.17g}; fold identity broken')
+    missing_columns = [column for column in stored_lgbm.index if column not in rows.columns]
+    if missing_columns:
+        raise RuntimeError(
+            f'{dataset_key}/{model}: fresh rows lack public columns {missing_columns}')
     return rows.loc[:, list(stored_lgbm.index)].copy()
 
 
@@ -468,6 +504,52 @@ def validate_fit_diagnostics(model: str, diagnostics: object) -> list[dict]:
     return validated
 
 
+def validate_preprocessing_diagnostics(diagnostics: object) -> list[dict]:
+    """Require complete per-fold mixed-feature preprocessing provenance."""
+    if not isinstance(diagnostics, list) or len(diagnostics) != CV_SPLITS:
+        raise RuntimeError(
+            f'preprocessing: expected {CV_SPLITS} per-fold diagnostic records')
+    observed_folds = set()
+    validated = []
+    for record in diagnostics:
+        if not isinstance(record, dict):
+            raise RuntimeError('preprocessing: a diagnostic record is not an object')
+        fold = record.get('fold')
+        numeric = record.get('numeric_source_columns')
+        categorical = record.get('categorical_source_columns')
+        geometry = record.get('continuous_geometry_columns')
+        fitted_levels = record.get('categorical_fitted_level_counts')
+        unknown_rows = record.get('categorical_unknown_evaluation_rows')
+        encoded = record.get('encoded_model_features')
+        if (
+            type(fold) is not int
+            or type(record.get('retained_train_rows')) is not int
+            or record['retained_train_rows'] <= 0
+            or not all(isinstance(value, list) for value in (numeric, categorical, geometry))
+            or not all(isinstance(value, str) for value in numeric + categorical + geometry)
+            or not set(geometry).issubset(numeric)
+            or set(numeric) & set(categorical)
+            or not isinstance(fitted_levels, dict)
+            or not isinstance(unknown_rows, dict)
+            or set(fitted_levels) != set(categorical)
+            or set(unknown_rows) != set(categorical)
+            or not all(type(value) is int and value >= 1 for value in fitted_levels.values())
+            or not all(type(value) is int and value >= 0 for value in unknown_rows.values())
+            or record.get('categorical_min_frequency') != CATEGORICAL_MIN_FREQUENCY
+            or type(encoded) is not int
+            or encoded <= 0
+        ):
+            raise RuntimeError(
+                f'preprocessing: invalid diagnostics for fold {fold!r}: {record!r}')
+        observed_folds.add(fold)
+        validated.append(record)
+    if observed_folds != set(range(CV_SPLITS)):
+        raise RuntimeError(
+            f'preprocessing: fold set {sorted(observed_folds)} '
+            f'!= {list(range(CV_SPLITS))}')
+    return validated
+
+
 def _write_checkpoint(
     run_dir: Path,
     *,
@@ -477,17 +559,20 @@ def _write_checkpoint(
     rows: pd.DataFrame,
     data: dict[str, object],
     fit_diagnostics: list[dict],
+    preprocessing_diagnostics: list[dict],
     seconds: float,
 ) -> None:
     csv_path, meta_path = _checkpoint_paths(run_dir, model, key)
     _atomic_csv(csv_path, rows)
     record = {
-        'schema': 1,
+        'schema': SCHEMA,
         'fingerprint': fingerprint,
         'dataset_key': key,
         'model': model,
         'data': data,
         'fit_diagnostics': validate_fit_diagnostics(model, fit_diagnostics),
+        'preprocessing_diagnostics': validate_preprocessing_diagnostics(
+            preprocessing_diagnostics),
         'seconds': round(seconds, 3),
         'completed_utc': _utc_now(),
         'rows_sha256': sha256_file(csv_path),
@@ -508,6 +593,8 @@ def _read_checkpoint(
     if not csv_path.exists() or not meta_path.exists():
         raise FileNotFoundError(f'no complete checkpoint for {key}/{model}')
     record = json.loads(meta_path.read_text())
+    if record.get('schema') != SCHEMA:
+        raise RuntimeError(f'{key}/{model}: checkpoint schema mismatch')
     if record.get('fingerprint') != fingerprint:
         raise RuntimeError(f'{key}/{model}: checkpoint fingerprint mismatch')
     if (record.get('dataset_key'), record.get('model')) != (key, model):
@@ -517,6 +604,7 @@ def _read_checkpoint(
     if expected_data is not None and record.get('data') != expected_data:
         raise RuntimeError(f'{key}/{model}: finalized input-data hash changed')
     validate_fit_diagnostics(model, record.get('fit_diagnostics'))
+    validate_preprocessing_diagnostics(record.get('preprocessing_diagnostics'))
     rows = validate_unit(
         pd.read_csv(csv_path),
         model=model,
@@ -533,7 +621,7 @@ def _run_one(
     key: str,
     model: str,
     stored_lgbm: pd.Series,
-) -> tuple[pd.DataFrame, list[dict]]:
+) -> tuple[pd.DataFrame, list[dict], list[dict]]:
     run_diagnostics: dict[str, list[dict]] = {}
     fresh = run_xy(
         X,
@@ -555,7 +643,12 @@ def _run_one(
         stored_lgbm=stored_lgbm,
     )
     fit_diagnostics = run_diagnostics.get(model, [])
-    return rows, validate_fit_diagnostics(model, fit_diagnostics)
+    preprocessing_diagnostics = run_diagnostics.get('preprocessing', [])
+    return (
+        rows,
+        validate_fit_diagnostics(model, fit_diagnostics),
+        validate_preprocessing_diagnostics(preprocessing_diagnostics),
+    )
 
 
 def finalize(
@@ -571,6 +664,7 @@ def finalize(
     final_rows = []
     provenance = []
     data_by_key: dict[str, dict] = {}
+    preprocessing_by_key: dict[str, list[dict]] = {}
     current_data = current_dataset_signatures(expected_keys)
     for key in expected_keys:
         lgbm_rows = []
@@ -587,6 +681,15 @@ def finalize(
             if key in data_by_key and data_by_key[key] != record['data']:
                 raise RuntimeError(f'{key}: model units used different finalized input data')
             data_by_key[key] = record['data']
+            current_preprocessing = validate_preprocessing_diagnostics(
+                record.get('preprocessing_diagnostics'))
+            if (
+                key in preprocessing_by_key
+                and preprocessing_by_key[key] != current_preprocessing
+            ):
+                raise RuntimeError(
+                    f'{key}: model units used different fold preprocessing designs')
+            preprocessing_by_key[key] = current_preprocessing
             # Keep the model column in the retained Series. With the default ``drop=True``,
             # DataFrame(final_rows) has no ``model`` column and finalization fails before it can
             # validate or publish the complete table.
@@ -632,7 +735,7 @@ def finalize(
         for path in (GROUPC_CSV, GROUPC_MEAN_CSV, GROUPC_SUMMARY_CSV, GROUPC_PROVENANCE)
     }
     manifest = {
-        'schema': 1,
+        'schema': SCHEMA,
         'status': 'complete',
         'fingerprint': fingerprint,
         'started_utc': started_utc,
@@ -661,7 +764,7 @@ def mark_in_progress(
 ) -> None:
     """Invalidate any older completion marker before the first unit of this identity runs."""
     marker = {
-        'schema': 1,
+        'schema': SCHEMA,
         'status': 'in_progress',
         'fingerprint': fingerprint,
         'started_utc': started_utc,
@@ -688,7 +791,7 @@ def mark_environment_probe(
     marker is replaced by :func:`mark_in_progress` once the full reproducibility identity exists.
     """
     marker = {
-        'schema': 1,
+        'schema': SCHEMA,
         'status': 'in_progress',
         'phase': 'environment_probe',
         'started_utc': started_utc,
@@ -721,7 +824,7 @@ def main() -> None:
                         help='comma-separated shard; public files finalize only after all models')
     parser.add_argument('--datasets', default=None, help='comma-separated dataset shard')
     parser.add_argument('--stored', type=Path, default=STORED_ALL,
-                        help='canonical table used only for the 50-key set and fresh LGBM check')
+                        help='legacy table used only for the canonical 50-key set and public columns')
     parser.add_argument('--rerun', action='store_true',
                         help='recompute selected units, atomically replacing valid checkpoints')
     parser.add_argument('--finalize-only', action='store_true',
@@ -775,7 +878,7 @@ def main() -> None:
 
     if not args.finalize_only:
         for key in selected_keys:
-            X, y = load_raw_numeric(key)
+            X, y = load_raw_features(key)
             if len(X) < MIN_ROWS:
                 raise RuntimeError(f'{key}: only {len(X)} usable rows (< MIN_ROWS={MIN_ROWS})')
             data = dataset_signature(X, y)
@@ -796,7 +899,7 @@ def main() -> None:
                         pass
                 print(f'  run   {key}/{model}', flush=True)
                 started = time.monotonic()
-                rows, fit_diagnostics = _run_one(
+                rows, fit_diagnostics, preprocessing_diagnostics = _run_one(
                     X,
                     y,
                     key=key,
@@ -811,6 +914,7 @@ def main() -> None:
                     rows=rows,
                     data=data,
                     fit_diagnostics=fit_diagnostics,
+                    preprocessing_diagnostics=preprocessing_diagnostics,
                     seconds=time.monotonic() - started,
                 )
                 print(f'  ok    {key}/{model}', flush=True)
