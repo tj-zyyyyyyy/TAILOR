@@ -1,0 +1,68 @@
+{
+  "dataset_key": "ccpp",
+  "dataset_label": "Combined Cycle Power Plant",
+  "feature_rules": {
+    "AP": {
+      "lower": {
+        "confidence": 1.0,
+        "direction": 1,
+        "rationale": "random control",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 1.0,
+        "direction": 1,
+        "rationale": "random control",
+        "regime": "steady"
+      }
+    },
+    "AT": {
+      "lower": {
+        "confidence": 1.0,
+        "direction": 1,
+        "rationale": "random control",
+        "regime": "turning"
+      },
+      "upper": {
+        "confidence": 1.0,
+        "direction": 1,
+        "rationale": "random control",
+        "regime": "decelerating"
+      }
+    },
+    "RH": {
+      "lower": {
+        "confidence": 1.0,
+        "direction": -1,
+        "rationale": "random control",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 1.0,
+        "direction": -1,
+        "rationale": "random control",
+        "regime": "accelerating"
+      }
+    },
+    "V": {
+      "lower": {
+        "confidence": 1.0,
+        "direction": -1,
+        "rationale": "random control",
+        "regime": "turning"
+      },
+      "upper": {
+        "confidence": 1.0,
+        "direction": -1,
+        "rationale": "random control",
+        "regime": "accelerating"
+      }
+    }
+  },
+  "target": {
+    "lower": 0.0,
+    "rationale": "Electrical power output is physically non-negative (a generator cannot produce negative MW), so zero is a hard lower bound. There is no fixed upper bound from the definition \u2014 rated capacity is a practical engineering limit, not a definitional one.",
+    "support": "lower",
+    "upper": null
+  }
+}

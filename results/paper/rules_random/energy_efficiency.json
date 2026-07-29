@@ -1,0 +1,96 @@
+{
+  "dataset_key": "energy_efficiency",
+  "dataset_label": "Energy Efficiency",
+  "feature_rules": {
+    "X1_relative_compactness": {
+      "lower": {
+        "confidence": 1.0,
+        "direction": -1,
+        "rationale": "random control",
+        "regime": "accelerating"
+      },
+      "upper": {
+        "confidence": 1.0,
+        "direction": 1,
+        "rationale": "random control",
+        "regime": "accelerating"
+      }
+    },
+    "X2_surface_area": {
+      "lower": {
+        "confidence": 1.0,
+        "direction": 1,
+        "rationale": "random control",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 1.0,
+        "direction": -1,
+        "rationale": "random control",
+        "regime": "turning"
+      }
+    },
+    "X3_wall_area": {
+      "lower": {
+        "confidence": 1.0,
+        "direction": 1,
+        "rationale": "random control",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 1.0,
+        "direction": 1,
+        "rationale": "random control",
+        "regime": "decelerating"
+      }
+    },
+    "X4_roof_area": {
+      "lower": {
+        "confidence": 1.0,
+        "direction": 1,
+        "rationale": "random control",
+        "regime": "turning"
+      },
+      "upper": {
+        "confidence": 1.0,
+        "direction": -1,
+        "rationale": "random control",
+        "regime": "steady"
+      }
+    },
+    "X5_overall_height": {
+      "lower": {
+        "confidence": 1.0,
+        "direction": 1,
+        "rationale": "random control",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 1.0,
+        "direction": 1,
+        "rationale": "random control",
+        "regime": "accelerating"
+      }
+    },
+    "X7_glazing_area": {
+      "lower": {
+        "confidence": 1.0,
+        "direction": -1,
+        "rationale": "random control",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 1.0,
+        "direction": 1,
+        "rationale": "random control",
+        "regime": "decelerating"
+      }
+    }
+  },
+  "target": {
+    "lower": 0.0,
+    "rationale": "Heating load is a physical energy quantity measured in kWh or similar units; it cannot be negative (zero means no heating needed), but has no fixed upper bound.",
+    "support": "lower",
+    "upper": null
+  }
+}

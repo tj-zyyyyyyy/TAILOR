@@ -1,0 +1,180 @@
+{
+  "dataset_key": "air_quality_it",
+  "dataset_label": "Air Quality (Italian City)",
+  "feature_rules": {
+    "AH": {
+      "lower": {
+        "confidence": 1.0,
+        "direction": -1,
+        "rationale": "random control",
+        "regime": "turning"
+      },
+      "upper": {
+        "confidence": 1.0,
+        "direction": -1,
+        "rationale": "random control",
+        "regime": "turning"
+      }
+    },
+    "C6H6(GT)": {
+      "lower": {
+        "confidence": 1.0,
+        "direction": 1,
+        "rationale": "random control",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 1.0,
+        "direction": -1,
+        "rationale": "random control",
+        "regime": "steady"
+      }
+    },
+    "NMHC(GT)": {
+      "lower": {
+        "confidence": 1.0,
+        "direction": 1,
+        "rationale": "random control",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 1.0,
+        "direction": -1,
+        "rationale": "random control",
+        "regime": "decelerating"
+      }
+    },
+    "NO2(GT)": {
+      "lower": {
+        "confidence": 1.0,
+        "direction": 1,
+        "rationale": "random control",
+        "regime": "turning"
+      },
+      "upper": {
+        "confidence": 1.0,
+        "direction": 1,
+        "rationale": "random control",
+        "regime": "turning"
+      }
+    },
+    "NOx(GT)": {
+      "lower": {
+        "confidence": 1.0,
+        "direction": 1,
+        "rationale": "random control",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 1.0,
+        "direction": -1,
+        "rationale": "random control",
+        "regime": "turning"
+      }
+    },
+    "PT08.S1(CO)": {
+      "lower": {
+        "confidence": 1.0,
+        "direction": 1,
+        "rationale": "random control",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 1.0,
+        "direction": -1,
+        "rationale": "random control",
+        "regime": "steady"
+      }
+    },
+    "PT08.S2(NMHC)": {
+      "lower": {
+        "confidence": 1.0,
+        "direction": 1,
+        "rationale": "random control",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 1.0,
+        "direction": -1,
+        "rationale": "random control",
+        "regime": "accelerating"
+      }
+    },
+    "PT08.S3(NOx)": {
+      "lower": {
+        "confidence": 1.0,
+        "direction": -1,
+        "rationale": "random control",
+        "regime": "turning"
+      },
+      "upper": {
+        "confidence": 1.0,
+        "direction": -1,
+        "rationale": "random control",
+        "regime": "accelerating"
+      }
+    },
+    "PT08.S4(NO2)": {
+      "lower": {
+        "confidence": 1.0,
+        "direction": -1,
+        "rationale": "random control",
+        "regime": "turning"
+      },
+      "upper": {
+        "confidence": 1.0,
+        "direction": -1,
+        "rationale": "random control",
+        "regime": "steady"
+      }
+    },
+    "PT08.S5(O3)": {
+      "lower": {
+        "confidence": 1.0,
+        "direction": -1,
+        "rationale": "random control",
+        "regime": "accelerating"
+      },
+      "upper": {
+        "confidence": 1.0,
+        "direction": 1,
+        "rationale": "random control",
+        "regime": "decelerating"
+      }
+    },
+    "RH": {
+      "lower": {
+        "confidence": 1.0,
+        "direction": -1,
+        "rationale": "random control",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 1.0,
+        "direction": -1,
+        "rationale": "random control",
+        "regime": "steady"
+      }
+    },
+    "T": {
+      "lower": {
+        "confidence": 1.0,
+        "direction": -1,
+        "rationale": "random control",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 1.0,
+        "direction": -1,
+        "rationale": "random control",
+        "regime": "accelerating"
+      }
+    }
+  },
+  "target": {
+    "lower": 0.0,
+    "rationale": "CO concentration is a physically non-negative quantity (cannot be below zero); no fixed upper bound applies operationally.",
+    "support": "lower",
+    "upper": null
+  }
+}

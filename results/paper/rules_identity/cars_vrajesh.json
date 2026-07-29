@@ -1,0 +1,40 @@
+{
+  "dataset_key": "cars_vrajesh",
+  "dataset_label": "Used Car Sale Prices (India)",
+  "feature_rules": {
+    "kms_run": {
+      "lower": {
+        "confidence": 0.78,
+        "direction": 1,
+        "rationale": "As kms_run decreases below its lowest observed value, sale_price rises. Lower odometer readings indicate less wear and higher residual value. As kms_run approaches zero the car is nearly new, so price rises, but the gain decelerates as it approaches the near-new ceiling.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.8,
+        "direction": -1,
+        "rationale": "Higher mileage depreciates used car value; beyond the observed range (very high km vehicles), prices approach a floor and the rate of decline slows as the car nears scrap value.",
+        "regime": "decelerating"
+      }
+    },
+    "times_viewed": {
+      "lower": {
+        "confidence": 0.5,
+        "direction": 0,
+        "rationale": "As times_viewed decreases below its lowest observed value, sale_price has no clear direction. Very few views could mean a newly listed car (possibly high quality, priced high) or an unattractive listing (priced low). The direction is ambiguous below the observed minimum.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.45,
+        "direction": 1,
+        "rationale": "More views may correlate with higher-priced or more desirable cars, but the relationship is noisy and likely saturates at very high view counts; confidence is low due to potential confounding (popular but unsold cars).",
+        "regime": "decelerating"
+      }
+    }
+  },
+  "target": {
+    "lower": null,
+    "rationale": "identity-transform ablation",
+    "support": "real",
+    "upper": null
+  }
+}

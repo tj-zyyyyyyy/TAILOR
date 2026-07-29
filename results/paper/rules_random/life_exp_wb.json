@@ -1,0 +1,152 @@
+{
+  "dataset_key": "life_exp_wb",
+  "dataset_label": "Life Expectancy and Socio-Economic (World Bank)",
+  "feature_rules": {
+    "CO2": {
+      "lower": {
+        "confidence": 1.0,
+        "direction": 1,
+        "rationale": "random control",
+        "regime": "accelerating"
+      },
+      "upper": {
+        "confidence": 1.0,
+        "direction": -1,
+        "rationale": "random control",
+        "regime": "turning"
+      }
+    },
+    "Communicable": {
+      "lower": {
+        "confidence": 1.0,
+        "direction": 1,
+        "rationale": "random control",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 1.0,
+        "direction": -1,
+        "rationale": "random control",
+        "regime": "turning"
+      }
+    },
+    "Corruption": {
+      "lower": {
+        "confidence": 1.0,
+        "direction": -1,
+        "rationale": "random control",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 1.0,
+        "direction": -1,
+        "rationale": "random control",
+        "regime": "accelerating"
+      }
+    },
+    "Education Expenditure %": {
+      "lower": {
+        "confidence": 1.0,
+        "direction": 1,
+        "rationale": "random control",
+        "regime": "accelerating"
+      },
+      "upper": {
+        "confidence": 1.0,
+        "direction": 1,
+        "rationale": "random control",
+        "regime": "accelerating"
+      }
+    },
+    "Health Expenditure %": {
+      "lower": {
+        "confidence": 1.0,
+        "direction": -1,
+        "rationale": "random control",
+        "regime": "accelerating"
+      },
+      "upper": {
+        "confidence": 1.0,
+        "direction": -1,
+        "rationale": "random control",
+        "regime": "accelerating"
+      }
+    },
+    "Injuries": {
+      "lower": {
+        "confidence": 1.0,
+        "direction": -1,
+        "rationale": "random control",
+        "regime": "accelerating"
+      },
+      "upper": {
+        "confidence": 1.0,
+        "direction": 1,
+        "rationale": "random control",
+        "regime": "decelerating"
+      }
+    },
+    "NonCommunicable": {
+      "lower": {
+        "confidence": 1.0,
+        "direction": 1,
+        "rationale": "random control",
+        "regime": "accelerating"
+      },
+      "upper": {
+        "confidence": 1.0,
+        "direction": -1,
+        "rationale": "random control",
+        "regime": "turning"
+      }
+    },
+    "Prevelance of Undernourishment": {
+      "lower": {
+        "confidence": 1.0,
+        "direction": -1,
+        "rationale": "random control",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 1.0,
+        "direction": 1,
+        "rationale": "random control",
+        "regime": "turning"
+      }
+    },
+    "Sanitation": {
+      "lower": {
+        "confidence": 1.0,
+        "direction": 1,
+        "rationale": "random control",
+        "regime": "accelerating"
+      },
+      "upper": {
+        "confidence": 1.0,
+        "direction": -1,
+        "rationale": "random control",
+        "regime": "steady"
+      }
+    },
+    "Unemployment": {
+      "lower": {
+        "confidence": 1.0,
+        "direction": -1,
+        "rationale": "random control",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 1.0,
+        "direction": -1,
+        "rationale": "random control",
+        "regime": "steady"
+      }
+    }
+  },
+  "target": {
+    "lower": 0.0,
+    "rationale": "Life expectancy in years is bounded below by 0 (cannot be negative) and above by approximately 100 as an operative biological ceiling that human populations approach but rarely exceed on national averages.",
+    "support": "interval",
+    "upper": 100.0
+  }
+}

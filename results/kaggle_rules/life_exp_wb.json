@@ -1,0 +1,152 @@
+{
+  "dataset_key": "life_exp_wb",
+  "dataset_label": "Life Expectancy and Socio-Economic (World Bank)",
+  "feature_rules": {
+    "CO2": {
+      "lower": {
+        "confidence": 0.5,
+        "direction": 0,
+        "rationale": "As CO2 decreases below its lowest observed value, Life Expectancy World Bank has no clear direction. Very low CO2 emissions per capita can reflect either extreme poverty (low life expectancy) or clean energy use (high life expectancy); the sign is ambiguous at the low end.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.25,
+        "direction": 0,
+        "rationale": "CO2 emissions are a proxy for industrialization and economic activity, which correlate positively with life expectancy at lower levels, but at very high emissions (large populous countries) the relationship is confounded by country size and development heterogeneity. Abstaining due to high confounding.",
+        "regime": "steady"
+      }
+    },
+    "Communicable": {
+      "lower": {
+        "confidence": 0.8,
+        "direction": 1,
+        "rationale": "As Communicable decreases below its lowest observed value, Life Expectancy World Bank rises. Lower communicable disease burden means fewer premature deaths; at very low levels other causes dominate and further reductions yield diminishing life expectancy gains.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.6,
+        "direction": -1,
+        "rationale": "Higher communicable disease burden reduces life expectancy, but this count is also population-size driven. The negative direction is expected but the magnitude of effect per unit decelerates at very large counts due to population scaling.",
+        "regime": "decelerating"
+      }
+    },
+    "Corruption": {
+      "lower": {
+        "confidence": 0.72,
+        "direction": 1,
+        "rationale": "As Corruption decreases below its lowest observed value, Life Expectancy World Bank rises. Lower corruption means public health funds are used effectively, institutions function well, and services reach citizens, improving life expectancy; gains taper near zero corruption.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.6,
+        "direction": -1,
+        "rationale": "Higher corruption scores (indicating more corruption) are associated with weaker institutions, poorer public health infrastructure, and lower life expectancy. The relationship is expected to be roughly steady across the scale.",
+        "regime": "steady"
+      }
+    },
+    "Education Expenditure %": {
+      "lower": {
+        "confidence": 0.65,
+        "direction": -1,
+        "rationale": "As Education Expenditure % decreases below its lowest observed value, Life Expectancy World Bank falls. Very low education investment correlates with poor health literacy, lower income, and worse health behaviours, all reducing life expectancy.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.65,
+        "direction": 1,
+        "rationale": "Greater education investment correlates with better health literacy and outcomes, improving life expectancy, but with diminishing returns beyond a certain threshold.",
+        "regime": "decelerating"
+      }
+    },
+    "Health Expenditure %": {
+      "lower": {
+        "confidence": 0.78,
+        "direction": -1,
+        "rationale": "As Health Expenditure % decreases below its lowest observed value, Life Expectancy World Bank falls. Extremely low health spending leaves populations without basic care, vaccines, and disease management, causing sharp drops in life expectancy.",
+        "regime": "accelerating"
+      },
+      "upper": {
+        "confidence": 0.72,
+        "direction": 1,
+        "rationale": "Higher health spending as a share of GDP generally improves life expectancy, but with diminishing returns at high levels; very high percentages may also reflect sick populations spending more reactively rather than preventively.",
+        "regime": "decelerating"
+      }
+    },
+    "Injuries": {
+      "lower": {
+        "confidence": 0.72,
+        "direction": 1,
+        "rationale": "As Injuries decreases below its lowest observed value, Life Expectancy World Bank rises. Fewer injury-related deaths or disability directly raises life expectancy; at very low injury rates other causes dominate and marginal gains shrink.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.25,
+        "direction": 0,
+        "rationale": "Injury counts are heavily driven by population size, making the relationship with life expectancy highly confounded. Abstaining due to population-size confounding dominating any direct health signal.",
+        "regime": "steady"
+      }
+    },
+    "NonCommunicable": {
+      "lower": {
+        "confidence": 0.5,
+        "direction": 0,
+        "rationale": "As NonCommunicable decreases below its lowest observed value, Life Expectancy World Bank has no clear direction. Very low non-communicable disease burden could reflect a young population with high communicable disease mortality (low life expectancy) or genuinely healthy populations; the direction is ambiguous.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.25,
+        "direction": 0,
+        "rationale": "Non-communicable disease counts are strongly population-size dependent and can be associated with both aging (higher life expectancy) and poor lifestyle outcomes (lower life expectancy). Direction is ambiguous; abstaining.",
+        "regime": "steady"
+      }
+    },
+    "Prevelance of Undernourishment": {
+      "lower": {
+        "confidence": 0.75,
+        "direction": 1,
+        "rationale": "As Prevelance of Undernourishment decreases below its lowest observed value, Life Expectancy World Bank rises. Lower undernourishment means better nutrition and health outcomes, raising life expectancy; but at very low levels the marginal gain diminishes as other factors dominate.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.82,
+        "direction": -1,
+        "rationale": "Higher undernourishment strongly reduces life expectancy through malnutrition and disease vulnerability. The effect likely decelerates at extreme values as other compounding mortality factors dominate.",
+        "regime": "decelerating"
+      }
+    },
+    "Sanitation": {
+      "lower": {
+        "confidence": 0.85,
+        "direction": -1,
+        "rationale": "As Sanitation decreases below its lowest observed value, Life Expectancy World Bank falls. Extremely poor sanitation drives infectious disease, child mortality, and waterborne illness, causing sharp declines in life expectancy.",
+        "regime": "accelerating"
+      },
+      "upper": {
+        "confidence": 0.85,
+        "direction": 1,
+        "rationale": "Better sanitation access strongly reduces infectious disease burden and improves life expectancy. The feature is bounded at 100%, so beyond the observed range the effect must decelerate and plateau as it approaches full coverage.",
+        "regime": "decelerating"
+      }
+    },
+    "Unemployment": {
+      "lower": {
+        "confidence": 0.65,
+        "direction": 1,
+        "rationale": "As Unemployment decreases below its lowest observed value, Life Expectancy World Bank rises. Near-zero unemployment implies broad economic participation and income security, supporting better health; marginal gains diminish as full employment is approached.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.65,
+        "direction": -1,
+        "rationale": "Higher unemployment is associated with poverty, stress, and reduced healthcare access, lowering life expectancy. The effect likely decelerates at extreme unemployment as the most vulnerable populations are already captured.",
+        "regime": "decelerating"
+      }
+    }
+  },
+  "target": {
+    "lower": 0.0,
+    "rationale": "Life expectancy in years is bounded below by 0 (cannot be negative) and above by approximately 100 as an operative biological ceiling that human populations approach but rarely exceed on national averages.",
+    "support": "interval",
+    "upper": 100.0
+  }
+}

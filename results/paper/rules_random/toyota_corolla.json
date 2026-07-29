@@ -1,0 +1,82 @@
+{
+  "dataset_key": "toyota_corolla",
+  "dataset_label": "Used Toyota Corolla Prices",
+  "feature_rules": {
+    "CC": {
+      "lower": {
+        "confidence": 1.0,
+        "direction": 1,
+        "rationale": "random control",
+        "regime": "turning"
+      },
+      "upper": {
+        "confidence": 1.0,
+        "direction": 1,
+        "rationale": "random control",
+        "regime": "turning"
+      }
+    },
+    "HP": {
+      "lower": {
+        "confidence": 1.0,
+        "direction": -1,
+        "rationale": "random control",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 1.0,
+        "direction": -1,
+        "rationale": "random control",
+        "regime": "accelerating"
+      }
+    },
+    "KM": {
+      "lower": {
+        "confidence": 1.0,
+        "direction": 1,
+        "rationale": "random control",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 1.0,
+        "direction": 1,
+        "rationale": "random control",
+        "regime": "steady"
+      }
+    },
+    "Quarterly_Tax": {
+      "lower": {
+        "confidence": 1.0,
+        "direction": -1,
+        "rationale": "random control",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 1.0,
+        "direction": 1,
+        "rationale": "random control",
+        "regime": "decelerating"
+      }
+    },
+    "Weight": {
+      "lower": {
+        "confidence": 1.0,
+        "direction": -1,
+        "rationale": "random control",
+        "regime": "accelerating"
+      },
+      "upper": {
+        "confidence": 1.0,
+        "direction": 1,
+        "rationale": "random control",
+        "regime": "decelerating"
+      }
+    }
+  },
+  "target": {
+    "lower": 0.0,
+    "rationale": "A used car price is a non-negative monetary amount by definition; it can approach zero (scrap value) but has no fixed upper bound.",
+    "support": "lower",
+    "upper": null
+  }
+}

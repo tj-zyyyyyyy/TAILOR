@@ -1,0 +1,82 @@
+{
+  "dataset_key": "toyota_corolla",
+  "dataset_label": "Used Toyota Corolla Prices",
+  "feature_rules": {
+    "CC": {
+      "lower": {
+        "confidence": 0.4,
+        "direction": 0,
+        "rationale": "As CC decreases below its lowest observed value, Price has no clear direction. Very small engine displacement is outside the normal Corolla range; the price effect is ambiguous as tiny engines may be novelty or economy variants.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.5,
+        "direction": 1,
+        "rationale": "Larger engine displacement is associated with higher price up to a point, but this model line offers only a narrow band of engine sizes and outlying displacement entries are likely recording errors, so extrapolation is uncertain and the effect likely plateaus.",
+        "regime": "decelerating"
+      }
+    },
+    "HP": {
+      "lower": {
+        "confidence": 0.4,
+        "direction": 0,
+        "rationale": "As HP decreases below its lowest observed value, Price has no clear direction. Extremely low horsepower is outside the practical Corolla range; the relationship between very low HP and price is ambiguous and non-monotone.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.7,
+        "direction": 1,
+        "rationale": "More horsepower generally commands a premium, but the Corolla range tops out at modest HP; beyond observed max the premium likely levels off as buyers reach willingness-to-pay ceiling for this model.",
+        "regime": "decelerating"
+      }
+    },
+    "KM": {
+      "lower": {
+        "confidence": 0.85,
+        "direction": 1,
+        "rationale": "As KM decreases below its lowest observed value, Price rises. Lower mileage means less wear, so price increases as KM falls toward zero; gains decelerate as the car approaches brand-new condition.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.9,
+        "direction": -1,
+        "rationale": "Higher mileage depresses price; the marginal depreciation per additional km shrinks at very high mileage as the car approaches scrap/floor value.",
+        "regime": "decelerating"
+      }
+    },
+    "Quarterly_Tax": {
+      "lower": {
+        "confidence": 0.35,
+        "direction": 0,
+        "rationale": "As Quarterly_Tax decreases below its lowest observed value, Price has no clear direction. Very low tax could reflect small engines (cheaper cars) or tax exemptions; the direction is ambiguous without knowing the mechanism.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.65,
+        "direction": 1,
+        "rationale": "Higher quarterly tax correlates with larger/more powerful engines which tend to be pricier; beyond the observed range the price premium likely decelerates as tax becomes a deterrent.",
+        "regime": "decelerating"
+      }
+    },
+    "Weight": {
+      "lower": {
+        "confidence": 0.35,
+        "direction": 0,
+        "rationale": "As Weight decreases below its lowest observed value, Price has no clear direction. Very light Corollas are outside the normal range; lighter weight could mean stripped-down or older models, making the price direction ambiguous.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.6,
+        "direction": 1,
+        "rationale": "Heavier Corollas tend to be better-equipped trims commanding higher prices; beyond the observed max the relationship likely flattens as weight gains reflect diminishing trim differences.",
+        "regime": "decelerating"
+      }
+    }
+  },
+  "target": {
+    "lower": null,
+    "rationale": "identity-transform ablation",
+    "support": "real",
+    "upper": null
+  }
+}

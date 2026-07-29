@@ -1,0 +1,26 @@
+{
+  "dataset_key": "cars_msrp",
+  "dataset_label": "Used Car MSRP (Extended)",
+  "feature_rules": {
+    "miles_per_gallon": {
+      "lower": {
+        "confidence": 1.0,
+        "direction": -1,
+        "rationale": "random control",
+        "regime": "accelerating"
+      },
+      "upper": {
+        "confidence": 1.0,
+        "direction": 1,
+        "rationale": "random control",
+        "regime": "decelerating"
+      }
+    }
+  },
+  "target": {
+    "lower": 0.0,
+    "rationale": "MSRP is a price and is physically non-negative by definition; there is no fixed upper bound.",
+    "support": "lower",
+    "upper": null
+  }
+}

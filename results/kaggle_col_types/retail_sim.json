@@ -1,0 +1,24 @@
+{
+  "dataset_key": "retail_sim",
+  "dataset_label": "Retail Store Product Sales (Simulated)",
+  "types": {
+    "price": "Continuous",
+    "discount": "Continuous",
+    "promotion_intensity": "Continuous",
+    "footfall": "Continuous",
+    "ad_spend": "Continuous",
+    "competitor_price": "Continuous",
+    "stock_level": "Integer",
+    "weather_index": "Continuous",
+    "customer_sentiment": "Continuous"
+  },
+  "meta": {
+    "model": "global.anthropic.claude-sonnet-4-6",
+    "provider": "aws_bedrock",
+    "prompt_version": "v3-types",
+    "elicited_utc": "2026-07-26T09:26:50+00:00",
+    "saw_target_values": false,
+    "n_continuous": 8,
+    "n_columns": 9
+  }
+}

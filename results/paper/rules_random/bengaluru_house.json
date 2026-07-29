@@ -1,0 +1,26 @@
+{
+  "dataset_key": "bengaluru_house",
+  "dataset_label": "Bengaluru House Prices",
+  "feature_rules": {
+    "total_sqft": {
+      "lower": {
+        "confidence": 1.0,
+        "direction": 1,
+        "rationale": "random control",
+        "regime": "turning"
+      },
+      "upper": {
+        "confidence": 1.0,
+        "direction": 1,
+        "rationale": "random control",
+        "regime": "turning"
+      }
+    }
+  },
+  "target": {
+    "lower": 0.0,
+    "rationale": "House price is a non-negative monetary amount by definition; zero is the operative lower bound (a property cannot have negative price), but there is no fixed upper ceiling.",
+    "support": "lower",
+    "upper": null
+  }
+}

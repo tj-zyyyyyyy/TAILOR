@@ -1,0 +1,19 @@
+
+dataset_name,bengaluru_house_prices
+row_count * column_count,13320 * 9
+
+column_name,inferred_type,missing_values,mean,median,standard_deviation,min,q1,q3,max,range,iqr
+area_type,categorical,0,,,,,,,,,
+availability,categorical,0,,,,,,,,,
+location,text,1,,,,,,,,,
+size,categorical,16,,,,,,,,,
+society,text,5502,,,,,,,,,
+total_sqft,text,0,1554.94202937,1275,1238.45877295,1,1100,1670,52272,52271,570
+bath,numeric,73,2.69260964747,2,1.34145807812,1,2,3,40,39,1
+balcony,numeric,609,1.58437573755,2,0.81726342992,0,1,2,3,3,1
+price,numeric,0,112.565626502,72,148.97167377,8,50,120,3600,3592,70
+
+
+
+
+

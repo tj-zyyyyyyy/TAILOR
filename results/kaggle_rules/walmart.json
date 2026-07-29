@@ -1,0 +1,68 @@
+{
+  "dataset_key": "walmart",
+  "dataset_label": "Walmart Weekly Sales",
+  "feature_rules": {
+    "CPI": {
+      "lower": {
+        "confidence": 0.55,
+        "direction": -1,
+        "rationale": "As CPI decreases below its lowest observed value, Weekly_Sales falls. Very low CPI implies deflationary conditions or very low price levels; nominal sales revenue would be lower even if unit volumes are similar.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.5,
+        "direction": -1,
+        "rationale": "Higher CPI erodes real purchasing power and pushes weekly sales down; beyond the observed range the decline decelerates as shoppers trade down to Walmart's value positioning, partially cushioning sales.",
+        "regime": "decelerating"
+      }
+    },
+    "Fuel_Price": {
+      "lower": {
+        "confidence": 0.6,
+        "direction": 1,
+        "rationale": "As Fuel_Price decreases below its lowest observed value, Weekly_Sales rises. Very low fuel prices leave consumers with more disposable income and lower transportation costs, likely boosting retail spending, though the effect saturates.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.55,
+        "direction": -1,
+        "rationale": "Higher fuel prices reduce consumer disposable income and willingness to travel to stores, exerting downward pressure on sales; the effect likely decelerates as consumers adapt or shift to online/local alternatives.",
+        "regime": "decelerating"
+      }
+    },
+    "Temperature": {
+      "lower": {
+        "confidence": 0.4,
+        "direction": 0,
+        "rationale": "As Temperature decreases below its lowest observed value, Weekly_Sales has no clear direction. Extreme cold could boost some categories (winter goods) but suppress foot traffic; the net effect on total weekly sales is ambiguous and likely non-monotone.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.35,
+        "direction": -1,
+        "rationale": "Very high temperatures beyond the observed max suppress foot traffic and in-store shopping; beyond the observed range this drag on sales intensifies as extreme heat increasingly keeps shoppers home.",
+        "regime": "accelerating"
+      }
+    },
+    "Unemployment": {
+      "lower": {
+        "confidence": 0.65,
+        "direction": 1,
+        "rationale": "As Unemployment decreases below its lowest observed value, Weekly_Sales rises. Very low unemployment means more people are employed with income to spend, supporting higher retail sales, though gains decelerate as the labor market tightens further.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.6,
+        "direction": 1,
+        "rationale": "Higher unemployment drives cost-conscious households to trade down to Walmart, so weekly sales rise with unemployment beyond the observed range at a roughly constant rate.",
+        "regime": "steady"
+      }
+    }
+  },
+  "target": {
+    "lower": 0.0,
+    "rationale": "Weekly sales is a revenue/count quantity that cannot be negative by definition; there is no fixed upper bound on retail sales.",
+    "support": "lower",
+    "upper": null
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "dataset_key": "bengaluru_house",
+  "dataset_label": "Bengaluru House Prices",
+  "feature_rules": {
+    "total_sqft": {
+      "lower": {
+        "confidence": 0.85,
+        "direction": -1,
+        "rationale": "As total_sqft decreases below its lowest observed value, price falls. Smaller area means less usable space and lower market value. As area shrinks toward zero the price also approaches zero, so the decline decelerates and levels off near the lower bound of price.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.72,
+        "direction": 1,
+        "rationale": "Larger homes command higher prices, but price per sqft tends to compress at very large sizes (luxury ceiling, thinner market), so gains decelerate beyond the observed range.",
+        "regime": "decelerating"
+      }
+    }
+  },
+  "target": {
+    "lower": 0.0,
+    "rationale": "House price is a non-negative monetary amount by definition; zero is the operative lower bound (a property cannot have negative price), but there is no fixed upper ceiling.",
+    "support": "lower",
+    "upper": null
+  }
+}

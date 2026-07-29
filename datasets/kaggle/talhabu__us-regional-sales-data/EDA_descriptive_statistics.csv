@@ -1,0 +1,26 @@
+
+dataset_name,US_Regional_Sales_Data
+row_count * column_count,7991 * 16
+
+column_name,inferred_type,missing_values,mean,median,standard_deviation,min,q1,q3,max,range,iqr
+OrderNumber,text,0,,,,,,,,,
+Sales Channel,categorical,0,,,,,,,,,
+WarehouseCode,categorical,0,,,,,,,,,
+ProcuredDate,categorical,0,,,,,,,,,
+OrderDate,text,0,,,,,,,,,
+ShipDate,text,0,,,,,,,,,
+DeliveryDate,text,0,,,,,,,,,
+CurrencyCode,categorical,0,,,,,,,,,
+_SalesTeamID,numeric,0,14.3843073458,14,7.98608608652,1,8,21,28,27,13
+_CustomerID,numeric,0,25.4570141409,25,14.4148832503,1,13,38,50,49,25
+_StoreID,numeric,0,183.850081342,183,105.903946371,1,91,276,367,366,185
+_ProductID,numeric,0,23.7717432111,24,13.5265448923,1,12,36,47,46,24
+Order Quantity,numeric,0,4.52534100863,5,2.31263110634,1,3,7,8,7,4
+Discount Applied,numeric,0,0.114394318608,0.075,0.0855702497794,0.05,0.05,0.15,0.4,0.35,0.1
+Unit Cost,numeric,0,1431.91151295,1080.58,1112.41306326,68.68,606.12,2040.25,5498.56,5429.88,1434.13
+Unit Price,numeric,0,2284.53650357,1849.2,1673.09636352,167.5,1031.8,3611.3,6566,6398.5,2579.5
+
+
+
+
+

@@ -1,0 +1,320 @@
+{
+  "dataset_key": "family_income",
+  "dataset_label": "Family Income and Expenditure",
+  "feature_rules": {
+    "Alcoholic Beverages Expenditure": {
+      "lower": {
+        "confidence": 0.5,
+        "direction": 0,
+        "rationale": "As Alcoholic Beverages Expenditure decreases below its lowest observed value, Total Household Income has no clear direction. Alcohol consumption is not monotonically related to income; low spending could reflect abstinence at any income level.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.45,
+        "direction": 1,
+        "rationale": "Alcohol spending has a weak and noisy relationship with income; modest positive association but uncertain shape in the tail.",
+        "regime": "steady"
+      }
+    },
+    "Bread and Cereals Expenditure": {
+      "lower": {
+        "confidence": 0.65,
+        "direction": -1,
+        "rationale": "As Bread and Cereals Expenditure decreases below its lowest observed value, Total Household Income falls. Very low staple spending indicates very low income; the relationship weakens near zero as households cannot cut further.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.65,
+        "direction": 1,
+        "rationale": "Staple food spending rises with income at low levels but plateaus as richer households shift to other foods; positive but weakening relationship in the tail.",
+        "regime": "decelerating"
+      }
+    },
+    "Clothing_ Footwear and Other Wear Expenditure": {
+      "lower": {
+        "confidence": 0.7,
+        "direction": -1,
+        "rationale": "As Clothing_ Footwear and Other Wear Expenditure decreases below its lowest observed value, Total Household Income falls. Clothing is a normal good; very low clothing spending signals low income.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.65,
+        "direction": 1,
+        "rationale": "Clothing is a semi-luxury; higher-income households spend disproportionately more, suggesting an accelerating relationship in the tail.",
+        "regime": "accelerating"
+      }
+    },
+    "Communication Expenditure": {
+      "lower": {
+        "confidence": 0.7,
+        "direction": -1,
+        "rationale": "As Communication Expenditure decreases below its lowest observed value, Total Household Income falls. Very low communication spending signals low income and limited access to services.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.65,
+        "direction": 1,
+        "rationale": "Communication spending rises with income but is bounded by practical usage; relationship flattens in the upper tail.",
+        "regime": "decelerating"
+      }
+    },
+    "Crop Farming and Gardening expenses": {
+      "lower": {
+        "confidence": 0.5,
+        "direction": 0,
+        "rationale": "As Crop Farming and Gardening expenses decreases below its lowest observed value, Total Household Income has no clear direction. Low farming expenses could mean non-farming households at any income level, so the direction is unclear.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.5,
+        "direction": 1,
+        "rationale": "Farming expenses are tied to agricultural income; positive relationship but highly variable and likely decelerating as non-farm income dominates at high levels.",
+        "regime": "decelerating"
+      }
+    },
+    "Education Expenditure": {
+      "lower": {
+        "confidence": 0.68,
+        "direction": -1,
+        "rationale": "As Education Expenditure decreases below its lowest observed value, Total Household Income falls. Very low education spending can signal low income, though public education is free.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.7,
+        "direction": 1,
+        "rationale": "Education is a luxury investment good; higher-income households spend disproportionately more, suggesting an accelerating relationship.",
+        "regime": "accelerating"
+      }
+    },
+    "Fruit Expenditure": {
+      "lower": {
+        "confidence": 0.68,
+        "direction": -1,
+        "rationale": "As Fruit Expenditure decreases below its lowest observed value, Total Household Income falls. Fruit is a normal good; very low fruit spending signals low income.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.7,
+        "direction": 1,
+        "rationale": "Fruit is a normal good; spending increases with income but decelerates at high levels due to satiation.",
+        "regime": "decelerating"
+      }
+    },
+    "House Floor Area": {
+      "lower": {
+        "confidence": 0.72,
+        "direction": -1,
+        "rationale": "As House Floor Area decreases below its lowest observed value, Total Household Income falls. Smaller homes signal lower income; at very small sizes the relationship decelerates as a floor is approached.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.7,
+        "direction": 1,
+        "rationale": "Larger homes indicate higher wealth and income; positive relationship but decelerating as floor area becomes a less precise income signal at very large sizes.",
+        "regime": "decelerating"
+      }
+    },
+    "Housing and water Expenditure": {
+      "lower": {
+        "confidence": 0.75,
+        "direction": -1,
+        "rationale": "As Housing and water Expenditure decreases below its lowest observed value, Total Household Income falls. Housing costs are a major budget item; very low housing spending signals low income.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.75,
+        "direction": 1,
+        "rationale": "Housing is a major expenditure that scales strongly with income; wealthier households spend substantially more, suggesting an accelerating tail.",
+        "regime": "accelerating"
+      }
+    },
+    "Imputed House Rental Value": {
+      "lower": {
+        "confidence": 0.78,
+        "direction": -1,
+        "rationale": "As Imputed House Rental Value decreases below its lowest observed value, Total Household Income falls. Imputed rental value reflects housing quality and wealth; lower values indicate lower income households.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.75,
+        "direction": 1,
+        "rationale": "Imputed rental value reflects housing quality and wealth; strongly positively correlated with income and likely accelerating at high values.",
+        "regime": "accelerating"
+      }
+    },
+    "Meat Expenditure": {
+      "lower": {
+        "confidence": 0.75,
+        "direction": -1,
+        "rationale": "As Meat Expenditure decreases below its lowest observed value, Total Household Income falls. Meat is a normal good; very low meat spending signals low income.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.75,
+        "direction": 1,
+        "rationale": "Meat is a normal good with positive income elasticity, but the relationship decelerates at high expenditure as satiation sets in.",
+        "regime": "decelerating"
+      }
+    },
+    "Medical Care Expenditure": {
+      "lower": {
+        "confidence": 0.65,
+        "direction": -1,
+        "rationale": "As Medical Care Expenditure decreases below its lowest observed value, Total Household Income falls. Very low medical spending can indicate inability to afford care, signaling low income.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.6,
+        "direction": 1,
+        "rationale": "Medical spending rises with income but is partly driven by need rather than preference; relationship likely decelerates in the tail.",
+        "regime": "decelerating"
+      }
+    },
+    "Miscellaneous Goods and Services Expenditure": {
+      "lower": {
+        "confidence": 0.65,
+        "direction": -1,
+        "rationale": "As Miscellaneous Goods and Services Expenditure decreases below its lowest observed value, Total Household Income falls. Lower miscellaneous spending signals lower overall budget and income.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.55,
+        "direction": 1,
+        "rationale": "Miscellaneous spending broadly tracks income; heterogeneous category makes the shape uncertain, but a steady positive relationship is plausible.",
+        "regime": "steady"
+      }
+    },
+    "Restaurant and hotels Expenditure": {
+      "lower": {
+        "confidence": 0.75,
+        "direction": -1,
+        "rationale": "As Restaurant and hotels Expenditure decreases below its lowest observed value, Total Household Income falls. Dining out is a luxury; very low restaurant spending signals low income.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.7,
+        "direction": 1,
+        "rationale": "Dining out is a luxury good with high income elasticity; spending tends to accelerate with income in the upper tail.",
+        "regime": "accelerating"
+      }
+    },
+    "Special Occasions Expenditure": {
+      "lower": {
+        "confidence": 0.65,
+        "direction": -1,
+        "rationale": "As Special Occasions Expenditure decreases below its lowest observed value, Total Household Income falls. Very low special occasion spending signals low income and inability to afford celebrations.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.6,
+        "direction": 1,
+        "rationale": "Special occasion spending is discretionary and likely scales more than proportionally with income in the upper tail.",
+        "regime": "accelerating"
+      }
+    },
+    "Tobacco Expenditure": {
+      "lower": {
+        "confidence": 0.5,
+        "direction": 0,
+        "rationale": "As Tobacco Expenditure decreases below its lowest observed value, Total Household Income has no clear direction. Tobacco use is not clearly income-monotone; low spending could reflect non-smoking at any income level.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "Tobacco is consumed across income levels with no clear directional relationship in the tail; abstaining from a strong prior.",
+        "regime": "steady"
+      }
+    },
+    "Total Fish and  marine products Expenditure": {
+      "lower": {
+        "confidence": 0.65,
+        "direction": -1,
+        "rationale": "As Total Fish and  marine products Expenditure decreases below its lowest observed value, Total Household Income falls. Fish is a staple protein in the Philippines; very low fish spending indicates low income.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.7,
+        "direction": 1,
+        "rationale": "Fish spending rises with income but is bounded by dietary needs; relationship flattens in the upper tail.",
+        "regime": "decelerating"
+      }
+    },
+    "Total Food Expenditure": {
+      "lower": {
+        "confidence": 0.8,
+        "direction": -1,
+        "rationale": "As Total Food Expenditure decreases below its lowest observed value, Total Household Income falls. Lower food expenditure signals lower income; at very low levels households approach subsistence and income is near its floor, so the relationship decelerates.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.8,
+        "direction": 1,
+        "rationale": "Higher food expenditure signals higher income, but food is a necessity with diminishing income share (Engel's law), so the relationship flattens at high expenditure levels.",
+        "regime": "decelerating"
+      }
+    },
+    "Total Income from Entrepreneurial Acitivites": {
+      "lower": {
+        "confidence": 0.85,
+        "direction": -1,
+        "rationale": "As Total Income from Entrepreneurial Acitivites decreases below its lowest observed value, Total Household Income falls. Entrepreneurial income is a direct component of total household income; lower entrepreneurial income directly reduces total income.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.8,
+        "direction": 1,
+        "rationale": "Entrepreneurial income is a direct component of total household income; strong positive relationship that likely accelerates in the tail as business scale grows.",
+        "regime": "accelerating"
+      }
+    },
+    "Total Rice Expenditure": {
+      "lower": {
+        "confidence": 0.65,
+        "direction": -1,
+        "rationale": "As Total Rice Expenditure decreases below its lowest observed value, Total Household Income falls. Rice is a staple in the Philippines; very low rice spending indicates very low income households.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.65,
+        "direction": 1,
+        "rationale": "Rice is a staple; spending rises with income at low levels but levels off or even declines as a share for high-income households.",
+        "regime": "decelerating"
+      }
+    },
+    "Transportation Expenditure": {
+      "lower": {
+        "confidence": 0.7,
+        "direction": -1,
+        "rationale": "As Transportation Expenditure decreases below its lowest observed value, Total Household Income falls. Very low transportation spending signals low income and limited mobility.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.65,
+        "direction": 1,
+        "rationale": "Transportation is a semi-luxury (vehicle ownership, travel); spending tends to grow faster with income at higher levels.",
+        "regime": "accelerating"
+      }
+    },
+    "Vegetables Expenditure": {
+      "lower": {
+        "confidence": 0.6,
+        "direction": -1,
+        "rationale": "As Vegetables Expenditure decreases below its lowest observed value, Total Household Income falls. Very low vegetable spending indicates low income, though vegetables are relatively cheap.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.65,
+        "direction": 1,
+        "rationale": "Vegetable spending is a necessity; positive but weakening relationship with income in the tail.",
+        "regime": "decelerating"
+      }
+    }
+  },
+  "target": {
+    "lower": null,
+    "rationale": "identity-transform ablation",
+    "support": "real",
+    "upper": null
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "dataset_key": "cars_vrajesh",
+  "dataset_label": "Used Car Sale Prices (India)",
+  "types": {
+    "yr_mfr": "Categorical",
+    "kms_run": "Continuous",
+    "times_viewed": "Continuous",
+    "assured_buy": "Binary",
+    "is_hot": "Binary",
+    "total_owners": "Integer",
+    "fitness_certificate": "Binary",
+    "reserved": "Binary",
+    "warranty_avail": "Binary"
+  },
+  "meta": {
+    "model": "global.anthropic.claude-sonnet-4-6",
+    "provider": "aws_bedrock",
+    "prompt_version": "v3-types",
+    "elicited_utc": "2026-07-26T09:26:58+00:00",
+    "saw_target_values": false,
+    "n_continuous": 2,
+    "n_columns": 9
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "dataset_key": "us_sales",
+  "dataset_label": "US Regional Sales",
+  "feature_rules": {
+    "Discount Applied": {
+      "lower": {
+        "confidence": 1.0,
+        "direction": -1,
+        "rationale": "random control",
+        "regime": "turning"
+      },
+      "upper": {
+        "confidence": 1.0,
+        "direction": 1,
+        "rationale": "random control",
+        "regime": "decelerating"
+      }
+    },
+    "Unit Cost": {
+      "lower": {
+        "confidence": 1.0,
+        "direction": -1,
+        "rationale": "random control",
+        "regime": "accelerating"
+      },
+      "upper": {
+        "confidence": 1.0,
+        "direction": -1,
+        "rationale": "random control",
+        "regime": "decelerating"
+      }
+    }
+  },
+  "target": {
+    "lower": 0.0,
+    "rationale": "Unit Price is a monetary amount that cannot be negative by definition; no fixed upper bound exists.",
+    "support": "lower",
+    "upper": null
+  }
+}

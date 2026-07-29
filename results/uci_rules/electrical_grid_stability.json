@@ -1,0 +1,180 @@
+{
+  "dataset_key": "electrical_grid_stability",
+  "dataset_label": "Electrical Grid Stability",
+  "feature_rules": {
+    "g1": {
+      "lower": {
+        "confidence": 0.6,
+        "direction": -1,
+        "rationale": "As g1 decreases below its lowest observed value, stab falls. g1 is the droop/gain parameter of node 1. Lower gain means weaker frequency regulation response, which reduces the stability margin.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.6,
+        "direction": -1,
+        "rationale": "g1 is the droop/gain parameter for node 1. Higher gain generally improves the grid's ability to respond to frequency deviations, improving stability (decreasing stab if stab measures instability), with diminishing returns as gain becomes very large.",
+        "regime": "decelerating"
+      }
+    },
+    "g2": {
+      "lower": {
+        "confidence": 0.6,
+        "direction": -1,
+        "rationale": "As g2 decreases below its lowest observed value, stab falls. Lower gain for node 2 weakens frequency regulation, reducing stability margin.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.6,
+        "direction": -1,
+        "rationale": "Same reasoning as g1; higher gain improves stability with diminishing returns.",
+        "regime": "decelerating"
+      }
+    },
+    "g3": {
+      "lower": {
+        "confidence": 0.6,
+        "direction": -1,
+        "rationale": "As g3 decreases below its lowest observed value, stab falls. Lower gain for node 3 weakens frequency regulation, reducing stability margin.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.6,
+        "direction": -1,
+        "rationale": "Same reasoning as g1 and g2.",
+        "regime": "decelerating"
+      }
+    },
+    "g4": {
+      "lower": {
+        "confidence": 0.6,
+        "direction": -1,
+        "rationale": "As g4 decreases below its lowest observed value, stab falls. Lower gain for node 4 weakens frequency regulation, reducing stability margin.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.6,
+        "direction": -1,
+        "rationale": "Same reasoning as g1-g3; higher gain improves stability with diminishing returns.",
+        "regime": "decelerating"
+      }
+    },
+    "p1": {
+      "lower": {
+        "confidence": 0.4,
+        "direction": 0,
+        "rationale": "As p1 decreases below its lowest observed value, stab has no clear direction. p1 is the nominal power of node 1. In the 4-node model the sum of powers must balance; the effect of extreme p1 values on stability depends on the balance with other nodes and is not monotone in isolation.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.55,
+        "direction": 1,
+        "rationale": "p1 is the power produced by node 1 (positive, producer). Increasing production beyond the observed range increases the power imbalance in the grid, generally worsening stability in a roughly steady manner.",
+        "regime": "steady"
+      }
+    },
+    "p2": {
+      "lower": {
+        "confidence": 0.4,
+        "direction": 0,
+        "rationale": "As p2 decreases below its lowest observed value, stab has no clear direction. Same reasoning as p1; power balance across nodes makes the isolated effect of p2 ambiguous.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "p2 is a consumer (negative values). Extrapolating beyond its observed range shifts the consumption balance across the grid. The direction of effect on stab is ambiguous without more context.",
+        "regime": "steady"
+      }
+    },
+    "p3": {
+      "lower": {
+        "confidence": 0.4,
+        "direction": 0,
+        "rationale": "As p3 decreases below its lowest observed value, stab has no clear direction. Same reasoning as p1 and p2.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "Same reasoning as p2; consumer node with ambiguous extrapolation direction.",
+        "regime": "steady"
+      }
+    },
+    "p4": {
+      "lower": {
+        "confidence": 0.4,
+        "direction": 0,
+        "rationale": "As p4 decreases below its lowest observed value, stab has no clear direction. Same reasoning as other power inputs.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "Same reasoning as p2 and p3; consumer node with ambiguous extrapolation direction.",
+        "regime": "steady"
+      }
+    },
+    "tau1": {
+      "lower": {
+        "confidence": 0.55,
+        "direction": -1,
+        "rationale": "As tau1 decreases below its lowest observed value, stab falls. tau1 is the reaction time of producer 1. Very short reaction times mean the producer responds almost instantaneously, which in power grid dynamics can cause oscillatory instability and reduce the stability margin.",
+        "regime": "accelerating"
+      },
+      "upper": {
+        "confidence": 0.55,
+        "direction": 1,
+        "rationale": "tau1 is the first producer's response time; longer response times initially push the stability metric upward, but beyond the observed range the relationship turns as extreme lags move the system into a qualitatively different response regime.",
+        "regime": "turning"
+      }
+    },
+    "tau2": {
+      "lower": {
+        "confidence": 0.5,
+        "direction": -1,
+        "rationale": "As tau2 decreases below its lowest observed value, stab falls. Same reasoning as tau1: very short reaction times for producer 2 can induce oscillatory instability.",
+        "regime": "accelerating"
+      },
+      "upper": {
+        "confidence": 0.5,
+        "direction": 1,
+        "rationale": "Similar to tau1; larger response time for node 2 tends to reduce stability margin, with diminishing marginal effect at large values.",
+        "regime": "decelerating"
+      }
+    },
+    "tau3": {
+      "lower": {
+        "confidence": 0.5,
+        "direction": -1,
+        "rationale": "As tau3 decreases below its lowest observed value, stab falls. Very short reaction times for producer 3 can cause oscillatory instability.",
+        "regime": "accelerating"
+      },
+      "upper": {
+        "confidence": 0.5,
+        "direction": 1,
+        "rationale": "Similar to tau1 and tau2; larger tau3 tends to reduce stability margin with a leveling-off effect.",
+        "regime": "decelerating"
+      }
+    },
+    "tau4": {
+      "lower": {
+        "confidence": 0.5,
+        "direction": -1,
+        "rationale": "As tau4 decreases below its lowest observed value, stab falls. Very short reaction times for producer 4 can cause oscillatory instability.",
+        "regime": "accelerating"
+      },
+      "upper": {
+        "confidence": 0.5,
+        "direction": -1,
+        "rationale": "tau4 is the fourth node's response time; beyond the observed range longer response times lower the stability metric at a roughly constant rate.",
+        "regime": "steady"
+      }
+    }
+  },
+  "target": {
+    "lower": null,
+    "rationale": "The stability measure 'stab' is derived from the real part of eigenvalues or a similar continuous stability metric in power grid dynamics; it is not bounded by definition to any fixed interval and can take positive or negative real values.",
+    "support": "real",
+    "upper": null
+  }
+}

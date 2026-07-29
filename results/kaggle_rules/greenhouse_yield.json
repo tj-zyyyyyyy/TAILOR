@@ -1,0 +1,194 @@
+{
+  "dataset_key": "greenhouse_yield",
+  "dataset_label": "Greenhouse Crop Yields",
+  "feature_rules": {
+    "avg_temperature_C": {
+      "lower": {
+        "confidence": 0.85,
+        "direction": -1,
+        "rationale": "As avg_temperature_C decreases below its lowest observed value, yield_kg_per_m2 falls. Below the cold tolerance threshold of greenhouse crops, metabolic processes slow sharply, frost damage occurs, and yield collapses toward zero.",
+        "regime": "accelerating"
+      },
+      "upper": {
+        "confidence": 0.7,
+        "direction": -1,
+        "rationale": "Beyond the observed maximum, heat stress on greenhouse crops accelerates yield decline as enzymatic and photosynthetic processes are increasingly impaired.",
+        "regime": "accelerating"
+      }
+    },
+    "co2_ppm": {
+      "lower": {
+        "confidence": 0.82,
+        "direction": -1,
+        "rationale": "As co2_ppm decreases below its lowest observed value, yield_kg_per_m2 falls. CO2 is a direct substrate for photosynthesis; below ambient levels, carbon fixation is severely limited and yield drops sharply.",
+        "regime": "accelerating"
+      },
+      "upper": {
+        "confidence": 0.75,
+        "direction": 1,
+        "rationale": "CO2 enrichment boosts photosynthesis but with diminishing returns; beyond the observed maximum the marginal benefit flattens as other factors (light, temperature, nutrients) become limiting.",
+        "regime": "decelerating"
+      }
+    },
+    "fertilizer_K_kg_ha": {
+      "lower": {
+        "confidence": 0.75,
+        "direction": -1,
+        "rationale": "As fertilizer_K_kg_ha decreases below its lowest observed value, yield_kg_per_m2 falls. Potassium is critical for osmoregulation, stomatal function, and fruit quality; deficiency reduces yield.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.55,
+        "direction": -1,
+        "rationale": "Potassium also has an optimum; very high K levels cause ionic imbalances and antagonize Ca and Mg uptake, likely reversing yield gains seen at moderate levels.",
+        "regime": "turning"
+      }
+    },
+    "fertilizer_N_kg_ha": {
+      "lower": {
+        "confidence": 0.85,
+        "direction": -1,
+        "rationale": "As fertilizer_N_kg_ha decreases below its lowest observed value, yield_kg_per_m2 falls. Nitrogen is essential for protein and chlorophyll synthesis; severe deficiency drastically limits growth and yield.",
+        "regime": "accelerating"
+      },
+      "upper": {
+        "confidence": 0.6,
+        "direction": -1,
+        "rationale": "Nitrogen has a clear optimum; beyond the observed maximum, excess N causes salt stress, luxury consumption, and toxicity, reversing any remaining positive effect.",
+        "regime": "turning"
+      }
+    },
+    "fertilizer_P_kg_ha": {
+      "lower": {
+        "confidence": 0.75,
+        "direction": -1,
+        "rationale": "As fertilizer_P_kg_ha decreases below its lowest observed value, yield_kg_per_m2 falls. Phosphorus deficiency limits root development, energy transfer (ATP), and reproductive growth, reducing yield.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.4,
+        "direction": 0,
+        "rationale": "Phosphorus effects on yield are complex; beyond the observed range, excess P can induce micronutrient deficiencies, but the direction is uncertain enough to abstain.",
+        "regime": "decelerating"
+      }
+    },
+    "humidity_percent": {
+      "lower": {
+        "confidence": 0.78,
+        "direction": -1,
+        "rationale": "As humidity_percent decreases below its lowest observed value, yield_kg_per_m2 falls. Very low humidity increases transpiration demand beyond what irrigation can compensate, causing water stress and yield loss.",
+        "regime": "accelerating"
+      },
+      "upper": {
+        "confidence": 0.65,
+        "direction": -1,
+        "rationale": "Relative humidity is bounded above by saturation, so extrapolation beyond the observed range is physically bounded. Near saturation, disease pressure and reduced transpiration-driven nutrient uptake sharply reduce yield.",
+        "regime": "accelerating"
+      }
+    },
+    "irrigation_mm": {
+      "lower": {
+        "confidence": 0.88,
+        "direction": -1,
+        "rationale": "As irrigation_mm decreases below its lowest observed value, yield_kg_per_m2 falls. Water deficit causes stomatal closure, wilting, and ultimately plant death, sharply reducing yield.",
+        "regime": "accelerating"
+      },
+      "upper": {
+        "confidence": 0.65,
+        "direction": 1,
+        "rationale": "Beyond the observed range, additional irrigation continues to relieve water limitation and support higher yield at a roughly constant rate.",
+        "regime": "steady"
+      }
+    },
+    "light_intensity_lux": {
+      "lower": {
+        "confidence": 0.88,
+        "direction": -1,
+        "rationale": "As light_intensity_lux decreases below its lowest observed value, yield_kg_per_m2 falls. Light is the primary energy source for photosynthesis; very low light severely limits carbon fixation and yield.",
+        "regime": "accelerating"
+      },
+      "upper": {
+        "confidence": 0.75,
+        "direction": 1,
+        "rationale": "Photosynthesis saturates at high light intensities; beyond the observed maximum, additional light yields progressively smaller gains and may eventually cause photoinhibition.",
+        "regime": "decelerating"
+      }
+    },
+    "max_temperature_C": {
+      "lower": {
+        "confidence": 0.65,
+        "direction": -1,
+        "rationale": "As max_temperature_C decreases below its lowest observed value, yield_kg_per_m2 falls. Very cool daytime peaks limit photosynthesis and growth rate, reducing yield, though the effect is less catastrophic than freezing.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.7,
+        "direction": -1,
+        "rationale": "Extreme daily maximum temperatures beyond the observed maximum cause increasing heat stress, flower abortion, and reduced photosynthesis, with damage accelerating as temperatures rise further.",
+        "regime": "accelerating"
+      }
+    },
+    "min_temperature_C": {
+      "lower": {
+        "confidence": 0.82,
+        "direction": -1,
+        "rationale": "As min_temperature_C decreases below its lowest observed value, yield_kg_per_m2 falls. Very low night temperatures cause chilling or frost injury, disrupting plant development and reducing yield.",
+        "regime": "accelerating"
+      },
+      "upper": {
+        "confidence": 0.5,
+        "direction": -1,
+        "rationale": "Very high minimum temperatures reduce the diurnal temperature differential needed for assimilate partitioning, likely causing a gradual yield decline that levels off as other factors become limiting.",
+        "regime": "decelerating"
+      }
+    },
+    "pest_severity": {
+      "lower": {
+        "confidence": 0.8,
+        "direction": 1,
+        "rationale": "As pest_severity decreases below its lowest observed value, yield_kg_per_m2 rises. Lower pest pressure means less crop damage; as severity approaches zero, yield approaches its pest-free potential and further reductions have diminishing benefit.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.8,
+        "direction": -1,
+        "rationale": "Higher pest severity causes progressively greater crop damage; beyond the observed maximum, yield losses accelerate as plant tissue destruction and stress compound.",
+        "regime": "accelerating"
+      }
+    },
+    "photoperiod_hours": {
+      "lower": {
+        "confidence": 0.72,
+        "direction": -1,
+        "rationale": "As photoperiod_hours decreases below its lowest observed value, yield_kg_per_m2 falls. Fewer light hours reduce total daily photosynthesis, lowering biomass accumulation and yield.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.6,
+        "direction": 1,
+        "rationale": "Longer photoperiods generally increase daily carbon gain up to a point, but returns diminish as the plant approaches its light saturation point and dark-period requirements for some crops.",
+        "regime": "decelerating"
+      }
+    },
+    "soil_pH": {
+      "lower": {
+        "confidence": 0.8,
+        "direction": -1,
+        "rationale": "As soil_pH decreases below its lowest observed value, yield_kg_per_m2 falls. Very acidic conditions cause aluminum and manganese toxicity, phosphorus immobilization, and reduced microbial activity, sharply reducing yield.",
+        "regime": "accelerating"
+      },
+      "upper": {
+        "confidence": 0.65,
+        "direction": -1,
+        "rationale": "Beyond the observed maximum, increasingly alkaline conditions impair nutrient availability (especially Fe, Mn, Zn), causing accelerating yield decline.",
+        "regime": "accelerating"
+      }
+    }
+  },
+  "target": {
+    "lower": 0.0,
+    "rationale": "Crop yield is a physical mass per area, which cannot be negative. There is no fixed upper bound by definition.",
+    "support": "lower",
+    "upper": null
+  }
+}

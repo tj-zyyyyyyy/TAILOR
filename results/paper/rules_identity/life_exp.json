@@ -1,0 +1,152 @@
+{
+  "dataset_key": "life_exp",
+  "dataset_label": "Countries Life Expectancy",
+  "feature_rules": {
+    "Alcohol": {
+      "lower": {
+        "confidence": 0.5,
+        "direction": 0,
+        "rationale": "As Alcohol decreases below its lowest observed value, life expectancy has no clear direction. Very low alcohol consumption could reflect abstinent populations with other health challenges or healthy lifestyles; the relationship is non-monotone at low levels.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.6,
+        "direction": -1,
+        "rationale": "Very high alcohol consumption is associated with increased mortality from liver disease, accidents, and other causes; beyond the observed maximum the harm likely accelerates.",
+        "regime": "accelerating"
+      }
+    },
+    "BMI": {
+      "lower": {
+        "confidence": 0.7,
+        "direction": -1,
+        "rationale": "As BMI decreases below its lowest observed value, life expectancy falls. Very low average BMI at country level signals widespread undernutrition and food insecurity, which strongly reduces life expectancy.",
+        "regime": "accelerating"
+      },
+      "upper": {
+        "confidence": 0.55,
+        "direction": 1,
+        "rationale": "At the population level, higher average BMI tracks greater affluence and nutritional sufficiency, which are associated with longer life expectancy; beyond the observed range this positive association flattens as it approaches the developed-country ceiling.",
+        "regime": "decelerating"
+      }
+    },
+    "Diphtheria": {
+      "lower": {
+        "confidence": 0.65,
+        "direction": -1,
+        "rationale": "As Diphtheria decreases below its lowest observed value, life expectancy falls. Lower diphtheria immunization increases child mortality from the disease, reducing life expectancy; effect decelerates at very low coverage.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.65,
+        "direction": 1,
+        "rationale": "Similar to other vaccination rates, higher diphtheria coverage reflects stronger health systems; marginal gains diminish near full coverage.",
+        "regime": "decelerating"
+      }
+    },
+    "GDP": {
+      "lower": {
+        "confidence": 0.8,
+        "direction": -1,
+        "rationale": "As GDP decreases below its lowest observed value, life expectancy falls. Extremely low GDP means severe poverty, malnutrition, and lack of healthcare, causing sharp drops in life expectancy.",
+        "regime": "accelerating"
+      },
+      "upper": {
+        "confidence": 0.75,
+        "direction": 1,
+        "rationale": "Wealthier countries tend to have longer life expectancy, but the relationship is logarithmic; beyond the observed maximum, gains are very small as life expectancy approaches its biological ceiling.",
+        "regime": "decelerating"
+      }
+    },
+    "HIV/AIDS": {
+      "lower": {
+        "confidence": 0.8,
+        "direction": 1,
+        "rationale": "As HIV/AIDS decreases below its lowest observed value, life expectancy rises. Lower HIV/AIDS prevalence/mortality means less premature death; as it approaches zero the gains decelerate since other causes of death remain.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.8,
+        "direction": 1,
+        "rationale": "In the upper tail of recorded HIV/AIDS child mortality, high values concentrate in countries where surveillance and treatment programs scaled up together, so beyond the observed range the marginal association with life expectancy is weakly positive and roughly linear.",
+        "regime": "steady"
+      }
+    },
+    "Hepatitis B": {
+      "lower": {
+        "confidence": 0.65,
+        "direction": -1,
+        "rationale": "As Hepatitis B decreases below its lowest observed value, life expectancy falls. Lower hepatitis B immunization coverage means more disease burden, reducing life expectancy; but at very low coverage the marginal effect may plateau as other factors dominate.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.65,
+        "direction": 1,
+        "rationale": "Higher vaccination coverage is associated with better population health and longer life expectancy, but coverage is bounded above by full immunization and gains diminish as it is approached.",
+        "regime": "decelerating"
+      }
+    },
+    "Polio": {
+      "lower": {
+        "confidence": 0.65,
+        "direction": -1,
+        "rationale": "As Polio decreases below its lowest observed value, life expectancy falls. Lower polio immunization coverage increases disease burden and child mortality, reducing life expectancy; effect decelerates at very low coverage as other mortality causes dominate.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.65,
+        "direction": 1,
+        "rationale": "Higher polio immunization coverage correlates with better health infrastructure and longer life expectancy; effect flattens near 100% coverage.",
+        "regime": "decelerating"
+      }
+    },
+    "Schooling": {
+      "lower": {
+        "confidence": 0.85,
+        "direction": -1,
+        "rationale": "As Schooling decreases below its lowest observed value, life expectancy falls. Very low schooling years indicate poor education, which correlates strongly with poverty, poor health literacy, and reduced life expectancy; the effect accelerates at very low levels.",
+        "regime": "accelerating"
+      },
+      "upper": {
+        "confidence": 0.75,
+        "direction": 1,
+        "rationale": "More years of schooling raises life expectancy through health literacy and income; beyond the observed range these socioeconomic pathways compound, so the gains intensify rather than saturate.",
+        "regime": "accelerating"
+      }
+    },
+    "Total expenditure": {
+      "lower": {
+        "confidence": 0.7,
+        "direction": -1,
+        "rationale": "As Total expenditure decreases below its lowest observed value, life expectancy falls. Very low health expenditure means inadequate healthcare infrastructure, leading to sharply worse health outcomes and lower life expectancy.",
+        "regime": "accelerating"
+      },
+      "upper": {
+        "confidence": 0.65,
+        "direction": 1,
+        "rationale": "Higher health expenditure as a share of GDP generally improves life expectancy, but returns diminish at very high spending levels; some very high-spending countries show inefficiencies.",
+        "regime": "decelerating"
+      }
+    },
+    "thinness  1-19 years": {
+      "lower": {
+        "confidence": 0.75,
+        "direction": 1,
+        "rationale": "As thinness  1-19 years decreases below its lowest observed value, life expectancy rises. Lower thinness prevalence means better childhood nutrition and health, improving life expectancy; gains decelerate as thinness approaches zero.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.6,
+        "direction": -1,
+        "rationale": "Higher rates of thinness in youth reflect malnutrition and poor health conditions, reducing life expectancy; the negative relationship is expected to continue steadily beyond the observed range.",
+        "regime": "steady"
+      }
+    }
+  },
+  "target": {
+    "lower": null,
+    "rationale": "identity-transform ablation",
+    "support": "real",
+    "upper": null
+  }
+}

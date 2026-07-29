@@ -1,0 +1,26 @@
+{
+  "dataset_key": "cars_msrp",
+  "dataset_label": "Used Car MSRP (Extended)",
+  "feature_rules": {
+    "miles_per_gallon": {
+      "lower": {
+        "confidence": 0.45,
+        "direction": 0,
+        "rationale": "As miles_per_gallon decreases below its lowest observed value, msrp has no clear direction. Very low MPG vehicles include both cheap large trucks and extremely expensive supercars/exotics, so the relationship between very low fuel efficiency and price is non-monotone and ambiguous.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.55,
+        "direction": 1,
+        "rationale": "At the top of the MPG range the fleet is dominated by expensive hybrids and EVs, whose ratings are reported as MPGe, so beyond the observed range higher MPG tracks higher MSRP at a roughly constant rate. This column may also carry a sentinel code in place of a missing rating, making the relationship noisy and warranting moderate confidence.",
+        "regime": "steady"
+      }
+    }
+  },
+  "target": {
+    "lower": 0.0,
+    "rationale": "MSRP is a price and is physically non-negative by definition; there is no fixed upper bound.",
+    "support": "lower",
+    "upper": null
+  }
+}

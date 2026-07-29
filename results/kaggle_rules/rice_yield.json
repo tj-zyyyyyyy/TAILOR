@@ -1,0 +1,1020 @@
+{
+  "dataset_key": "rice_yield",
+  "dataset_label": "Indian District Rice Yield (ICRISAT)",
+  "feature_rules": {
+    "BARLEY AREA (1000 ha)": {
+      "lower": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "As BARLEY AREA (1000 ha) decreases below its lowest observed value, RICE YIELD (Kg per ha) has no clear direction. Barley is a rabi crop in marginal areas; low barley area could mean any type of district.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.25,
+        "direction": -1,
+        "rationale": "Barley is a dryland/cool-season crop; large area may indicate conditions less favorable for rice.",
+        "regime": "decelerating"
+      }
+    },
+    "BARLEY PRODUCTION (1000 tons)": {
+      "lower": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "As BARLEY PRODUCTION (1000 tons) decreases below its lowest observed value, RICE YIELD (Kg per ha) has no clear direction. No direct mechanism.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.25,
+        "direction": -1,
+        "rationale": "Same reasoning as barley area.",
+        "regime": "decelerating"
+      }
+    },
+    "BARLEY YIELD (Kg per ha)": {
+      "lower": {
+        "confidence": 0.45,
+        "direction": -1,
+        "rationale": "As BARLEY YIELD (Kg per ha) decreases below its lowest observed value, RICE YIELD (Kg per ha) falls. Very low barley yield signals poor agricultural conditions correlated with lower rice yields.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Ambiguous link; abstain.",
+        "regime": "steady"
+      }
+    },
+    "CASTOR AREA (1000 ha)": {
+      "lower": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "As CASTOR AREA (1000 ha) decreases below its lowest observed value, RICE YIELD (Kg per ha) has no clear direction. Castor is a minor oilseed; low area has no clear directional link to rice yield.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.25,
+        "direction": -1,
+        "rationale": "Castor is a dryland crop; large area weakly signals drier conditions.",
+        "regime": "decelerating"
+      }
+    },
+    "CASTOR PRODUCTION (1000 tons)": {
+      "lower": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "As CASTOR PRODUCTION (1000 tons) decreases below its lowest observed value, RICE YIELD (Kg per ha) has no clear direction. No direct mechanism.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.25,
+        "direction": -1,
+        "rationale": "Same reasoning as castor area.",
+        "regime": "decelerating"
+      }
+    },
+    "CASTOR YIELD (Kg per ha)": {
+      "lower": {
+        "confidence": 0.4,
+        "direction": -1,
+        "rationale": "As CASTOR YIELD (Kg per ha) decreases below its lowest observed value, RICE YIELD (Kg per ha) falls. Very low castor yield signals poor agricultural conditions correlated with lower rice yields.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Ambiguous link; abstain.",
+        "regime": "steady"
+      }
+    },
+    "CHICKPEA AREA (1000 ha)": {
+      "lower": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "As CHICKPEA AREA (1000 ha) decreases below its lowest observed value, RICE YIELD (Kg per ha) has no clear direction. Chickpea is a rabi pulse; low area could mean rice-dominant or other-crop districts.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.3,
+        "direction": -1,
+        "rationale": "Chickpea is a dryland rabi crop; large area signals drier districts with lower rice yield potential.",
+        "regime": "decelerating"
+      }
+    },
+    "CHICKPEA PRODUCTION (1000 tons)": {
+      "lower": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "As CHICKPEA PRODUCTION (1000 tons) decreases below its lowest observed value, RICE YIELD (Kg per ha) has no clear direction. No direct mechanism.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.3,
+        "direction": -1,
+        "rationale": "Same reasoning as chickpea area.",
+        "regime": "decelerating"
+      }
+    },
+    "CHICKPEA YIELD (Kg per ha)": {
+      "lower": {
+        "confidence": 0.45,
+        "direction": -1,
+        "rationale": "As CHICKPEA YIELD (Kg per ha) decreases below its lowest observed value, RICE YIELD (Kg per ha) falls. Very low chickpea yield signals poor agricultural conditions correlated with lower rice yields.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Ambiguous link; abstain.",
+        "regime": "steady"
+      }
+    },
+    "COTTON AREA (1000 ha)": {
+      "lower": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "As COTTON AREA (1000 ha) decreases below its lowest observed value, RICE YIELD (Kg per ha) has no clear direction. Low cotton area could mean any type of district; no clear directional link to rice yield.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.3,
+        "direction": -1,
+        "rationale": "Cotton is grown in semi-arid black-soil regions less suited to high rice yields.",
+        "regime": "decelerating"
+      }
+    },
+    "COTTON PRODUCTION (1000 tons)": {
+      "lower": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "As COTTON PRODUCTION (1000 tons) decreases below its lowest observed value, RICE YIELD (Kg per ha) has no clear direction. No direct mechanism.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.3,
+        "direction": -1,
+        "rationale": "Same reasoning as cotton area.",
+        "regime": "decelerating"
+      }
+    },
+    "COTTON YIELD (Kg per ha)": {
+      "lower": {
+        "confidence": 0.45,
+        "direction": -1,
+        "rationale": "As COTTON YIELD (Kg per ha) decreases below its lowest observed value, RICE YIELD (Kg per ha) falls. Very low cotton yield signals poor agricultural conditions correlated with lower rice yields.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Ambiguous link; abstain.",
+        "regime": "steady"
+      }
+    },
+    "FINGER MILLET AREA (1000 ha)": {
+      "lower": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "As FINGER MILLET AREA (1000 ha) decreases below its lowest observed value, RICE YIELD (Kg per ha) has no clear direction. Finger millet is concentrated in specific regions (Karnataka, Uttarakhand); low area could mean any other type of district.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.3,
+        "direction": -1,
+        "rationale": "Finger millet is grown in hilly/dryland areas less suited to high rice yields.",
+        "regime": "decelerating"
+      }
+    },
+    "FINGER MILLET PRODUCTION (1000 tons)": {
+      "lower": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "As FINGER MILLET PRODUCTION (1000 tons) decreases below its lowest observed value, RICE YIELD (Kg per ha) has no clear direction. No direct mechanism.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.3,
+        "direction": -1,
+        "rationale": "Same reasoning as finger millet area.",
+        "regime": "decelerating"
+      }
+    },
+    "FINGER MILLET YIELD (Kg per ha)": {
+      "lower": {
+        "confidence": 0.45,
+        "direction": -1,
+        "rationale": "As FINGER MILLET YIELD (Kg per ha) decreases below its lowest observed value, RICE YIELD (Kg per ha) falls. Very low finger millet yield signals poor agricultural conditions correlated with lower rice yields.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Ambiguous link; abstain.",
+        "regime": "steady"
+      }
+    },
+    "FODDER AREA (1000 ha)": {
+      "lower": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "As FODDER AREA (1000 ha) decreases below its lowest observed value, RICE YIELD (Kg per ha) has no clear direction. Fodder area is a minor land use; low area has no clear directional link to rice yield.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Fodder area reflects mixed farming systems; ambiguous link to rice yield.",
+        "regime": "steady"
+      }
+    },
+    "FRUITS AND VEGETABLES AREA (1000 ha)": {
+      "lower": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "As FRUITS AND VEGETABLES AREA (1000 ha) decreases below its lowest observed value, RICE YIELD (Kg per ha) has no clear direction. Low fruits and vegetables area has no clear directional link to rice yield.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.3,
+        "direction": 1,
+        "rationale": "Combined horticulture area signals intensive farming and irrigation, weakly positive for rice yield.",
+        "regime": "decelerating"
+      }
+    },
+    "FRUITS AREA (1000 ha)": {
+      "lower": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "As FRUITS AREA (1000 ha) decreases below its lowest observed value, RICE YIELD (Kg per ha) has no clear direction. Fruits area is a minor land use; low area has no clear directional link to rice yield.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.3,
+        "direction": 1,
+        "rationale": "Fruit cultivation often occurs in better-endowed districts with more inputs, weakly associated with higher rice yields.",
+        "regime": "decelerating"
+      }
+    },
+    "GROUNDNUT AREA (1000 ha)": {
+      "lower": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "As GROUNDNUT AREA (1000 ha) decreases below its lowest observed value, RICE YIELD (Kg per ha) has no clear direction. Groundnut is grown in diverse agro-climatic zones; low area has no clear directional link to rice yield.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.3,
+        "direction": -1,
+        "rationale": "Groundnut is a dryland oilseed; large area signals drier agro-climatic conditions less favorable for rice.",
+        "regime": "decelerating"
+      }
+    },
+    "GROUNDNUT PRODUCTION (1000 tons)": {
+      "lower": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "As GROUNDNUT PRODUCTION (1000 tons) decreases below its lowest observed value, RICE YIELD (Kg per ha) has no clear direction. No direct mechanism.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.3,
+        "direction": -1,
+        "rationale": "Same reasoning as groundnut area.",
+        "regime": "decelerating"
+      }
+    },
+    "GROUNDNUT YIELD (Kg per ha)": {
+      "lower": {
+        "confidence": 0.45,
+        "direction": -1,
+        "rationale": "As GROUNDNUT YIELD (Kg per ha) decreases below its lowest observed value, RICE YIELD (Kg per ha) falls. Very low groundnut yield signals poor agricultural conditions correlated with lower rice yields.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Ambiguous link; abstain.",
+        "regime": "steady"
+      }
+    },
+    "KHARIF SORGHUM AREA (1000 ha)": {
+      "lower": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "As KHARIF SORGHUM AREA (1000 ha) decreases below its lowest observed value, RICE YIELD (Kg per ha) has no clear direction. Kharif sorghum and rice compete for kharif season land; low sorghum area could mean more rice area or simply a non-sorghum district.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.3,
+        "direction": -1,
+        "rationale": "Large kharif sorghum area may indicate drier, less irrigated districts less suited to high rice yields; weak negative signal.",
+        "regime": "decelerating"
+      }
+    },
+    "KHARIF SORGHUM PRODUCTION (1000 tons)": {
+      "lower": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "As KHARIF SORGHUM PRODUCTION (1000 tons) decreases below its lowest observed value, RICE YIELD (Kg per ha) has no clear direction. No direct mechanism between kharif sorghum production and rice yield.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.3,
+        "direction": -1,
+        "rationale": "Similar reasoning to kharif sorghum area; drier agro-climatic context weakly associated with lower rice yield.",
+        "regime": "decelerating"
+      }
+    },
+    "KHARIF SORGHUM YIELD (Kg per ha)": {
+      "lower": {
+        "confidence": 0.5,
+        "direction": -1,
+        "rationale": "As KHARIF SORGHUM YIELD (Kg per ha) decreases below its lowest observed value, RICE YIELD (Kg per ha) falls. Very low sorghum yield signals poor agro-climatic or management conditions that likely also depress rice yield.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Sorghum yield reflects local conditions but the link to rice yield is unclear; abstain.",
+        "regime": "steady"
+      }
+    },
+    "LINSEED AREA (1000 ha)": {
+      "lower": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "As LINSEED AREA (1000 ha) decreases below its lowest observed value, RICE YIELD (Kg per ha) has no clear direction. Linseed is a minor rabi oilseed; low area has no clear directional link to rice yield.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": -1,
+        "rationale": "Linseed is a minor dryland crop; weak negative signal for rice yield.",
+        "regime": "decelerating"
+      }
+    },
+    "LINSEED PRODUCTION (1000 tons)": {
+      "lower": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "As LINSEED PRODUCTION (1000 tons) decreases below its lowest observed value, RICE YIELD (Kg per ha) has no clear direction. No direct mechanism.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": -1,
+        "rationale": "Same reasoning as linseed area.",
+        "regime": "decelerating"
+      }
+    },
+    "LINSEED YIELD (Kg per ha)": {
+      "lower": {
+        "confidence": 0.4,
+        "direction": -1,
+        "rationale": "As LINSEED YIELD (Kg per ha) decreases below its lowest observed value, RICE YIELD (Kg per ha) falls. Very low linseed yield signals poor agricultural conditions correlated with lower rice yields.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Ambiguous link; abstain.",
+        "regime": "steady"
+      }
+    },
+    "MAIZE AREA (1000 ha)": {
+      "lower": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "As MAIZE AREA (1000 ha) decreases below its lowest observed value, RICE YIELD (Kg per ha) has no clear direction. Maize and rice can both be kharif crops; low maize area could mean rice-dominant or other-crop districts.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Maize is grown in diverse agro-climatic zones; no clear directional prior for rice yield.",
+        "regime": "steady"
+      }
+    },
+    "MAIZE PRODUCTION (1000 tons)": {
+      "lower": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "As MAIZE PRODUCTION (1000 tons) decreases below its lowest observed value, RICE YIELD (Kg per ha) has no clear direction. No direct mechanism.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Ambiguous relationship; abstain.",
+        "regime": "steady"
+      }
+    },
+    "MAIZE YIELD (Kg per ha)": {
+      "lower": {
+        "confidence": 0.55,
+        "direction": -1,
+        "rationale": "As MAIZE YIELD (Kg per ha) decreases below its lowest observed value, RICE YIELD (Kg per ha) falls. Maize yield is a strong proxy for district agricultural productivity; very low maize yield signals poor conditions for all crops.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.35,
+        "direction": 1,
+        "rationale": "Higher maize yield may signal better farming practices and inputs, weakly lifting rice yield too; effect likely saturates.",
+        "regime": "decelerating"
+      }
+    },
+    "MINOR PULSES AREA (1000 ha)": {
+      "lower": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "As MINOR PULSES AREA (1000 ha) decreases below its lowest observed value, RICE YIELD (Kg per ha) has no clear direction. Minor pulses are grown in diverse conditions; low area has no clear directional link to rice yield.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.25,
+        "direction": -1,
+        "rationale": "Minor pulses are often dryland crops; large area may weakly indicate lower rice yield districts.",
+        "regime": "decelerating"
+      }
+    },
+    "MINOR PULSES PRODUCTION (1000 tons)": {
+      "lower": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "As MINOR PULSES PRODUCTION (1000 tons) decreases below its lowest observed value, RICE YIELD (Kg per ha) has no clear direction. No direct mechanism.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.25,
+        "direction": -1,
+        "rationale": "Same reasoning as minor pulses area.",
+        "regime": "decelerating"
+      }
+    },
+    "MINOR PULSES YIELD (Kg per ha)": {
+      "lower": {
+        "confidence": 0.45,
+        "direction": -1,
+        "rationale": "As MINOR PULSES YIELD (Kg per ha) decreases below its lowest observed value, RICE YIELD (Kg per ha) falls. Very low minor pulses yield signals poor agricultural conditions correlated with lower rice yields.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Ambiguous link; abstain.",
+        "regime": "steady"
+      }
+    },
+    "OILSEEDS AREA (1000 ha)": {
+      "lower": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "As OILSEEDS AREA (1000 ha) decreases below its lowest observed value, RICE YIELD (Kg per ha) has no clear direction. Low oilseeds area could mean rice-dominant or other-crop districts; no clear directional link.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.3,
+        "direction": -1,
+        "rationale": "Large oilseeds area generally signals dryland farming systems less suited to high rice yields.",
+        "regime": "decelerating"
+      }
+    },
+    "OILSEEDS PRODUCTION (1000 tons)": {
+      "lower": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "As OILSEEDS PRODUCTION (1000 tons) decreases below its lowest observed value, RICE YIELD (Kg per ha) has no clear direction. No direct mechanism.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.3,
+        "direction": -1,
+        "rationale": "Same reasoning as oilseeds area.",
+        "regime": "decelerating"
+      }
+    },
+    "OILSEEDS YIELD (Kg per ha)": {
+      "lower": {
+        "confidence": 0.5,
+        "direction": -1,
+        "rationale": "As OILSEEDS YIELD (Kg per ha) decreases below its lowest observed value, RICE YIELD (Kg per ha) falls. Very low oilseeds yield signals poor district-level agricultural productivity correlated with lower rice yields.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Ambiguous link; abstain.",
+        "regime": "steady"
+      }
+    },
+    "ONION AREA (1000 ha)": {
+      "lower": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "As ONION AREA (1000 ha) decreases below its lowest observed value, RICE YIELD (Kg per ha) has no clear direction. Onion area is a minor land use; low area has no clear directional link to rice yield.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Onion area is concentrated in specific regions; ambiguous link to rice yield.",
+        "regime": "steady"
+      }
+    },
+    "PEARL MILLET AREA (1000 ha)": {
+      "lower": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "As PEARL MILLET AREA (1000 ha) decreases below its lowest observed value, RICE YIELD (Kg per ha) has no clear direction. Pearl millet is grown in arid/semi-arid areas; low pearl millet area could mean humid rice-growing districts or non-agricultural districts.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.35,
+        "direction": -1,
+        "rationale": "Pearl millet is a dryland crop; large area signals arid conditions unfavorable for high rice yields.",
+        "regime": "decelerating"
+      }
+    },
+    "PEARL MILLET PRODUCTION (1000 tons)": {
+      "lower": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "As PEARL MILLET PRODUCTION (1000 tons) decreases below its lowest observed value, RICE YIELD (Kg per ha) has no clear direction. No direct mechanism.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.3,
+        "direction": -1,
+        "rationale": "Same reasoning as pearl millet area.",
+        "regime": "decelerating"
+      }
+    },
+    "PEARL MILLET YIELD (Kg per ha)": {
+      "lower": {
+        "confidence": 0.45,
+        "direction": -1,
+        "rationale": "As PEARL MILLET YIELD (Kg per ha) decreases below its lowest observed value, RICE YIELD (Kg per ha) falls. Very low pearl millet yield signals poor agricultural conditions that tend to depress all crop yields.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Ambiguous link to rice yield; abstain.",
+        "regime": "steady"
+      }
+    },
+    "PIGEONPEA AREA (1000 ha)": {
+      "lower": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "As PIGEONPEA AREA (1000 ha) decreases below its lowest observed value, RICE YIELD (Kg per ha) has no clear direction. Pigeonpea is a kharif pulse in semi-arid areas; low area could mean rice-dominant or other districts.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.3,
+        "direction": -1,
+        "rationale": "Pigeonpea is a dryland kharif crop; large area suggests drier conditions less suited to high rice yields.",
+        "regime": "decelerating"
+      }
+    },
+    "PIGEONPEA PRODUCTION (1000 tons)": {
+      "lower": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "As PIGEONPEA PRODUCTION (1000 tons) decreases below its lowest observed value, RICE YIELD (Kg per ha) has no clear direction. No direct mechanism.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.3,
+        "direction": -1,
+        "rationale": "Same reasoning as pigeonpea area.",
+        "regime": "decelerating"
+      }
+    },
+    "PIGEONPEA YIELD (Kg per ha)": {
+      "lower": {
+        "confidence": 0.45,
+        "direction": -1,
+        "rationale": "As PIGEONPEA YIELD (Kg per ha) decreases below its lowest observed value, RICE YIELD (Kg per ha) falls. Very low pigeonpea yield signals poor agricultural conditions correlated with lower rice yields.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Ambiguous link; abstain.",
+        "regime": "steady"
+      }
+    },
+    "POTATOES AREA (1000 ha)": {
+      "lower": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "As POTATOES AREA (1000 ha) decreases below its lowest observed value, RICE YIELD (Kg per ha) has no clear direction. Potatoes are grown in diverse conditions; low area has no clear directional link to rice yield.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.3,
+        "direction": 1,
+        "rationale": "Potato cultivation requires irrigation and good soils; large area weakly signals conditions favorable for rice.",
+        "regime": "decelerating"
+      }
+    },
+    "RABI SORGHUM AREA (1000 ha)": {
+      "lower": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "As RABI SORGHUM AREA (1000 ha) decreases below its lowest observed value, RICE YIELD (Kg per ha) has no clear direction. Rabi sorghum is grown in a different season from kharif rice; area relationship to rice yield is indirect.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.25,
+        "direction": -1,
+        "rationale": "Rabi sorghum dominance suggests dryland farming systems less conducive to high rice yields.",
+        "regime": "decelerating"
+      }
+    },
+    "RABI SORGHUM PRODUCTION (1000 tons)": {
+      "lower": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "As RABI SORGHUM PRODUCTION (1000 tons) decreases below its lowest observed value, RICE YIELD (Kg per ha) has no clear direction. No direct mechanism.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.25,
+        "direction": -1,
+        "rationale": "Same reasoning as rabi sorghum area.",
+        "regime": "decelerating"
+      }
+    },
+    "RABI SORGHUM YIELD (Kg per ha)": {
+      "lower": {
+        "confidence": 0.45,
+        "direction": -1,
+        "rationale": "As RABI SORGHUM YIELD (Kg per ha) decreases below its lowest observed value, RICE YIELD (Kg per ha) falls. Very low rabi sorghum yield signals poor district-level agricultural productivity, which tends to co-occur with lower rice yields.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Weak and ambiguous link to rice yield; abstain.",
+        "regime": "steady"
+      }
+    },
+    "RAPESEED AND MUSTARD AREA (1000 ha)": {
+      "lower": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "As RAPESEED AND MUSTARD AREA (1000 ha) decreases below its lowest observed value, RICE YIELD (Kg per ha) has no clear direction. Rapeseed/mustard is a rabi crop; low area could mean any type of district.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Rapeseed/mustard is a rabi crop in diverse zones; ambiguous link to rice yield.",
+        "regime": "steady"
+      }
+    },
+    "RAPESEED AND MUSTARD PRODUCTION (1000 tons)": {
+      "lower": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "As RAPESEED AND MUSTARD PRODUCTION (1000 tons) decreases below its lowest observed value, RICE YIELD (Kg per ha) has no clear direction. No direct mechanism.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Ambiguous link; abstain.",
+        "regime": "steady"
+      }
+    },
+    "RAPESEED AND MUSTARD YIELD (Kg per ha)": {
+      "lower": {
+        "confidence": 0.5,
+        "direction": -1,
+        "rationale": "As RAPESEED AND MUSTARD YIELD (Kg per ha) decreases below its lowest observed value, RICE YIELD (Kg per ha) falls. Very low rapeseed/mustard yield signals poor agricultural conditions correlated with lower rice yields.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Ambiguous link; abstain.",
+        "regime": "steady"
+      }
+    },
+    "SAFFLOWER AREA (1000 ha)": {
+      "lower": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "As SAFFLOWER AREA (1000 ha) decreases below its lowest observed value, RICE YIELD (Kg per ha) has no clear direction. Safflower is a minor rabi oilseed; low area has no clear directional link to rice yield.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.25,
+        "direction": -1,
+        "rationale": "Safflower is a dryland crop; large area signals drier conditions less suited to rice.",
+        "regime": "decelerating"
+      }
+    },
+    "SAFFLOWER PRODUCTION (1000 tons)": {
+      "lower": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "As SAFFLOWER PRODUCTION (1000 tons) decreases below its lowest observed value, RICE YIELD (Kg per ha) has no clear direction. No direct mechanism.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.25,
+        "direction": -1,
+        "rationale": "Same reasoning as safflower area.",
+        "regime": "decelerating"
+      }
+    },
+    "SAFFLOWER YIELD (Kg per ha)": {
+      "lower": {
+        "confidence": 0.4,
+        "direction": -1,
+        "rationale": "As SAFFLOWER YIELD (Kg per ha) decreases below its lowest observed value, RICE YIELD (Kg per ha) falls. Very low safflower yield signals poor agricultural conditions correlated with lower rice yields.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Ambiguous link; abstain.",
+        "regime": "steady"
+      }
+    },
+    "SESAMUM AREA (1000 ha)": {
+      "lower": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "As SESAMUM AREA (1000 ha) decreases below its lowest observed value, RICE YIELD (Kg per ha) has no clear direction. Sesamum is a minor oilseed; low area has no clear directional link to rice yield.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.25,
+        "direction": -1,
+        "rationale": "Sesamum is a dryland crop; large area weakly signals drier conditions.",
+        "regime": "decelerating"
+      }
+    },
+    "SESAMUM PRODUCTION (1000 tons)": {
+      "lower": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "As SESAMUM PRODUCTION (1000 tons) decreases below its lowest observed value, RICE YIELD (Kg per ha) has no clear direction. No direct mechanism.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.25,
+        "direction": -1,
+        "rationale": "Same reasoning as sesamum area.",
+        "regime": "decelerating"
+      }
+    },
+    "SESAMUM YIELD (Kg per ha)": {
+      "lower": {
+        "confidence": 0.4,
+        "direction": -1,
+        "rationale": "As SESAMUM YIELD (Kg per ha) decreases below its lowest observed value, RICE YIELD (Kg per ha) falls. Very low sesamum yield signals poor agricultural conditions correlated with lower rice yields.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Ambiguous link; abstain.",
+        "regime": "steady"
+      }
+    },
+    "SORGHUM AREA (1000 ha)": {
+      "lower": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "As SORGHUM AREA (1000 ha) decreases below its lowest observed value, RICE YIELD (Kg per ha) has no clear direction. Total sorghum area aggregates kharif and rabi; low sorghum area could mean rice-dominant or other-crop-dominant districts.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.3,
+        "direction": -1,
+        "rationale": "Large sorghum area indicates dryland districts where rice yields tend to be lower.",
+        "regime": "decelerating"
+      }
+    },
+    "SORGHUM PRODUCTION (1000 tons)": {
+      "lower": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "As SORGHUM PRODUCTION (1000 tons) decreases below its lowest observed value, RICE YIELD (Kg per ha) has no clear direction. No direct mechanism.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.3,
+        "direction": -1,
+        "rationale": "Same reasoning as sorghum area.",
+        "regime": "decelerating"
+      }
+    },
+    "SORGHUM YIELD (Kg per ha)": {
+      "lower": {
+        "confidence": 0.5,
+        "direction": -1,
+        "rationale": "As SORGHUM YIELD (Kg per ha) decreases below its lowest observed value, RICE YIELD (Kg per ha) falls. Sorghum yield proxies district agricultural productivity; very low values signal poor conditions for all crops including rice.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Ambiguous relationship with rice yield; abstain.",
+        "regime": "steady"
+      }
+    },
+    "SOYABEAN AREA (1000 ha)": {
+      "lower": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "As SOYABEAN AREA (1000 ha) decreases below its lowest observed value, RICE YIELD (Kg per ha) has no clear direction. Soyabean is concentrated in Madhya Pradesh and Maharashtra; low area could mean any other type of district.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Soyabean is grown in central India in diverse conditions; ambiguous link to rice yield.",
+        "regime": "steady"
+      }
+    },
+    "SOYABEAN PRODUCTION (1000 tons)": {
+      "lower": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "As SOYABEAN PRODUCTION (1000 tons) decreases below its lowest observed value, RICE YIELD (Kg per ha) has no clear direction. No direct mechanism.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Ambiguous link; abstain.",
+        "regime": "steady"
+      }
+    },
+    "SOYABEAN YIELD (Kg per ha)": {
+      "lower": {
+        "confidence": 0.4,
+        "direction": -1,
+        "rationale": "As SOYABEAN YIELD (Kg per ha) decreases below its lowest observed value, RICE YIELD (Kg per ha) falls. Very low soyabean yield signals poor agricultural conditions correlated with lower rice yields.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Ambiguous link; abstain.",
+        "regime": "steady"
+      }
+    },
+    "SUGARCANE AREA (1000 ha)": {
+      "lower": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "As SUGARCANE AREA (1000 ha) decreases below its lowest observed value, RICE YIELD (Kg per ha) has no clear direction. Low sugarcane area could mean any type of district; no clear directional link to rice yield.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.4,
+        "direction": 1,
+        "rationale": "Sugarcane requires high water availability; large sugarcane area signals irrigated, water-rich districts that also support higher rice yields.",
+        "regime": "decelerating"
+      }
+    },
+    "SUGARCANE PRODUCTION (1000 tons)": {
+      "lower": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "As SUGARCANE PRODUCTION (1000 tons) decreases below its lowest observed value, RICE YIELD (Kg per ha) has no clear direction. No direct mechanism.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.4,
+        "direction": 1,
+        "rationale": "Same reasoning as sugarcane area; irrigation infrastructure benefits rice too.",
+        "regime": "decelerating"
+      }
+    },
+    "SUGARCANE YIELD (Kg per ha)": {
+      "lower": {
+        "confidence": 0.5,
+        "direction": -1,
+        "rationale": "As SUGARCANE YIELD (Kg per ha) decreases below its lowest observed value, RICE YIELD (Kg per ha) falls. Very low sugarcane yield signals poor agricultural conditions (water stress, poor management) correlated with lower rice yields.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.35,
+        "direction": 1,
+        "rationale": "Higher sugarcane yield signals good irrigation and input use, weakly associated with higher rice yield.",
+        "regime": "decelerating"
+      }
+    },
+    "SUNFLOWER AREA (1000 ha)": {
+      "lower": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "As SUNFLOWER AREA (1000 ha) decreases below its lowest observed value, RICE YIELD (Kg per ha) has no clear direction. Sunflower is grown in diverse conditions; low area has no clear directional link to rice yield.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.25,
+        "direction": -1,
+        "rationale": "Sunflower is a dryland/semi-arid crop; large area weakly signals conditions less favorable for rice.",
+        "regime": "decelerating"
+      }
+    },
+    "SUNFLOWER PRODUCTION (1000 tons)": {
+      "lower": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "As SUNFLOWER PRODUCTION (1000 tons) decreases below its lowest observed value, RICE YIELD (Kg per ha) has no clear direction. No direct mechanism.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.25,
+        "direction": -1,
+        "rationale": "Same reasoning as sunflower area.",
+        "regime": "decelerating"
+      }
+    },
+    "SUNFLOWER YIELD (Kg per ha)": {
+      "lower": {
+        "confidence": 0.4,
+        "direction": -1,
+        "rationale": "As SUNFLOWER YIELD (Kg per ha) decreases below its lowest observed value, RICE YIELD (Kg per ha) falls. Very low sunflower yield signals poor agricultural conditions correlated with lower rice yields.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Ambiguous link; abstain.",
+        "regime": "steady"
+      }
+    },
+    "VEGETABLES AREA (1000 ha)": {
+      "lower": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "As VEGETABLES AREA (1000 ha) decreases below its lowest observed value, RICE YIELD (Kg per ha) has no clear direction. Vegetables area is a minor land use; low area has no clear directional link to rice yield.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.3,
+        "direction": 1,
+        "rationale": "Vegetable cultivation signals irrigated, intensively farmed districts that may also achieve higher rice yields.",
+        "regime": "decelerating"
+      }
+    },
+    "WHEAT AREA (1000 ha)": {
+      "lower": {
+        "confidence": 0.4,
+        "direction": 0,
+        "rationale": "As WHEAT AREA (1000 ha) decreases below its lowest observed value, RICE YIELD (Kg per ha) has no clear direction. Wheat area and rice yield are both district-level agricultural indicators; low wheat area could reflect arid/non-irrigated districts where rice is also low, or rice-dominant districts where wheat is minimal. No consistent directional mechanism.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Wheat area competes with rice for land in some regions but the relationship is indirect and confounded by geography; no clear directional prior.",
+        "regime": "steady"
+      }
+    },
+    "WHEAT PRODUCTION (1000 tons)": {
+      "lower": {
+        "confidence": 0.35,
+        "direction": 0,
+        "rationale": "As WHEAT PRODUCTION (1000 tons) decreases below its lowest observed value, RICE YIELD (Kg per ha) has no clear direction. Low wheat production could reflect low area or low yield; no direct mechanism linking it to rice yield.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Wheat production reflects agro-climatic conditions that may correlate with rice productivity, but the relationship is ambiguous.",
+        "regime": "steady"
+      }
+    },
+    "WHEAT YIELD (Kg per ha)": {
+      "lower": {
+        "confidence": 0.6,
+        "direction": -1,
+        "rationale": "As WHEAT YIELD (Kg per ha) decreases below its lowest observed value, RICE YIELD (Kg per ha) falls. Wheat yield is a proxy for district-level agricultural productivity (soil quality, irrigation, inputs). Very low wheat yield signals poor agricultural conditions that would also depress rice yield.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.4,
+        "direction": 1,
+        "rationale": "Higher wheat yield signals better agro-climatic conditions and farming practices, which may weakly lift rice yield too, but effect likely saturates.",
+        "regime": "decelerating"
+      }
+    }
+  },
+  "target": {
+    "lower": 0.0,
+    "rationale": "Rice yield is a physically non-negative quantity (kg per ha cannot be negative), but has no fixed upper bound by definition.",
+    "support": "lower",
+    "upper": null
+  }
+}

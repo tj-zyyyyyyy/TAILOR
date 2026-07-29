@@ -1,0 +1,19 @@
+{
+  "dataset_key": "cars_msrp",
+  "dataset_label": "Used Car MSRP (Extended)",
+  "types": {
+    "model_year": "Categorical",
+    "miles_per_gallon": "Continuous",
+    "premium_version": "Binary",
+    "collection_car": "Binary"
+  },
+  "meta": {
+    "model": "global.anthropic.claude-sonnet-4-6",
+    "provider": "aws_bedrock",
+    "prompt_version": "v3-types",
+    "elicited_utc": "2026-07-26T09:27:01+00:00",
+    "saw_target_values": false,
+    "n_continuous": 1,
+    "n_columns": 4
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "dataset_key": "big_mart",
+  "dataset_label": "Big Mart Sales",
+  "feature_rules": {
+    "Item_MRP": {
+      "lower": {
+        "confidence": 0.65,
+        "direction": -1,
+        "rationale": "As Item_MRP decreases below its lowest observed value, Item_Outlet_Sales falls. MRP (maximum retail price) is a strong driver of revenue per unit; at very low prices, even if unit volume is maintained, total sales value shrinks. Below the observed minimum, revenue contribution per item approaches zero, pulling sales down, though the effect decelerates as price nears zero.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.7,
+        "direction": -1,
+        "rationale": "At high maximum retail price, demand elasticity dominates: unit sales fall enough that outlet sales decline with further price increases beyond the observed range, at a roughly constant rate.",
+        "regime": "steady"
+      }
+    },
+    "Item_Visibility": {
+      "lower": {
+        "confidence": 0.45,
+        "direction": 0,
+        "rationale": "As Item_Visibility decreases below its lowest observed value, Item_Outlet_Sales has no clear direction. Near-zero visibility already represents minimal shelf presence; going further below the minimum (approaching zero) does not add meaningful signal \u2014 sales could be driven by other factors like brand loyalty, and the floor is already near zero.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.55,
+        "direction": -1,
+        "rationale": "Very high shelf visibility flags slow-moving items in retail; beyond the observed range this negative association with sales intensifies as the highest-visibility allocations concentrate on the weakest sellers.",
+        "regime": "accelerating"
+      }
+    },
+    "Item_Weight": {
+      "lower": {
+        "confidence": 0.4,
+        "direction": 0,
+        "rationale": "As Item_Weight decreases below its lowest observed value, Item_Outlet_Sales has no clear direction. Item weight is a physical product attribute with no strong causal link to sales volume; very light items span many categories (spices, sachets) with highly variable demand, so no consistent directional signal exists at the low end.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Item weight is a product attribute with no strong theoretical link to sales beyond observed range; abstaining from directional claim.",
+        "regime": "steady"
+      }
+    }
+  },
+  "target": {
+    "lower": null,
+    "rationale": "identity-transform ablation",
+    "support": "real",
+    "upper": null
+  }
+}

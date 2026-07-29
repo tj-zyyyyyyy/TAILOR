@@ -1,0 +1,208 @@
+{
+  "dataset_key": "automobile_price",
+  "dataset_label": "Automobile Price",
+  "feature_rules": {
+    "bore": {
+      "lower": {
+        "confidence": 0.5,
+        "direction": -1,
+        "rationale": "As bore decreases below its lowest observed value, price falls. Very small bore indicates small displacement economy engines typically found in lower-priced vehicles.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.35,
+        "direction": 1,
+        "rationale": "Larger bore can indicate larger displacement and higher performance, weakly associated with higher price, but the relationship is indirect and likely levels off.",
+        "regime": "decelerating"
+      }
+    },
+    "city-mpg": {
+      "lower": {
+        "confidence": 0.4,
+        "direction": 0,
+        "rationale": "As city-mpg decreases below its lowest observed value, price has no clear direction. Very low city-mpg could reflect large luxury or high-performance vehicles (high price) or simply inefficient cheap cars; direction is ambiguous.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.65,
+        "direction": -1,
+        "rationale": "Same logic as highway-mpg: very high city MPG signals economy/compact vehicles. Price declines further but levels off as it approaches the floor of economy-car pricing.",
+        "regime": "decelerating"
+      }
+    },
+    "compression-ratio": {
+      "lower": {
+        "confidence": 0.35,
+        "direction": 0,
+        "rationale": "As compression-ratio decreases below its lowest observed value, price has no clear direction. Very low compression ratios are unusual and don't map cleanly to a price direction.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Compression ratios beyond the observed maximum are physically unusual for production cars, which already include diesel extremes. No reliable directional extrapolation.",
+        "regime": "steady"
+      }
+    },
+    "curb-weight": {
+      "lower": {
+        "confidence": 0.7,
+        "direction": -1,
+        "rationale": "As curb-weight decreases below its lowest observed value, price falls. Very light vehicles are typically small economy cars with lower prices.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.65,
+        "direction": 1,
+        "rationale": "Heavier vehicles tend to be larger and more expensive, but beyond the observed maximum the relationship flattens as weight reflects utility/SUV bulk rather than luxury content.",
+        "regime": "decelerating"
+      }
+    },
+    "engine-size": {
+      "lower": {
+        "confidence": 0.75,
+        "direction": -1,
+        "rationale": "As engine-size decreases below its lowest observed value, price falls. Very small engines are found in economy/entry-level cars with lower prices; price approaches a floor.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.75,
+        "direction": 1,
+        "rationale": "Engine displacement is a strong positive driver of price. Beyond the observed maximum, vehicles are large luxury or performance cars, and price tends to rise steeply with displacement.",
+        "regime": "accelerating"
+      }
+    },
+    "height": {
+      "lower": {
+        "confidence": 0.35,
+        "direction": 0,
+        "rationale": "As height decreases below its lowest observed value, price has no clear direction. Very low height could indicate sports cars (high price) or small economy cars (low price); direction is ambiguous.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Vehicle height beyond the observed max would indicate very tall SUVs/vans; the price relationship is ambiguous and non-monotonic. Abstaining.",
+        "regime": "steady"
+      }
+    },
+    "highway-mpg": {
+      "lower": {
+        "confidence": 0.4,
+        "direction": 0,
+        "rationale": "As highway-mpg decreases below its lowest observed value, price has no clear direction. Very low highway-mpg could indicate large luxury vehicles or performance cars (high price) or old inefficient economy cars (low price); direction is ambiguous.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.65,
+        "direction": -1,
+        "rationale": "Higher highway MPG generally correlates with smaller, less expensive economy cars. Beyond the observed max, price likely continues to fall but at a diminishing rate as ultra-efficient vehicles cluster in a narrow economy segment.",
+        "regime": "decelerating"
+      }
+    },
+    "horsepower": {
+      "lower": {
+        "confidence": 0.7,
+        "direction": -1,
+        "rationale": "As horsepower decreases below its lowest observed value, price falls. Very low horsepower corresponds to minimal, economy-grade vehicles which are priced lower; price approaches a floor.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.75,
+        "direction": 1,
+        "rationale": "Higher horsepower strongly drives price upward, especially at the high end where performance vehicles command premium pricing. Beyond the observed maximum, the price-horsepower relationship tends to steepen (supercar territory).",
+        "regime": "accelerating"
+      }
+    },
+    "length": {
+      "lower": {
+        "confidence": 0.65,
+        "direction": -1,
+        "rationale": "As length decreases below its lowest observed value, price falls. Very short vehicles are typically small economy cars with lower prices.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.55,
+        "direction": 1,
+        "rationale": "Longer vehicles are generally larger and more expensive, but beyond the observed maximum, which is already full-size, the marginal price effect diminishes.",
+        "regime": "decelerating"
+      }
+    },
+    "normalized-losses": {
+      "lower": {
+        "confidence": 0.4,
+        "direction": 0,
+        "rationale": "As normalized-losses decreases below its lowest observed value, price has no clear direction. Low normalized losses could reflect safe, well-built expensive cars or simply cheap cars that are rarely driven; the price relationship is not clearly monotone.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.5,
+        "direction": 1,
+        "rationale": "Higher normalized losses indicate riskier/more expensive-to-insure vehicles, which tend to be pricier. Beyond the observed maximum, price likely continues to rise at a roughly steady rate.",
+        "regime": "steady"
+      }
+    },
+    "peak-rpm": {
+      "lower": {
+        "confidence": 0.35,
+        "direction": 0,
+        "rationale": "As peak-rpm decreases below its lowest observed value, price has no clear direction. Very low peak-rpm could indicate large diesel or luxury engines; the price relationship is not clearly monotone at this end.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Peak RPM has a complex relationship with price \u2014 high-revving engines appear in both economy cars and sports cars. No reliable directional prior beyond the observed range.",
+        "regime": "steady"
+      }
+    },
+    "stroke": {
+      "lower": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "As stroke decreases below its lowest observed value, price has no clear direction. Stroke is a technical engine dimension with no clear monotone price relationship at extremes.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Stroke is an engine geometry parameter with no clear monotonic price relationship beyond the observed range. Abstaining.",
+        "regime": "steady"
+      }
+    },
+    "wheel-base": {
+      "lower": {
+        "confidence": 0.65,
+        "direction": -1,
+        "rationale": "As wheel-base decreases below its lowest observed value, price falls. Very short wheelbase indicates small economy cars which are lower priced.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.6,
+        "direction": 1,
+        "rationale": "Longer wheelbase correlates with larger, more expensive vehicles. Beyond the observed maximum the effect likely continues but at a slower rate as it enters full-size luxury territory.",
+        "regime": "decelerating"
+      }
+    },
+    "width": {
+      "lower": {
+        "confidence": 0.6,
+        "direction": -1,
+        "rationale": "As width decreases below its lowest observed value, price falls. Very narrow vehicles are typically small economy cars with lower prices.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.5,
+        "direction": 1,
+        "rationale": "Wider vehicles tend to be larger and pricier, but beyond the observed maximum the relationship weakens as width is constrained by road/regulatory standards.",
+        "regime": "decelerating"
+      }
+    }
+  },
+  "target": {
+    "lower": null,
+    "rationale": "identity-transform ablation",
+    "support": "real",
+    "upper": null
+  }
+}

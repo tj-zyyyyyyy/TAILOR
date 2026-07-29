@@ -1,0 +1,33 @@
+{
+  "dataset_key": "kc_house",
+  "dataset_label": "King County House Sales",
+  "types": {
+    "bedrooms": "Integer",
+    "bathrooms": "Continuous",
+    "sqft_living": "Continuous",
+    "sqft_lot": "Continuous",
+    "floors": "Continuous",
+    "waterfront": "Binary",
+    "view": "Categorical",
+    "condition": "Categorical",
+    "grade": "Categorical",
+    "sqft_above": "Continuous",
+    "sqft_basement": "Continuous",
+    "yr_built": "Integer",
+    "yr_renovated": "Integer",
+    "zipcode": "Categorical",
+    "lat": "Continuous",
+    "long": "Continuous",
+    "sqft_living15": "Continuous",
+    "sqft_lot15": "Continuous"
+  },
+  "meta": {
+    "model": "global.anthropic.claude-sonnet-4-6",
+    "provider": "aws_bedrock",
+    "prompt_version": "v3-types",
+    "elicited_utc": "2026-07-26T09:25:47+00:00",
+    "saw_target_values": false,
+    "n_continuous": 10,
+    "n_columns": 18
+  }
+}

@@ -1,0 +1,22 @@
+
+dataset_name,uae_used_cars_10k
+row_count * column_count,10000 * 12
+
+column_name,inferred_type,missing_values,mean,median,standard_deviation,min,q1,q3,max,range,iqr
+Make,categorical,0,,,,,,,,,
+Model,text,0,3567.92631579,57,22506.5288212,3,6,308,156159,156156,302
+Year,numeric,0,2014.4728,2014,5.79083875974,2005,2009,2019,2024,19,10
+Price,numeric,0,245234.5079,102766,470977.346779,7183,50352.5,231248,14686975,14679792,180895.5
+Mileage,numeric,0,155161.8717,154370.5,83681.8589832,10006,82904,227551.25,299996,289990,144647.25
+Body Type,categorical,0,,,,,,,,,
+Cylinders,categorical,105,6.22031488065,6,1.933135038,3,4,8,12,9,4
+Transmission,categorical,0,,,,,,,,,
+Fuel Type,categorical,0,,,,,,,,,
+Color,categorical,0,,,,,,,,,
+Location,categorical,0,,,,,,,,,
+Description,text,0,,,,,,,,,
+
+
+
+
+

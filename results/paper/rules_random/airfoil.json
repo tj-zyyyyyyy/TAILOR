@@ -1,0 +1,54 @@
+{
+  "dataset_key": "airfoil",
+  "dataset_label": "Airfoil Self-Noise",
+  "feature_rules": {
+    "chord-length": {
+      "lower": {
+        "confidence": 1.0,
+        "direction": -1,
+        "rationale": "random control",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 1.0,
+        "direction": -1,
+        "rationale": "random control",
+        "regime": "decelerating"
+      }
+    },
+    "free-stream-velocity": {
+      "lower": {
+        "confidence": 1.0,
+        "direction": 1,
+        "rationale": "random control",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 1.0,
+        "direction": 1,
+        "rationale": "random control",
+        "regime": "steady"
+      }
+    },
+    "suction-side-displacement-thickness": {
+      "lower": {
+        "confidence": 1.0,
+        "direction": 1,
+        "rationale": "random control",
+        "regime": "turning"
+      },
+      "upper": {
+        "confidence": 1.0,
+        "direction": 1,
+        "rationale": "random control",
+        "regime": "steady"
+      }
+    }
+  },
+  "target": {
+    "lower": null,
+    "rationale": "Sound pressure level in dB is a logarithmic scale with no fixed operative upper or lower bound in this experimental context; it can take any real value depending on measurement reference and conditions.",
+    "support": "real",
+    "upper": null
+  }
+}

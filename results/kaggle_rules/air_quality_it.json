@@ -1,0 +1,180 @@
+{
+  "dataset_key": "air_quality_it",
+  "dataset_label": "Air Quality (Italian City)",
+  "feature_rules": {
+    "AH": {
+      "lower": {
+        "confidence": 0.6,
+        "direction": 1,
+        "rationale": "As AH decreases below its lowest observed value, CO(GT) rises. Very low absolute humidity typically corresponds to cold, dry winter conditions with stable boundary layers and increased heating combustion, raising CO.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.5,
+        "direction": -1,
+        "rationale": "Absolute humidity correlates with warmer, more convective conditions that disperse pollutants; mild negative association expected, levelling off at high AH values.",
+        "regime": "decelerating"
+      }
+    },
+    "C6H6(GT)": {
+      "lower": {
+        "confidence": 0.82,
+        "direction": -1,
+        "rationale": "As C6H6(GT) decreases below its lowest observed value, CO(GT) falls. Benzene is a traffic-related pollutant strongly correlated with CO; lower benzene indicates lower traffic/combustion activity.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.75,
+        "direction": 1,
+        "rationale": "Benzene is a co-pollutant from traffic/combustion, closely correlated with CO; roughly linear positive relationship expected to persist into the tail.",
+        "regime": "steady"
+      }
+    },
+    "NMHC(GT)": {
+      "lower": {
+        "confidence": 0.75,
+        "direction": -1,
+        "rationale": "As NMHC(GT) decreases below its lowest observed value, CO(GT) falls. NMHC and CO are co-emitted from combustion; lower NMHC implies lower overall combustion activity and thus lower CO.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.65,
+        "direction": 1,
+        "rationale": "NMHC co-emitted with CO from combustion; positive association expected but relationship weakens at extreme concentrations due to differing source profiles.",
+        "regime": "decelerating"
+      }
+    },
+    "NO2(GT)": {
+      "lower": {
+        "confidence": 0.5,
+        "direction": 0,
+        "rationale": "As NO2(GT) decreases below its lowest observed value, CO(GT) has no clear direction. NO2 can be secondary (photochemical) or primary; very low NO2 could reflect either clean air or high ozone titration, making CO direction ambiguous.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.55,
+        "direction": 1,
+        "rationale": "NO2 shares traffic/combustion sources with CO but also forms via oxidation; moderate positive association expected, levelling off at extremes.",
+        "regime": "decelerating"
+      }
+    },
+    "NOx(GT)": {
+      "lower": {
+        "confidence": 0.78,
+        "direction": -1,
+        "rationale": "As NOx(GT) decreases below its lowest observed value, CO(GT) falls. NOx and CO are both combustion by-products; lower NOx implies lower traffic/combustion intensity and lower CO.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.65,
+        "direction": 1,
+        "rationale": "NOx and CO share combustion sources; positive association expected, but at very high NOx the relationship may weaken due to different combustion regimes.",
+        "regime": "decelerating"
+      }
+    },
+    "PT08.S1(CO)": {
+      "lower": {
+        "confidence": 0.85,
+        "direction": -1,
+        "rationale": "As PT08.S1(CO) decreases below its lowest observed value, CO(GT) falls. This tin-oxide sensor resistance is calibrated to track CO; lower sensor response implies lower CO concentration, approaching zero asymptotically.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.85,
+        "direction": 1,
+        "rationale": "Sensor response to CO is the primary proxy; strong positive relationship expected, but sensor saturation causes levelling off at high readings.",
+        "regime": "decelerating"
+      }
+    },
+    "PT08.S2(NMHC)": {
+      "lower": {
+        "confidence": 0.72,
+        "direction": -1,
+        "rationale": "As PT08.S2(NMHC) decreases below its lowest observed value, CO(GT) falls. NMHC sensor response tracks hydrocarbon pollution; lower response implies cleaner air and lower CO.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.7,
+        "direction": 1,
+        "rationale": "NMHC sensor signal correlates with combustion pollutants including CO; positive but likely saturating relationship at high sensor values.",
+        "regime": "decelerating"
+      }
+    },
+    "PT08.S3(NOx)": {
+      "lower": {
+        "confidence": 0.65,
+        "direction": 1,
+        "rationale": "As PT08.S3(NOx) decreases below its lowest observed value, CO(GT) rises. The NOx sensor (tungsten oxide) has an inverse response: resistance decreases as NOx increases, so very low sensor values correspond to high NOx and likely high CO.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.6,
+        "direction": -1,
+        "rationale": "This sensor is inversely calibrated relative to NOx in the dataset; higher sensor values tend to correspond to lower pollutant loads, suggesting negative direction for CO as well.",
+        "regime": "steady"
+      }
+    },
+    "PT08.S4(NO2)": {
+      "lower": {
+        "confidence": 0.65,
+        "direction": -1,
+        "rationale": "As PT08.S4(NO2) decreases below its lowest observed value, CO(GT) falls. Lower NO2 sensor response indicates lower pollution load overall, consistent with lower CO.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.6,
+        "direction": 1,
+        "rationale": "NO2 sensor signal positively associated with overall pollution load including CO; relationship likely decelerates at high sensor values.",
+        "regime": "decelerating"
+      }
+    },
+    "PT08.S5(O3)": {
+      "lower": {
+        "confidence": 0.5,
+        "direction": 0,
+        "rationale": "As PT08.S5(O3) decreases below its lowest observed value, CO(GT) has no clear direction. Ozone is a secondary pollutant inversely related to primary pollutants like CO in some regimes but the relationship is non-linear and depends on photochemistry.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.4,
+        "direction": 0,
+        "rationale": "Ozone has a complex relationship with CO: high ozone can indicate photochemical activity that consumes CO, but both can be elevated in polluted conditions; direction is ambiguous, possible turning behavior.",
+        "regime": "turning"
+      }
+    },
+    "RH": {
+      "lower": {
+        "confidence": 0.4,
+        "direction": 0,
+        "rationale": "As RH decreases below its lowest observed value, CO(GT) has no clear direction. Very low humidity has competing effects on CO: drier air can enhance mixing but also correlates with certain meteorological regimes; no clear monotone relationship.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.35,
+        "direction": 0,
+        "rationale": "Relative humidity has indirect effects on CO via atmospheric stability and chemistry; direction is uncertain, abstaining from a strong directional claim.",
+        "regime": "steady"
+      }
+    },
+    "T": {
+      "lower": {
+        "confidence": 0.7,
+        "direction": 1,
+        "rationale": "As T decreases below its lowest observed value, CO(GT) rises. Very cold temperatures increase heating combustion, reduce atmospheric mixing (stable boundary layer), and slow CO oxidation, all raising CO concentrations.",
+        "regime": "accelerating"
+      },
+      "upper": {
+        "confidence": 0.6,
+        "direction": -1,
+        "rationale": "Higher temperatures promote atmospheric mixing and CO oxidation, reducing ground-level CO; negative association expected to level off at extreme heat.",
+        "regime": "decelerating"
+      }
+    }
+  },
+  "target": {
+    "lower": 0.0,
+    "rationale": "CO concentration is a physically non-negative quantity (cannot be below zero); no fixed upper bound applies operationally.",
+    "support": "lower",
+    "upper": null
+  }
+}

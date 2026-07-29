@@ -1,0 +1,26 @@
+{
+  "dataset_key": "cars_scraped",
+  "dataset_label": "Used Car Prices (Web-Scraped)",
+  "feature_rules": {
+    "miles": {
+      "lower": {
+        "confidence": 1.0,
+        "direction": -1,
+        "rationale": "random control",
+        "regime": "accelerating"
+      },
+      "upper": {
+        "confidence": 1.0,
+        "direction": -1,
+        "rationale": "random control",
+        "regime": "accelerating"
+      }
+    }
+  },
+  "target": {
+    "lower": 0.0,
+    "rationale": "Car prices are non-negative monetary amounts by definition; no fixed upper bound exists.",
+    "support": "lower",
+    "upper": null
+  }
+}

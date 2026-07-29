@@ -1,0 +1,1622 @@
+{
+  "dataset_key": "power_gen",
+  "dataset_label": "Power Plant Generator Output",
+  "feature_rules": {
+    "1CORNER BURNER TILTING DRIVE  FB(deg)": {
+      "lower": {
+        "confidence": 0.35,
+        "direction": 0,
+        "rationale": "As 1CORNER BURNER TILTING DRIVE  FB(deg) decreases below its lowest observed value, GENERATOR MW has no clear direction. Burner tilt angle affects flame position and steam temperature distribution but not directly total heat input; MW effect is indirect and non-monotone.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Burner tilt affects flame position and heat distribution; effect on total output beyond observed range is unclear.",
+        "regime": "steady"
+      }
+    },
+    "1RY RHTR O/L TEMP 1": {
+      "lower": {
+        "confidence": 0.65,
+        "direction": -1,
+        "rationale": "As 1RY RHTR O/L TEMP 1 decreases below its lowest observed value, GENERATOR MW falls. Lower primary reheater outlet temperature indicates lower heat input to the reheater, correlating with lower load and MW.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.55,
+        "direction": 1,
+        "rationale": "Higher reheater outlet temperature improves cycle efficiency; positive effect that tapers off.",
+        "regime": "decelerating"
+      }
+    },
+    "1RY RHTR O/L TEMP 2": {
+      "lower": {
+        "confidence": 0.65,
+        "direction": -1,
+        "rationale": "As 1RY RHTR O/L TEMP 2 decreases below its lowest observed value, GENERATOR MW falls. Lower primary reheater outlet temperature indicates lower heat input and load.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.55,
+        "direction": 1,
+        "rationale": "Same reasoning as 1RY RHTR outlet temperature 1.",
+        "regime": "decelerating"
+      }
+    },
+    "1RY SH DSH FW FLOW": {
+      "lower": {
+        "confidence": 0.4,
+        "direction": 0,
+        "rationale": "As 1RY SH DSH FW FLOW decreases below its lowest observed value, GENERATOR MW has no clear direction. Primary superheater desuperheater feedwater flow controls steam temperature, not directly steam mass flow to turbine; MW effect is indirect and ambiguous.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.45,
+        "direction": -1,
+        "rationale": "Desuperheater feedwater flow cools steam; excessive cooling beyond observed range could reduce steam enthalpy and output, but effect is indirect.",
+        "regime": "decelerating"
+      }
+    },
+    "2CORNER BURNER TILTING DRIVE FB(deg)": {
+      "lower": {
+        "confidence": 0.35,
+        "direction": 0,
+        "rationale": "As 2CORNER BURNER TILTING DRIVE FB(deg) decreases below its lowest observed value, GENERATOR MW has no clear direction. Burner tilt affects flame position and temperature profile, not directly total MW.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.15,
+        "direction": 0,
+        "rationale": "Near-constant in observed range; extrapolation effect on output is highly uncertain.",
+        "regime": "steady"
+      }
+    },
+    "2RY RH-A I/L STM TEMP": {
+      "lower": {
+        "confidence": 0.65,
+        "direction": -1,
+        "rationale": "As 2RY RH-A I/L STM TEMP decreases below its lowest observed value, GENERATOR MW falls. Lower secondary reheater inlet temperature indicates lower heat absorption in earlier stages and lower load.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.5,
+        "direction": 1,
+        "rationale": "Higher secondary reheater inlet temperature indicates more energy in reheat steam; modest positive effect on output.",
+        "regime": "decelerating"
+      }
+    },
+    "2RY RH-A O/L TEMP": {
+      "lower": {
+        "confidence": 0.7,
+        "direction": -1,
+        "rationale": "As 2RY RH-A O/L TEMP decreases below its lowest observed value, GENERATOR MW falls. Lower secondary reheater outlet temperature reduces reheat steam enthalpy and turbine work.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.6,
+        "direction": 1,
+        "rationale": "Higher reheater outlet temperature directly improves turbine work; positive effect that tapers near design limits.",
+        "regime": "decelerating"
+      }
+    },
+    "2RY RH-B I/L STM TEMP": {
+      "lower": {
+        "confidence": 0.65,
+        "direction": -1,
+        "rationale": "As 2RY RH-B I/L STM TEMP decreases below its lowest observed value, GENERATOR MW falls. Lower secondary reheater inlet temperature indicates lower heat absorption and load.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.5,
+        "direction": 1,
+        "rationale": "Same reasoning as 2RY RH-A inlet steam temperature.",
+        "regime": "decelerating"
+      }
+    },
+    "2RY RH-B O/L TEMP": {
+      "lower": {
+        "confidence": 0.7,
+        "direction": -1,
+        "rationale": "As 2RY RH-B O/L TEMP decreases below its lowest observed value, GENERATOR MW falls. Lower secondary reheater outlet temperature reduces reheat steam enthalpy and turbine work.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.6,
+        "direction": 1,
+        "rationale": "Same reasoning as 2RY RH-A outlet temperature.",
+        "regime": "decelerating"
+      }
+    },
+    "2RY SH A I/L STM TEMP": {
+      "lower": {
+        "confidence": 0.65,
+        "direction": -1,
+        "rationale": "As 2RY SH A I/L STM TEMP decreases below its lowest observed value, GENERATOR MW falls. Lower secondary superheater inlet steam temperature indicates lower heat absorption in earlier stages, correlating with lower load and MW.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.55,
+        "direction": 1,
+        "rationale": "Higher secondary superheater inlet steam temperature indicates more heat absorption upstream; modest positive effect on output that levels off.",
+        "regime": "decelerating"
+      }
+    },
+    "2RY SH A O/L TEMP": {
+      "lower": {
+        "confidence": 0.7,
+        "direction": -1,
+        "rationale": "As 2RY SH A O/L TEMP decreases below its lowest observed value, GENERATOR MW falls. Lower secondary superheater outlet temperature reduces steam enthalpy entering the next stage, reducing turbine work and MW.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.6,
+        "direction": 1,
+        "rationale": "Higher superheater outlet temperature improves thermodynamic efficiency; gains taper off near metallurgical limits.",
+        "regime": "decelerating"
+      }
+    },
+    "2RY SH B I/L STM TEMP": {
+      "lower": {
+        "confidence": 0.65,
+        "direction": -1,
+        "rationale": "As 2RY SH B I/L STM TEMP decreases below its lowest observed value, GENERATOR MW falls. Lower secondary superheater inlet steam temperature indicates lower heat absorption and load.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.55,
+        "direction": 1,
+        "rationale": "Same reasoning as 2RY SH A inlet steam temperature.",
+        "regime": "decelerating"
+      }
+    },
+    "2RY SH B O/L TEMP": {
+      "lower": {
+        "confidence": 0.7,
+        "direction": -1,
+        "rationale": "As 2RY SH B O/L TEMP decreases below its lowest observed value, GENERATOR MW falls. Lower secondary superheater outlet temperature reduces steam enthalpy and turbine work.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.6,
+        "direction": 1,
+        "rationale": "Same reasoning as 2RY SH A outlet temperature.",
+        "regime": "decelerating"
+      }
+    },
+    "2RY SH DSH FW FLOW": {
+      "lower": {
+        "confidence": 0.4,
+        "direction": 0,
+        "rationale": "As 2RY SH DSH FW FLOW decreases below its lowest observed value, GENERATOR MW has no clear direction. Secondary superheater desuperheater flow controls steam temperature; indirect and ambiguous MW effect.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.45,
+        "direction": -1,
+        "rationale": "Same reasoning as primary superheater desuperheater flow.",
+        "regime": "decelerating"
+      }
+    },
+    "3CORNER BURNER TILTING DRIVE FB(deg)": {
+      "lower": {
+        "confidence": 0.35,
+        "direction": 0,
+        "rationale": "As 3CORNER BURNER TILTING DRIVE FB(deg) decreases below its lowest observed value, GENERATOR MW has no clear direction. Burner tilt affects flame position and temperature profile, not directly total MW.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Burner tilt effect on output is indirect and ambiguous beyond observed range.",
+        "regime": "steady"
+      }
+    },
+    "3RY SH A I/L TEMP": {
+      "lower": {
+        "confidence": 0.65,
+        "direction": -1,
+        "rationale": "As 3RY SH A I/L TEMP decreases below its lowest observed value, GENERATOR MW falls. Lower tertiary superheater inlet temperature indicates lower heat absorption in earlier stages and lower load.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.55,
+        "direction": 1,
+        "rationale": "Higher tertiary superheater inlet temperature indicates more heat in steam cycle; positive but tapering effect on output.",
+        "regime": "decelerating"
+      }
+    },
+    "3RY SH B I/L TEMP": {
+      "lower": {
+        "confidence": 0.65,
+        "direction": -1,
+        "rationale": "As 3RY SH B I/L TEMP decreases below its lowest observed value, GENERATOR MW falls. Lower tertiary superheater inlet temperature indicates lower heat absorption and load.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.55,
+        "direction": 1,
+        "rationale": "Same reasoning as 3RY SH A inlet temperature.",
+        "regime": "decelerating"
+      }
+    },
+    "4CORNER BURNER TILTING DRIVE FB(deg)": {
+      "lower": {
+        "confidence": 0.35,
+        "direction": 0,
+        "rationale": "As 4CORNER BURNER TILTING DRIVE FB(deg) decreases below its lowest observed value, GENERATOR MW has no clear direction. Burner tilt affects flame position and temperature profile, not directly total MW.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Same reasoning as other burner tilt features.",
+        "regime": "steady"
+      }
+    },
+    "5CORNER BURNER TILTING DRIVE FB(deg)": {
+      "lower": {
+        "confidence": 0.35,
+        "direction": 0,
+        "rationale": "As 5CORNER BURNER TILTING DRIVE FB(deg) decreases below its lowest observed value, GENERATOR MW has no clear direction. Burner tilt affects flame position and temperature profile, not directly total MW.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Same reasoning as other burner tilt features.",
+        "regime": "steady"
+      }
+    },
+    "6CORNER BURNER TILTING DRIVE FB(deg)": {
+      "lower": {
+        "confidence": 0.35,
+        "direction": 0,
+        "rationale": "As 6CORNER BURNER TILTING DRIVE FB(deg) decreases below its lowest observed value, GENERATOR MW has no clear direction. Burner tilt affects flame position and temperature profile, not directly total MW.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.1,
+        "direction": 0,
+        "rationale": "Constant in observed data; no variation to extrapolate from.",
+        "regime": "steady"
+      }
+    },
+    "7CORNER BURNER TILTING DRIVE FB(deg)": {
+      "lower": {
+        "confidence": 0.35,
+        "direction": 0,
+        "rationale": "As 7CORNER BURNER TILTING DRIVE FB(deg) decreases below its lowest observed value, GENERATOR MW has no clear direction. Burner tilt affects flame position and temperature profile, not directly total MW.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.1,
+        "direction": 0,
+        "rationale": "Near-constant in observed range; extrapolation is highly uncertain.",
+        "regime": "steady"
+      }
+    },
+    "8CORNER BURNER TILTING DRIVE FB(deg)": {
+      "lower": {
+        "confidence": 0.35,
+        "direction": 0,
+        "rationale": "As 8CORNER BURNER TILTING DRIVE FB(deg) decreases below its lowest observed value, GENERATOR MW has no clear direction. Burner tilt affects flame position and temperature profile, not directly total MW.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.1,
+        "direction": 0,
+        "rationale": "Near-constant in observed range; extrapolation is highly uncertain.",
+        "regime": "steady"
+      }
+    },
+    "AA (L) CRNR 1 AA DMPR  FB": {
+      "lower": {
+        "confidence": 0.55,
+        "direction": -1,
+        "rationale": "As AA (L) CRNR 1 AA DMPR  FB decreases below its lowest observed value, GENERATOR MW falls. Auxiliary air damper closing reduces air to the burner zone; at very low positions combustion quality degrades, reducing heat input and output.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Auxiliary air damper position affects air distribution; effect on total output beyond observed range is unclear without more context.",
+        "regime": "steady"
+      }
+    },
+    "AA (L) CRNR 2 AA DMPR  FB": {
+      "lower": {
+        "confidence": 0.55,
+        "direction": -1,
+        "rationale": "As AA (L) CRNR 2 AA DMPR  FB decreases below its lowest observed value, GENERATOR MW falls. Same reasoning as corner 1: closing auxiliary air damper reduces combustion air and heat release.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Same reasoning as corner 1 auxiliary air damper.",
+        "regime": "steady"
+      }
+    },
+    "AA (L) CRNR 3 AA DMPR FB": {
+      "lower": {
+        "confidence": 0.55,
+        "direction": -1,
+        "rationale": "As AA (L) CRNR 3 AA DMPR FB decreases below its lowest observed value, GENERATOR MW falls. Closing auxiliary air damper reduces combustion air and heat release.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Same reasoning as other auxiliary air dampers.",
+        "regime": "steady"
+      }
+    },
+    "AA (L) CRNR 4 AA DMPR FB": {
+      "lower": {
+        "confidence": 0.55,
+        "direction": -1,
+        "rationale": "As AA (L) CRNR 4 AA DMPR FB decreases below its lowest observed value, GENERATOR MW falls. Closing auxiliary air damper reduces combustion air and heat release.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Same reasoning as other auxiliary air dampers.",
+        "regime": "steady"
+      }
+    },
+    "AA (L) CRNR 5 AA DMPR FB": {
+      "lower": {
+        "confidence": 0.55,
+        "direction": -1,
+        "rationale": "As AA (L) CRNR 5 AA DMPR FB decreases below its lowest observed value, GENERATOR MW falls. Closing auxiliary air damper reduces combustion air and heat release.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Same reasoning as other auxiliary air dampers.",
+        "regime": "steady"
+      }
+    },
+    "AA (L) CRNR 6 AA DMPR FB": {
+      "lower": {
+        "confidence": 0.55,
+        "direction": -1,
+        "rationale": "As AA (L) CRNR 6 AA DMPR FB decreases below its lowest observed value, GENERATOR MW falls. Closing auxiliary air damper reduces combustion air and heat release.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Same reasoning as other auxiliary air dampers.",
+        "regime": "steady"
+      }
+    },
+    "AA (L) CRNR 7 AA DMPR FB": {
+      "lower": {
+        "confidence": 0.55,
+        "direction": -1,
+        "rationale": "As AA (L) CRNR 7 AA DMPR FB decreases below its lowest observed value, GENERATOR MW falls. Closing auxiliary air damper reduces combustion air and heat release.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Same reasoning as other auxiliary air dampers.",
+        "regime": "steady"
+      }
+    },
+    "AA (L) CRNR 8 AA DMPR FB": {
+      "lower": {
+        "confidence": 0.55,
+        "direction": -1,
+        "rationale": "As AA (L) CRNR 8 AA DMPR FB decreases below its lowest observed value, GENERATOR MW falls. Closing auxiliary air damper reduces combustion air and heat release.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Same reasoning as other auxiliary air dampers.",
+        "regime": "steady"
+      }
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS": {
+      "lower": {
+        "confidence": 0.6,
+        "direction": -1,
+        "rationale": "As COAL BNR A CRNR 1 CNTRL DMPR POS decreases below its lowest observed value, GENERATOR MW falls. Closing coal burner damper reduces coal/air flow to that burner, reducing heat input and MW.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.45,
+        "direction": 1,
+        "rationale": "More open coal burner damper allows more coal/air flow; positive effect on output that likely saturates.",
+        "regime": "decelerating"
+      }
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.1": {
+      "lower": {
+        "confidence": 0.6,
+        "direction": -1,
+        "rationale": "As COAL BNR A CRNR 1 CNTRL DMPR POS.1 decreases below its lowest observed value, GENERATOR MW falls. Closing coal burner damper reduces heat input and MW.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.45,
+        "direction": 1,
+        "rationale": "Same as base coal burner damper position feature (offset by 1).",
+        "regime": "decelerating"
+      }
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.10": {
+      "lower": {
+        "confidence": 0.6,
+        "direction": -1,
+        "rationale": "As COAL BNR A CRNR 1 CNTRL DMPR POS.10 decreases below its lowest observed value, GENERATOR MW falls. Closing coal burner damper reduces heat input and MW.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.45,
+        "direction": 1,
+        "rationale": "Same as base coal burner damper position feature (offset by 10).",
+        "regime": "decelerating"
+      }
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.11": {
+      "lower": {
+        "confidence": 0.6,
+        "direction": -1,
+        "rationale": "As COAL BNR A CRNR 1 CNTRL DMPR POS.11 decreases below its lowest observed value, GENERATOR MW falls. Closing coal burner damper reduces heat input and MW.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.45,
+        "direction": 1,
+        "rationale": "Same as base coal burner damper position feature (offset by 11).",
+        "regime": "decelerating"
+      }
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.12": {
+      "lower": {
+        "confidence": 0.6,
+        "direction": -1,
+        "rationale": "As COAL BNR A CRNR 1 CNTRL DMPR POS.12 decreases below its lowest observed value, GENERATOR MW falls. Closing coal burner damper reduces heat input and MW.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.45,
+        "direction": 1,
+        "rationale": "Same as base coal burner damper position feature (offset by 12).",
+        "regime": "decelerating"
+      }
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.13": {
+      "lower": {
+        "confidence": 0.6,
+        "direction": -1,
+        "rationale": "As COAL BNR A CRNR 1 CNTRL DMPR POS.13 decreases below its lowest observed value, GENERATOR MW falls. Closing coal burner damper reduces heat input and MW.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.45,
+        "direction": 1,
+        "rationale": "Same as base coal burner damper position feature (offset by 13).",
+        "regime": "decelerating"
+      }
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.14": {
+      "lower": {
+        "confidence": 0.6,
+        "direction": -1,
+        "rationale": "As COAL BNR A CRNR 1 CNTRL DMPR POS.14 decreases below its lowest observed value, GENERATOR MW falls. Closing coal burner damper reduces heat input and MW.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.45,
+        "direction": 1,
+        "rationale": "Same as base coal burner damper position feature (offset by 14).",
+        "regime": "decelerating"
+      }
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.15": {
+      "lower": {
+        "confidence": 0.6,
+        "direction": -1,
+        "rationale": "As COAL BNR A CRNR 1 CNTRL DMPR POS.15 decreases below its lowest observed value, GENERATOR MW falls. Closing coal burner damper reduces heat input and MW.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.45,
+        "direction": 1,
+        "rationale": "Same as base coal burner damper position feature (offset by 15).",
+        "regime": "decelerating"
+      }
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.16": {
+      "lower": {
+        "confidence": 0.6,
+        "direction": -1,
+        "rationale": "As COAL BNR A CRNR 1 CNTRL DMPR POS.16 decreases below its lowest observed value, GENERATOR MW falls. Closing coal burner damper reduces heat input and MW.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.45,
+        "direction": 1,
+        "rationale": "Same as base coal burner damper position feature (offset by 16).",
+        "regime": "decelerating"
+      }
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.17": {
+      "lower": {
+        "confidence": 0.6,
+        "direction": -1,
+        "rationale": "As COAL BNR A CRNR 1 CNTRL DMPR POS.17 decreases below its lowest observed value, GENERATOR MW falls. Closing coal burner damper reduces heat input and MW.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.45,
+        "direction": 1,
+        "rationale": "Same as base coal burner damper position feature (offset by 17).",
+        "regime": "decelerating"
+      }
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.18": {
+      "lower": {
+        "confidence": 0.6,
+        "direction": -1,
+        "rationale": "As COAL BNR A CRNR 1 CNTRL DMPR POS.18 decreases below its lowest observed value, GENERATOR MW falls. Closing coal burner damper reduces heat input and MW.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.45,
+        "direction": 1,
+        "rationale": "Same as base coal burner damper position feature (offset by 18).",
+        "regime": "decelerating"
+      }
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.19": {
+      "lower": {
+        "confidence": 0.6,
+        "direction": -1,
+        "rationale": "As COAL BNR A CRNR 1 CNTRL DMPR POS.19 decreases below its lowest observed value, GENERATOR MW falls. Closing coal burner damper reduces heat input and MW.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.45,
+        "direction": 1,
+        "rationale": "Same as base coal burner damper position feature (offset by 19).",
+        "regime": "decelerating"
+      }
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.2": {
+      "lower": {
+        "confidence": 0.6,
+        "direction": -1,
+        "rationale": "As COAL BNR A CRNR 1 CNTRL DMPR POS.2 decreases below its lowest observed value, GENERATOR MW falls. Closing coal burner damper reduces heat input and MW.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.45,
+        "direction": 1,
+        "rationale": "Same as base coal burner damper position feature (offset by 2).",
+        "regime": "decelerating"
+      }
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.20": {
+      "lower": {
+        "confidence": 0.6,
+        "direction": -1,
+        "rationale": "As COAL BNR A CRNR 1 CNTRL DMPR POS.20 decreases below its lowest observed value, GENERATOR MW falls. Closing coal burner damper reduces heat input and MW.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.45,
+        "direction": 1,
+        "rationale": "Same as base coal burner damper position feature (offset by 20).",
+        "regime": "decelerating"
+      }
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.21": {
+      "lower": {
+        "confidence": 0.6,
+        "direction": -1,
+        "rationale": "As COAL BNR A CRNR 1 CNTRL DMPR POS.21 decreases below its lowest observed value, GENERATOR MW falls. Closing coal burner damper reduces heat input and MW.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.45,
+        "direction": 1,
+        "rationale": "Same as base coal burner damper position feature (offset by 21).",
+        "regime": "decelerating"
+      }
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.22": {
+      "lower": {
+        "confidence": 0.6,
+        "direction": -1,
+        "rationale": "As COAL BNR A CRNR 1 CNTRL DMPR POS.22 decreases below its lowest observed value, GENERATOR MW falls. Closing coal burner damper reduces heat input and MW.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.45,
+        "direction": 1,
+        "rationale": "Same as base coal burner damper position feature (offset by 22).",
+        "regime": "decelerating"
+      }
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.23": {
+      "lower": {
+        "confidence": 0.6,
+        "direction": -1,
+        "rationale": "As COAL BNR A CRNR 1 CNTRL DMPR POS.23 decreases below its lowest observed value, GENERATOR MW falls. Closing coal burner damper reduces heat input and MW.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.45,
+        "direction": 1,
+        "rationale": "Same as base coal burner damper position feature (offset by 23).",
+        "regime": "decelerating"
+      }
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.24": {
+      "lower": {
+        "confidence": 0.6,
+        "direction": -1,
+        "rationale": "As COAL BNR A CRNR 1 CNTRL DMPR POS.24 decreases below its lowest observed value, GENERATOR MW falls. Closing coal burner damper reduces heat input and MW.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.45,
+        "direction": 1,
+        "rationale": "Same as base coal burner damper position feature (offset by 24).",
+        "regime": "decelerating"
+      }
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.25": {
+      "lower": {
+        "confidence": 0.6,
+        "direction": -1,
+        "rationale": "As COAL BNR A CRNR 1 CNTRL DMPR POS.25 decreases below its lowest observed value, GENERATOR MW falls. Closing coal burner damper reduces heat input and MW.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.45,
+        "direction": 1,
+        "rationale": "Same as base coal burner damper position feature (offset by 25).",
+        "regime": "decelerating"
+      }
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.26": {
+      "lower": {
+        "confidence": 0.6,
+        "direction": -1,
+        "rationale": "As COAL BNR A CRNR 1 CNTRL DMPR POS.26 decreases below its lowest observed value, GENERATOR MW falls. Closing coal burner damper reduces heat input and MW.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.45,
+        "direction": 1,
+        "rationale": "Same as base coal burner damper position feature (offset by 26).",
+        "regime": "decelerating"
+      }
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.27": {
+      "lower": {
+        "confidence": 0.6,
+        "direction": -1,
+        "rationale": "As COAL BNR A CRNR 1 CNTRL DMPR POS.27 decreases below its lowest observed value, GENERATOR MW falls. Closing coal burner damper reduces heat input and MW.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.45,
+        "direction": 1,
+        "rationale": "Same as base coal burner damper position feature (offset by 27).",
+        "regime": "decelerating"
+      }
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.28": {
+      "lower": {
+        "confidence": 0.6,
+        "direction": -1,
+        "rationale": "As COAL BNR A CRNR 1 CNTRL DMPR POS.28 decreases below its lowest observed value, GENERATOR MW falls. Closing coal burner damper reduces heat input and MW.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.45,
+        "direction": 1,
+        "rationale": "Same as base coal burner damper position feature (offset by 28).",
+        "regime": "decelerating"
+      }
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.29": {
+      "lower": {
+        "confidence": 0.6,
+        "direction": -1,
+        "rationale": "As COAL BNR A CRNR 1 CNTRL DMPR POS.29 decreases below its lowest observed value, GENERATOR MW falls. Closing coal burner damper reduces heat input and MW.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.45,
+        "direction": 1,
+        "rationale": "Same as base coal burner damper position feature (offset by 29).",
+        "regime": "decelerating"
+      }
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.3": {
+      "lower": {
+        "confidence": 0.6,
+        "direction": -1,
+        "rationale": "As COAL BNR A CRNR 1 CNTRL DMPR POS.3 decreases below its lowest observed value, GENERATOR MW falls. Closing coal burner damper reduces heat input and MW.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.45,
+        "direction": 1,
+        "rationale": "Same as base coal burner damper position feature (offset by 3).",
+        "regime": "decelerating"
+      }
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.30": {
+      "lower": {
+        "confidence": 0.6,
+        "direction": -1,
+        "rationale": "As COAL BNR A CRNR 1 CNTRL DMPR POS.30 decreases below its lowest observed value, GENERATOR MW falls. Closing coal burner damper reduces heat input and MW.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.45,
+        "direction": 1,
+        "rationale": "Same as base coal burner damper position feature (offset by 30).",
+        "regime": "decelerating"
+      }
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.31": {
+      "lower": {
+        "confidence": 0.6,
+        "direction": -1,
+        "rationale": "As COAL BNR A CRNR 1 CNTRL DMPR POS.31 decreases below its lowest observed value, GENERATOR MW falls. Closing coal burner damper reduces heat input and MW.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.45,
+        "direction": 1,
+        "rationale": "Same as base coal burner damper position feature (offset by 31).",
+        "regime": "decelerating"
+      }
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.32": {
+      "lower": {
+        "confidence": 0.6,
+        "direction": -1,
+        "rationale": "As COAL BNR A CRNR 1 CNTRL DMPR POS.32 decreases below its lowest observed value, GENERATOR MW falls. Closing coal burner damper reduces heat input and MW.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.45,
+        "direction": 1,
+        "rationale": "Same as base coal burner damper position feature (offset by 32).",
+        "regime": "decelerating"
+      }
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.33": {
+      "lower": {
+        "confidence": 0.6,
+        "direction": -1,
+        "rationale": "As COAL BNR A CRNR 1 CNTRL DMPR POS.33 decreases below its lowest observed value, GENERATOR MW falls. Closing coal burner damper reduces heat input and MW.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.45,
+        "direction": 1,
+        "rationale": "Same as base coal burner damper position feature (offset by 33).",
+        "regime": "decelerating"
+      }
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.34": {
+      "lower": {
+        "confidence": 0.6,
+        "direction": -1,
+        "rationale": "As COAL BNR A CRNR 1 CNTRL DMPR POS.34 decreases below its lowest observed value, GENERATOR MW falls. Closing coal burner damper reduces heat input and MW.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.45,
+        "direction": 1,
+        "rationale": "Same as base coal burner damper position feature (offset by 34).",
+        "regime": "decelerating"
+      }
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.35": {
+      "lower": {
+        "confidence": 0.6,
+        "direction": -1,
+        "rationale": "As COAL BNR A CRNR 1 CNTRL DMPR POS.35 decreases below its lowest observed value, GENERATOR MW falls. Closing coal burner damper reduces heat input and MW.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.45,
+        "direction": 1,
+        "rationale": "Same as base coal burner damper position feature (offset by 35).",
+        "regime": "decelerating"
+      }
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.36": {
+      "lower": {
+        "confidence": 0.6,
+        "direction": -1,
+        "rationale": "As COAL BNR A CRNR 1 CNTRL DMPR POS.36 decreases below its lowest observed value, GENERATOR MW falls. Closing coal burner damper reduces heat input and MW.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.45,
+        "direction": 1,
+        "rationale": "Same as base coal burner damper position feature (offset by 36).",
+        "regime": "decelerating"
+      }
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.37": {
+      "lower": {
+        "confidence": 0.6,
+        "direction": -1,
+        "rationale": "As COAL BNR A CRNR 1 CNTRL DMPR POS.37 decreases below its lowest observed value, GENERATOR MW falls. Closing coal burner damper reduces heat input and MW.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.45,
+        "direction": 1,
+        "rationale": "Same as base coal burner damper position feature (offset by 37).",
+        "regime": "decelerating"
+      }
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.38": {
+      "lower": {
+        "confidence": 0.6,
+        "direction": -1,
+        "rationale": "As COAL BNR A CRNR 1 CNTRL DMPR POS.38 decreases below its lowest observed value, GENERATOR MW falls. Closing coal burner damper reduces heat input and MW.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.45,
+        "direction": 1,
+        "rationale": "Same as base coal burner damper position feature (offset by 38).",
+        "regime": "decelerating"
+      }
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.39": {
+      "lower": {
+        "confidence": 0.6,
+        "direction": -1,
+        "rationale": "As COAL BNR A CRNR 1 CNTRL DMPR POS.39 decreases below its lowest observed value, GENERATOR MW falls. Closing coal burner damper reduces heat input and MW.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.45,
+        "direction": 1,
+        "rationale": "Same as base coal burner damper position feature (offset by 39).",
+        "regime": "decelerating"
+      }
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.4": {
+      "lower": {
+        "confidence": 0.6,
+        "direction": -1,
+        "rationale": "As COAL BNR A CRNR 1 CNTRL DMPR POS.4 decreases below its lowest observed value, GENERATOR MW falls. Closing coal burner damper reduces heat input and MW.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.45,
+        "direction": 1,
+        "rationale": "Same as base coal burner damper position feature (offset by 4).",
+        "regime": "decelerating"
+      }
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.40": {
+      "lower": {
+        "confidence": 0.6,
+        "direction": -1,
+        "rationale": "As COAL BNR A CRNR 1 CNTRL DMPR POS.40 decreases below its lowest observed value, GENERATOR MW falls. Closing coal burner damper reduces heat input and MW.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.45,
+        "direction": 1,
+        "rationale": "Same as base coal burner damper position feature (offset by 40).",
+        "regime": "decelerating"
+      }
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.41": {
+      "lower": {
+        "confidence": 0.6,
+        "direction": -1,
+        "rationale": "As COAL BNR A CRNR 1 CNTRL DMPR POS.41 decreases below its lowest observed value, GENERATOR MW falls. Closing coal burner damper reduces heat input and MW.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.45,
+        "direction": 1,
+        "rationale": "Same as base coal burner damper position feature (offset by 41).",
+        "regime": "decelerating"
+      }
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.42": {
+      "lower": {
+        "confidence": 0.6,
+        "direction": -1,
+        "rationale": "As COAL BNR A CRNR 1 CNTRL DMPR POS.42 decreases below its lowest observed value, GENERATOR MW falls. Closing coal burner damper reduces heat input and MW.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.45,
+        "direction": 1,
+        "rationale": "Same as base coal burner damper position feature (offset by 42).",
+        "regime": "decelerating"
+      }
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.43": {
+      "lower": {
+        "confidence": 0.6,
+        "direction": -1,
+        "rationale": "As COAL BNR A CRNR 1 CNTRL DMPR POS.43 decreases below its lowest observed value, GENERATOR MW falls. Closing coal burner damper reduces heat input and MW.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.45,
+        "direction": 1,
+        "rationale": "Same as base coal burner damper position feature (offset by 43).",
+        "regime": "decelerating"
+      }
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.44": {
+      "lower": {
+        "confidence": 0.6,
+        "direction": -1,
+        "rationale": "As COAL BNR A CRNR 1 CNTRL DMPR POS.44 decreases below its lowest observed value, GENERATOR MW falls. Closing coal burner damper reduces heat input and MW.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.45,
+        "direction": 1,
+        "rationale": "Same as base coal burner damper position feature (offset by 44).",
+        "regime": "decelerating"
+      }
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.45": {
+      "lower": {
+        "confidence": 0.6,
+        "direction": -1,
+        "rationale": "As COAL BNR A CRNR 1 CNTRL DMPR POS.45 decreases below its lowest observed value, GENERATOR MW falls. Closing coal burner damper reduces heat input and MW.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.45,
+        "direction": 1,
+        "rationale": "Same as base coal burner damper position feature (offset by 45).",
+        "regime": "decelerating"
+      }
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.46": {
+      "lower": {
+        "confidence": 0.6,
+        "direction": -1,
+        "rationale": "As COAL BNR A CRNR 1 CNTRL DMPR POS.46 decreases below its lowest observed value, GENERATOR MW falls. Closing coal burner damper reduces heat input and MW.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.45,
+        "direction": 1,
+        "rationale": "Same as base coal burner damper position feature (offset by 46).",
+        "regime": "decelerating"
+      }
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.47": {
+      "lower": {
+        "confidence": 0.6,
+        "direction": -1,
+        "rationale": "As COAL BNR A CRNR 1 CNTRL DMPR POS.47 decreases below its lowest observed value, GENERATOR MW falls. Closing coal burner damper reduces heat input and MW.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.45,
+        "direction": 1,
+        "rationale": "Same as base coal burner damper position feature (offset by 47).",
+        "regime": "decelerating"
+      }
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.5": {
+      "lower": {
+        "confidence": 0.6,
+        "direction": -1,
+        "rationale": "As COAL BNR A CRNR 1 CNTRL DMPR POS.5 decreases below its lowest observed value, GENERATOR MW falls. Closing coal burner damper reduces heat input and MW.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.45,
+        "direction": 1,
+        "rationale": "Same as base coal burner damper position feature (offset by 5).",
+        "regime": "decelerating"
+      }
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.6": {
+      "lower": {
+        "confidence": 0.6,
+        "direction": -1,
+        "rationale": "As COAL BNR A CRNR 1 CNTRL DMPR POS.6 decreases below its lowest observed value, GENERATOR MW falls. Closing coal burner damper reduces heat input and MW.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.45,
+        "direction": 1,
+        "rationale": "Same as base coal burner damper position feature (offset by 6).",
+        "regime": "decelerating"
+      }
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.7": {
+      "lower": {
+        "confidence": 0.6,
+        "direction": -1,
+        "rationale": "As COAL BNR A CRNR 1 CNTRL DMPR POS.7 decreases below its lowest observed value, GENERATOR MW falls. Closing coal burner damper reduces heat input and MW.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.45,
+        "direction": 1,
+        "rationale": "Same as base coal burner damper position feature (offset by 7).",
+        "regime": "decelerating"
+      }
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.8": {
+      "lower": {
+        "confidence": 0.6,
+        "direction": -1,
+        "rationale": "As COAL BNR A CRNR 1 CNTRL DMPR POS.8 decreases below its lowest observed value, GENERATOR MW falls. Closing coal burner damper reduces heat input and MW.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.45,
+        "direction": 1,
+        "rationale": "Same as base coal burner damper position feature (offset by 8).",
+        "regime": "decelerating"
+      }
+    },
+    "COAL BNR A CRNR 1 CNTRL DMPR POS.9": {
+      "lower": {
+        "confidence": 0.6,
+        "direction": -1,
+        "rationale": "As COAL BNR A CRNR 1 CNTRL DMPR POS.9 decreases below its lowest observed value, GENERATOR MW falls. Closing coal burner damper reduces heat input and MW.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.45,
+        "direction": 1,
+        "rationale": "Same as base coal burner damper position feature (offset by 9).",
+        "regime": "decelerating"
+      }
+    },
+    "FURNACE DRAFT PRESS": {
+      "lower": {
+        "confidence": 0.4,
+        "direction": 0,
+        "rationale": "As FURNACE DRAFT PRESS decreases below its lowest observed value, GENERATOR MW has no clear direction. Furnace draft is a control variable maintained in a narrow band; deviations below the range indicate abnormal conditions whose effect on MW depends on other controls.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Furnace draft is a control variable maintained in a narrow band; extrapolation beyond observed range (less negative) has ambiguous effect on output.",
+        "regime": "steady"
+      }
+    },
+    "HFO BNR CD CRNR 1 CNTRL DMPR POS": {
+      "lower": {
+        "confidence": 0.55,
+        "direction": -1,
+        "rationale": "As HFO BNR CD CRNR 1 CNTRL DMPR POS decreases below its lowest observed value, GENERATOR MW falls. Closing HFO burner damper reduces fuel oil flow and heat input.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "HFO burner CD damper position; secondary fuel effect on output is ambiguous beyond observed range.",
+        "regime": "steady"
+      }
+    },
+    "HFO BNR CD CRNR 2 CNTRL DMPR POS": {
+      "lower": {
+        "confidence": 0.55,
+        "direction": -1,
+        "rationale": "As HFO BNR CD CRNR 2 CNTRL DMPR POS decreases below its lowest observed value, GENERATOR MW falls. Closing HFO burner damper reduces fuel oil flow and heat input.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Same reasoning as HFO burner CD corner 1.",
+        "regime": "steady"
+      }
+    },
+    "HFO BNR CD CRNR 3 DMPR POS": {
+      "lower": {
+        "confidence": 0.55,
+        "direction": -1,
+        "rationale": "As HFO BNR CD CRNR 3 DMPR POS decreases below its lowest observed value, GENERATOR MW falls. Closing HFO burner damper reduces fuel oil flow and heat input.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Same reasoning as HFO burner CD corner 1.",
+        "regime": "steady"
+      }
+    },
+    "HFO BNR CD CRNR 4 CNTRL DMPR POS": {
+      "lower": {
+        "confidence": 0.55,
+        "direction": -1,
+        "rationale": "As HFO BNR CD CRNR 4 CNTRL DMPR POS decreases below its lowest observed value, GENERATOR MW falls. Closing HFO burner damper reduces fuel oil flow and heat input.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Same reasoning as HFO burner CD corner 1.",
+        "regime": "steady"
+      }
+    },
+    "HFO BNR CD CRNR 5 CNTRL DMPR POS": {
+      "lower": {
+        "confidence": 0.55,
+        "direction": -1,
+        "rationale": "As HFO BNR CD CRNR 5 CNTRL DMPR POS decreases below its lowest observed value, GENERATOR MW falls. Closing HFO burner damper reduces fuel oil flow and heat input.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Same reasoning as HFO burner CD corner 1.",
+        "regime": "steady"
+      }
+    },
+    "HFO BNR CD CRNR 6 CNTRL DMPR POS": {
+      "lower": {
+        "confidence": 0.55,
+        "direction": -1,
+        "rationale": "As HFO BNR CD CRNR 6 CNTRL DMPR POS decreases below its lowest observed value, GENERATOR MW falls. Closing HFO burner damper reduces fuel oil flow and heat input.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.1,
+        "direction": 0,
+        "rationale": "A burner damper that operation holds at a fixed position offers no variation to extrapolate from.",
+        "regime": "steady"
+      }
+    },
+    "HFO BNR CD CRNR 7 CNTRL DMPR POS": {
+      "lower": {
+        "confidence": 0.55,
+        "direction": -1,
+        "rationale": "As HFO BNR CD CRNR 7 CNTRL DMPR POS decreases below its lowest observed value, GENERATOR MW falls. Closing HFO burner damper reduces fuel oil flow and heat input.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Same reasoning as HFO burner CD corner 1.",
+        "regime": "steady"
+      }
+    },
+    "HFO BNR CD CRNR 8 CNTRL DMPR POS": {
+      "lower": {
+        "confidence": 0.55,
+        "direction": -1,
+        "rationale": "As HFO BNR CD CRNR 8 CNTRL DMPR POS decreases below its lowest observed value, GENERATOR MW falls. Closing HFO burner damper reduces fuel oil flow and heat input.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Same reasoning as HFO burner CD corner 1.",
+        "regime": "steady"
+      }
+    },
+    "HFO BNR EF CRNR 1CNTRL DMPR POS": {
+      "lower": {
+        "confidence": 0.55,
+        "direction": -1,
+        "rationale": "As HFO BNR EF CRNR 1CNTRL DMPR POS decreases below its lowest observed value, GENERATOR MW falls. Closing HFO burner damper reduces fuel oil flow and heat input.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "HFO burner EF damper position; secondary fuel effect on output is ambiguous beyond observed range.",
+        "regime": "steady"
+      }
+    },
+    "HFO BNR EF CRNR 2 CNTRL DMPR POS": {
+      "lower": {
+        "confidence": 0.55,
+        "direction": -1,
+        "rationale": "As HFO BNR EF CRNR 2 CNTRL DMPR POS decreases below its lowest observed value, GENERATOR MW falls. Closing HFO burner damper reduces fuel oil flow and heat input.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Same reasoning as HFO burner EF corner 1.",
+        "regime": "steady"
+      }
+    },
+    "HFO BNR EF CRNR 4 CNTRL DMPR POS": {
+      "lower": {
+        "confidence": 0.55,
+        "direction": -1,
+        "rationale": "As HFO BNR EF CRNR 4 CNTRL DMPR POS decreases below its lowest observed value, GENERATOR MW falls. Closing HFO burner damper reduces fuel oil flow and heat input.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Same reasoning as HFO burner EF corner 1.",
+        "regime": "steady"
+      }
+    },
+    "HFO BNR EF CRNR 5 CNTRL DMPR POS": {
+      "lower": {
+        "confidence": 0.55,
+        "direction": -1,
+        "rationale": "As HFO BNR EF CRNR 5 CNTRL DMPR POS decreases below its lowest observed value, GENERATOR MW falls. Closing HFO burner damper reduces fuel oil flow and heat input.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Same reasoning as HFO burner EF corner 1.",
+        "regime": "steady"
+      }
+    },
+    "HFO BNR EF CRNR 6 CNTRL DMPR POS": {
+      "lower": {
+        "confidence": 0.55,
+        "direction": -1,
+        "rationale": "As HFO BNR EF CRNR 6 CNTRL DMPR POS decreases below its lowest observed value, GENERATOR MW falls. Closing HFO burner damper reduces fuel oil flow and heat input.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Same reasoning as HFO burner EF corner 1.",
+        "regime": "steady"
+      }
+    },
+    "HFO BNR EF CRNR 6 CNTRL DMPR POS.1": {
+      "lower": {
+        "confidence": 0.55,
+        "direction": -1,
+        "rationale": "As HFO BNR EF CRNR 6 CNTRL DMPR POS.1 decreases below its lowest observed value, GENERATOR MW falls. Closing HFO burner damper reduces fuel oil flow and heat input.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Duplicate of HFO BNR EF CRNR 6; same reasoning applies.",
+        "regime": "steady"
+      }
+    },
+    "HFO BNR EF CRNR 7 CNTRL DMPR POS": {
+      "lower": {
+        "confidence": 0.55,
+        "direction": -1,
+        "rationale": "As HFO BNR EF CRNR 7 CNTRL DMPR POS decreases below its lowest observed value, GENERATOR MW falls. Closing HFO burner damper reduces fuel oil flow and heat input.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Same reasoning as HFO burner EF corner 1.",
+        "regime": "steady"
+      }
+    },
+    "HFO BNR EF CRNR 8 CNTRL DMPR POS": {
+      "lower": {
+        "confidence": 0.55,
+        "direction": -1,
+        "rationale": "As HFO BNR EF CRNR 8 CNTRL DMPR POS decreases below its lowest observed value, GENERATOR MW falls. Closing HFO burner damper reduces fuel oil flow and heat input.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Same reasoning as HFO burner EF corner 1.",
+        "regime": "steady"
+      }
+    },
+    "HFO/LDO BNR AB CRNR 1 DMPR POS": {
+      "lower": {
+        "confidence": 0.55,
+        "direction": -1,
+        "rationale": "As HFO/LDO BNR AB CRNR 1 DMPR POS decreases below its lowest observed value, GENERATOR MW falls. Closing HFO/LDO burner damper reduces fuel oil flow to that burner, reducing heat input and MW.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "HFO/LDO burner damper position is a secondary fuel control; effect on coal-dominated output beyond observed range is unclear.",
+        "regime": "steady"
+      }
+    },
+    "HFO/LDO BNR AB CRNR 2 CNTRL DMPR POS": {
+      "lower": {
+        "confidence": 0.55,
+        "direction": -1,
+        "rationale": "As HFO/LDO BNR AB CRNR 2 CNTRL DMPR POS decreases below its lowest observed value, GENERATOR MW falls. Closing HFO/LDO burner damper reduces fuel oil flow and heat input.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Same reasoning as HFO/LDO burner AB corner 1.",
+        "regime": "steady"
+      }
+    },
+    "HFO/LDO BNR AB CRNR 3 DMPR POS": {
+      "lower": {
+        "confidence": 0.55,
+        "direction": -1,
+        "rationale": "As HFO/LDO BNR AB CRNR 3 DMPR POS decreases below its lowest observed value, GENERATOR MW falls. Closing HFO/LDO burner damper reduces fuel oil flow and heat input.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Same reasoning as HFO/LDO burner AB corner 1.",
+        "regime": "steady"
+      }
+    },
+    "HFO/LDO BNR AB CRNR 4 CNTRL DMPR POS": {
+      "lower": {
+        "confidence": 0.55,
+        "direction": -1,
+        "rationale": "As HFO/LDO BNR AB CRNR 4 CNTRL DMPR POS decreases below its lowest observed value, GENERATOR MW falls. Closing HFO/LDO burner damper reduces fuel oil flow and heat input.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Same reasoning as HFO/LDO burner AB corner 1.",
+        "regime": "steady"
+      }
+    },
+    "HFO/LDO BNR AB CRNR 5 CNTRL DMPR POS": {
+      "lower": {
+        "confidence": 0.55,
+        "direction": -1,
+        "rationale": "As HFO/LDO BNR AB CRNR 5 CNTRL DMPR POS decreases below its lowest observed value, GENERATOR MW falls. Closing HFO/LDO burner damper reduces fuel oil flow and heat input.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Same reasoning as HFO/LDO burner AB corner 1.",
+        "regime": "steady"
+      }
+    },
+    "HFO/LDO BNR AB CRNR 6 CNTRL DMPR POS": {
+      "lower": {
+        "confidence": 0.55,
+        "direction": -1,
+        "rationale": "As HFO/LDO BNR AB CRNR 6 CNTRL DMPR POS decreases below its lowest observed value, GENERATOR MW falls. Closing HFO/LDO burner damper reduces fuel oil flow and heat input.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Same reasoning as HFO/LDO burner AB corner 1.",
+        "regime": "steady"
+      }
+    },
+    "HFO/LDO BNR AB CRNR 7 CNTRL DMPR POS": {
+      "lower": {
+        "confidence": 0.55,
+        "direction": -1,
+        "rationale": "As HFO/LDO BNR AB CRNR 7 CNTRL DMPR POS decreases below its lowest observed value, GENERATOR MW falls. Closing HFO/LDO burner damper reduces fuel oil flow and heat input.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Same reasoning as HFO/LDO burner AB corner 1.",
+        "regime": "steady"
+      }
+    },
+    "HFO/LDO BNR AB CRNR 8 CNTRL DMPR POS": {
+      "lower": {
+        "confidence": 0.55,
+        "direction": -1,
+        "rationale": "As HFO/LDO BNR AB CRNR 8 CNTRL DMPR POS decreases below its lowest observed value, GENERATOR MW falls. Closing HFO/LDO burner damper reduces fuel oil flow and heat input.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Same reasoning as HFO/LDO burner AB corner 1.",
+        "regime": "steady"
+      }
+    },
+    "MS LINE A TEMP": {
+      "lower": {
+        "confidence": 0.7,
+        "direction": -1,
+        "rationale": "As MS LINE A TEMP decreases below its lowest observed value, GENERATOR MW falls. Lower main steam temperature reduces turbine enthalpy drop and thermodynamic efficiency, reducing MW output.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.6,
+        "direction": 1,
+        "rationale": "Higher main steam temperature increases thermodynamic efficiency and output, but gains taper off as metallurgical limits are approached.",
+        "regime": "decelerating"
+      }
+    },
+    "MS LINE B TEMP": {
+      "lower": {
+        "confidence": 0.7,
+        "direction": -1,
+        "rationale": "As MS LINE B TEMP decreases below its lowest observed value, GENERATOR MW falls. Lower main steam temperature reduces turbine enthalpy drop and efficiency.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.6,
+        "direction": 1,
+        "rationale": "Same reasoning as MS Line A temperature.",
+        "regime": "decelerating"
+      }
+    },
+    "RH DSH FW FLOW": {
+      "lower": {
+        "confidence": 0.4,
+        "direction": 0,
+        "rationale": "As RH DSH FW FLOW decreases below its lowest observed value, GENERATOR MW has no clear direction. Reheater desuperheater feedwater flow controls reheat steam temperature; its effect on MW is indirect and depends on other controls.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.45,
+        "direction": -1,
+        "rationale": "Reheater desuperheater flow cools reheat steam; increasing beyond observed range (near zero) would reduce reheat temperature and output, but effect is small and tapers.",
+        "regime": "decelerating"
+      }
+    },
+    "RH ECO O/L FLUE GAS DMPR": {
+      "lower": {
+        "confidence": 0.35,
+        "direction": 0,
+        "rationale": "As RH ECO O/L FLUE GAS DMPR decreases below its lowest observed value, GENERATOR MW has no clear direction. Flue gas damper position affects heat distribution between reheater and economizer paths; effect on MW is indirect and depends on overall heat balance.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Flue gas damper position affects heat distribution; effect on generator output beyond observed range is ambiguous.",
+        "regime": "steady"
+      }
+    },
+    "SH ECO O/L FLUE GAS DMPR": {
+      "lower": {
+        "confidence": 0.35,
+        "direction": 0,
+        "rationale": "As SH ECO O/L FLUE GAS DMPR decreases below its lowest observed value, GENERATOR MW has no clear direction. Flue gas damper position affects heat distribution; indirect and ambiguous MW effect.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Same reasoning as RH economizer flue gas damper.",
+        "regime": "steady"
+      }
+    },
+    "TOTAL AIR FLOW(t/h)": {
+      "lower": {
+        "confidence": 0.75,
+        "direction": -1,
+        "rationale": "As TOTAL AIR FLOW(t/h) decreases below its lowest observed value, GENERATOR MW falls. Insufficient air starves combustion, reducing heat release and steam output. Below a minimum stoichiometric threshold combustion collapses rapidly.",
+        "regime": "accelerating"
+      },
+      "upper": {
+        "confidence": 0.6,
+        "direction": 1,
+        "rationale": "Higher air flow supports more complete combustion up to an optimum; beyond observed range excess air reduces efficiency, so output likely levels off or turns.",
+        "regime": "decelerating"
+      }
+    },
+    "TOTAL COAL FLOW BEF CAL CORR": {
+      "lower": {
+        "confidence": 0.9,
+        "direction": -1,
+        "rationale": "As TOTAL COAL FLOW BEF CAL CORR decreases below its lowest observed value, GENERATOR MW falls. Less coal means less heat input, less steam generation, and lower turbine output. Near zero coal flow the plant approaches shutdown so output approaches zero and the rate of decline slows.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.75,
+        "direction": 1,
+        "rationale": "More coal flow generally increases combustion energy and generator output, but efficiency gains taper off as the boiler approaches capacity limits.",
+        "regime": "decelerating"
+      }
+    },
+    "WIND BOX and FURNACE DP 1": {
+      "lower": {
+        "confidence": 0.6,
+        "direction": -1,
+        "rationale": "As WIND BOX and FURNACE DP 1 decreases below its lowest observed value, GENERATOR MW falls. Lower windbox-to-furnace differential pressure means less air penetration into the furnace, degrading combustion and reducing heat release.",
+        "regime": "accelerating"
+      },
+      "upper": {
+        "confidence": 0.5,
+        "direction": 1,
+        "rationale": "Higher windbox-to-furnace differential pressure indicates better air penetration; beyond observed range gains likely taper off.",
+        "regime": "decelerating"
+      }
+    },
+    "WIND BOX and FURNACE DP 2": {
+      "lower": {
+        "confidence": 0.6,
+        "direction": -1,
+        "rationale": "As WIND BOX and FURNACE DP 2 decreases below its lowest observed value, GENERATOR MW falls. Same as DP 1: lower differential pressure reduces air penetration and combustion quality.",
+        "regime": "accelerating"
+      },
+      "upper": {
+        "confidence": 0.5,
+        "direction": 1,
+        "rationale": "Same reasoning as windbox/furnace DP 1.",
+        "regime": "decelerating"
+      }
+    },
+    "WTR FUEL RATIO": {
+      "lower": {
+        "confidence": 0.4,
+        "direction": 0,
+        "rationale": "As WTR FUEL RATIO decreases below its lowest observed value, GENERATOR MW has no clear direction. Water-to-fuel ratio affects combustion efficiency and emissions but its effect on MW at extremes is non-monotone and depends on operating regime.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.5,
+        "direction": -1,
+        "rationale": "Higher water-to-fuel ratio beyond observed range likely reduces combustion temperature and efficiency, decreasing output, but effect may plateau.",
+        "regime": "decelerating"
+      }
+    },
+    "WW O/L LFT TEMP": {
+      "lower": {
+        "confidence": 0.65,
+        "direction": -1,
+        "rationale": "As WW O/L LFT TEMP decreases below its lowest observed value, GENERATOR MW falls. Lower waterwall outlet temperature indicates reduced heat absorption and lower load.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.5,
+        "direction": 1,
+        "rationale": "Same reasoning as waterwall outlet right temperature.",
+        "regime": "decelerating"
+      }
+    },
+    "WW O/L RHT TEMP": {
+      "lower": {
+        "confidence": 0.65,
+        "direction": -1,
+        "rationale": "As WW O/L RHT TEMP decreases below its lowest observed value, GENERATOR MW falls. Lower waterwall outlet reheat temperature indicates reduced heat absorption, correlating with lower load and MW.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.5,
+        "direction": 1,
+        "rationale": "Higher waterwall outlet reheat temperature indicates more heat absorption; modest positive effect on output that likely levels off.",
+        "regime": "decelerating"
+      }
+    }
+  },
+  "target": {
+    "lower": null,
+    "rationale": "identity-transform ablation",
+    "support": "real",
+    "upper": null
+  }
+}

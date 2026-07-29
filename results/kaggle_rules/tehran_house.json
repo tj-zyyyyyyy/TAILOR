@@ -1,0 +1,26 @@
+{
+  "dataset_key": "tehran_house",
+  "dataset_label": "Tehran House Prices",
+  "feature_rules": {
+    "Area": {
+      "lower": {
+        "confidence": 0.9,
+        "direction": -1,
+        "rationale": "As Area decreases below its lowest observed value, Price falls. Smaller area means less usable space, directly reducing property value; as area approaches zero the price also approaches zero, so the decline decelerates toward a floor.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.72,
+        "direction": 1,
+        "rationale": "Larger area generally commands higher price, but price per unit area tends to compress at very large sizes (luxury ceiling, limited buyer pool), so gains decelerate beyond the observed range.",
+        "regime": "decelerating"
+      }
+    }
+  },
+  "target": {
+    "lower": 0.0,
+    "rationale": "House prices are non-negative monetary amounts by definition; no fixed upper bound exists.",
+    "support": "lower",
+    "upper": null
+  }
+}

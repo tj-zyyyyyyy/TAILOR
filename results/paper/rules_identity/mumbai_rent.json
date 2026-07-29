@@ -1,0 +1,40 @@
+{
+  "dataset_key": "mumbai_rent",
+  "dataset_label": "Mumbai Rental House Prices",
+  "feature_rules": {
+    "latitude": {
+      "lower": {
+        "confidence": 0.4,
+        "direction": 0,
+        "rationale": "As latitude decreases below its lowest observed value, price has no clear direction. Moving south of Mumbai's observed range takes us into the Arabian Sea or remote coastal areas; the relationship between latitude and rental price within Mumbai is non-monotone (driven by specific neighbourhoods) and extrapolating outside the city boundary loses any meaningful signal.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.35,
+        "direction": 0,
+        "rationale": "A Mumbai rental listing sits at Mumbai's latitude, so a value beyond the observed range reflects erroneous geocoding rather than a real location further north. The latitude-price relationship within Mumbai is non-monotone and driven by specific neighbourhoods, so no reliable directional prior can be assigned for extrapolation beyond the observed range.",
+        "regime": "steady"
+      }
+    },
+    "longitude": {
+      "lower": {
+        "confidence": 0.4,
+        "direction": 0,
+        "rationale": "As longitude decreases below its lowest observed value, price has no clear direction. Decreasing longitude beyond Mumbai's western edge moves into the Arabian Sea; the longitude-price relationship within Mumbai is driven by specific localities (e.g., proximity to coast vs. eastern suburbs) and is non-monotone, so extrapolation outside the city is meaningless.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.3,
+        "direction": -1,
+        "rationale": "A Mumbai rental listing sits at Mumbai's longitude, so moving further east beyond the observed range takes locations far from the city, likely reducing rental prices, with diminishing marginal effect as distance grows. Confidence is low because such listings are rare.",
+        "regime": "decelerating"
+      }
+    }
+  },
+  "target": {
+    "lower": null,
+    "rationale": "identity-transform ablation",
+    "support": "real",
+    "upper": null
+  }
+}

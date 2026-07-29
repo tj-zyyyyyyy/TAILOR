@@ -1,0 +1,51 @@
+dataset_key,suite,label,n,p,p_aux,target,routing_feature,support,ood_share,lgbm_ood_over_core,tailor_ratio_ood
+abalone,UCI,Abalone,4177,7,1,Rings,Shell_weight,lower,0.20253770648790997,1.3375860646906401,0.8981822516053322
+air_quality_it,Kaggle,Air Quality (Italian City),7674,12,0,CO(GT),C6H6(GT),lower,0.19689861871253583,2.6828115969262347,0.6002366926075879
+airfoil,UCI,Airfoil Self-Noise,1503,3,2,scaled-sound-pressure,suction-side-displacement-thickness,real,0.2055888223552894,4.374913553524513,1.0
+ames_house,Kaggle,Ames House Prices,1460,19,59,SalePrice,GrLivArea,lower,0.20136986301369864,3.119613893100117,1.0009401892249583
+appliances_energy,UCI,Appliances Energy Prediction,19735,24,1,Appliances,RH_1,lower,0.2022802128198632,1.5507484901463005,1.0
+auto_mpg,UCI,Auto MPG,398,4,3,mpg,displacement,lower,0.2236180904522613,1.488597358247815,0.9733134181778148
+automobile_price,UCI,Automobile Price,201,14,9,price,engine-size,lower,0.23880597014925373,3.8382442516834976,0.97487309295232
+bd_house,Kaggle,Bangladesh House Prices,3865,1,4,Price_in_taka,Floor_area,lower,0.19508408796895213,3.069955387713032,0.9842279578515798
+bengaluru_house,Kaggle,Bengaluru House Prices,13320,1,4,price,total_sqft,lower,0.20885885885885885,7.094031177865344,0.9385836539946208
+big_mart,Kaggle,Big Mart Sales,8523,3,7,Item_Outlet_Sales,Item_MRP,lower,0.1998122726739411,1.2853674678373463,1.0031201311296192
+bike_sharing,UCI,Bike Sharing,17379,4,8,cnt,atemp,lower,0.21474192991541516,1.3029594682460035,1.0215096574794162
+ca_housing,Kaggle,California Housing Prices,20640,4,5,median_house_value,median_income,lower,0.2004360465116279,1.5694205475488954,0.8581887952535417
+cars_msrp,Kaggle,Used Car MSRP (Extended),28126,1,4,msrp,miles_per_gallon,lower,0.2170945033065491,3.364869675666197,1.0
+cars_rohith,Kaggle,Used Car Prices (USD),10000,3,8,price_usd,engine_cc,lower,0.3484,1.7821888244564787,1.0
+cars_scraped,Kaggle,Used Car Prices (Web-Scraped),2840,1,1,price,miles,lower,0.20035211267605635,1.5110892318159737,0.9966796446622338
+cars_vrajesh,Kaggle,Used Car Sale Prices (India),7400,2,15,sale_price,kms_run,lower,0.20013513513513514,1.4470935959198765,0.990160886401135
+ccpp,UCI,Combined Cycle Power Plant,9568,4,0,PE,AT,lower,0.2009824414715719,2.124445177964131,0.7723168449504249
+communities_crime,UCI,Communities and Crime,1994,109,9,ViolentCrimesPerPop,PctIlleg,interval,0.2291875626880642,1.3552410035801015,0.980790280134466
+concrete,UCI,Concrete Compressive Strength,1030,6,2,Concrete compressive strength,Cement,lower,0.21650485436893205,1.878479388250065,1.0364450356941537
+crop_farm,Kaggle,Farm Crop Yield,3000,5,0,crop_yield,farm_size_hectares,lower,0.201,8.627905399129347,0.7660215685707366
+crop_yield_india,Kaggle,Crop Yield in Indian States,19689,3,2,Yield,Annual_Rainfall,lower,0.20133069226471634,0.6574191156482306,0.9511565131487076
+electrical_grid_stability,UCI,Electrical Grid Stability,10000,12,0,stab,tau3,real,0.2024,1.4563668274338157,0.9899886813211608
+energy_efficiency,UCI,Energy Efficiency,768,6,2,Y1,X1_relative_compactness,lower,0.3333333333333333,5.562343266300861,1.0
+family_income,Kaggle,Family Income and Expenditure,41544,22,35,Total Household Income,Miscellaneous Goods and Services Expenditure,lower,0.2004621606008088,4.821886597368643,0.86428375214221
+forest_fires,UCI,Forest Fires,517,5,7,area,temp,lower,0.2127659574468085,2.996204522511296,1.1673641923619205
+gas_turbine_emissions,UCI,Gas Turbine Emissions,36733,10,1,CO,TIT,lower,0.23537418669860888,2.0087872747536304,1.0518530061876157
+greenhouse_yield,Kaggle,Greenhouse Crop Yields,10400,13,3,yield_kg_per_m2,fertilizer_N_kg_ha,lower,0.18307692307692308,1.0429023585627555,1.0
+india_house,Kaggle,India House Price Prediction Challenge,29451,3,7,TARGET(PRICE_IN_LACS),SQUARE_FT,lower,0.19989134494584224,3.7130177303907557,0.9891340950543468
+insurance_usa,Kaggle,Medical Insurance Cost USA,1337,3,16,charges,risk_score,lower,0.19596110695587135,1.138489639498995,0.9129343474868904
+kc_house,Kaggle,King County House Sales,21613,10,8,price,sqft_living,lower,0.2020080507102207,4.238262871606219,0.8961891799041154
+life_exp,Kaggle,Countries Life Expectancy,2848,10,6,Life expectancy,HIV/AIDS,interval,0.7124297752808989,2.821505255048712,1.0
+life_exp_wb,Kaggle,Life Expectancy and Socio-Economic (World Bank),3118,10,3,Life Expectancy World Bank,Communicable,interval,0.20076972418216807,5.197595665184762,0.951840599369278
+life_exp_who,Kaggle,"Life Expectancy (WHO, Updated)",2864,15,4,Life_expectancy,Under_five_deaths,interval,0.20181564245810055,6.000264011692561,0.7855789529964262
+mumbai_rent,Kaggle,Mumbai Rental House Prices,5000,2,5,price,longitude,lower,0.2018,1.5935159439087887,1.0384807519035233
+paris_house,Kaggle,Paris Housing Prices,10000,4,12,price,squareMeters,lower,0.2001,19.73990225825406,0.2961421702370861
+parkinsons_telemonitoring,UCI,Parkinsons Telemonitoring,5875,17,2,total_UPDRS,DFA,lower,0.2006808510638298,1.8028005658970876,1.0
+pm25_beijing,Kaggle,Beijing Multi-Site Air Quality (Wanshouxigong PM2.5),34368,10,5,PM2.5,PM10,lower,0.20393971135940409,4.2801614327564295,0.8179964381960227
+power_gen,Kaggle,Power Plant Generator Output,17280,115,0,GENERATOR MW,TOTAL AIR FLOW(t/h),lower,0.20063657407407406,15.30942588203047,0.9975764623323392
+real_estate,UCI,Real Estate Valuation,414,5,1,Y house price of unit area,distance_to_mrt,lower,0.19806763285024154,1.2275105569815912,0.9508233946230517
+retail_sim,Kaggle,Retail Store Product Sales (Simulated),15000,8,1,return_rate,customer_sentiment,interval,0.20006666666666667,1.599386579368085,0.8528082903221833
+rice_yield,Kaggle,Indian District Rice Yield (ICRISAT),16124,72,2,RICE YIELD (Kg per ha),WHEAT PRODUCTION (1000 tons),lower,0.24051103944430663,2.2608361077204018,0.9875281211536334
+seoul_bike_sharing,UCI,Seoul Bike Sharing Demand,8760,4,7,Rented Bike Count,Temperature,lower,0.20308219178082193,0.9846457170836701,0.9818354299075296
+superconductivity,UCI,Superconductivity Data,21263,78,3,critical_temp,range_ThermalConductivity,lower,0.5993509852795936,9.25948708571801,1.0
+tehran_house,Kaggle,Tehran House Prices,3479,1,4,Price,Area,lower,0.20609370508766886,6.4360006067280455,0.9058103854495378
+toyota_corolla,Kaggle,Used Toyota Corolla Prices,1436,5,31,Price,KM,lower,0.20334261838440112,2.032495834412037,0.9090035893283448
+uae_cars,Kaggle,UAE Used Car Prices,10000,1,7,Price,Mileage,lower,0.2003,1.103804633833144,0.9981000696539564
+us_sales,Kaggle,US Regional Sales,7991,2,4,Unit Price,Unit Cost,lower,0.20072581654361157,1.7295446998940993,0.7117399760327275
+used_cars,Kaggle,Used Car Prices,4009,1,4,price,milage,lower,0.20004988775255675,1.78665829906417,0.9883753726649814
+walmart,Kaggle,Walmart Weekly Sales,6435,4,2,Weekly_Sales,Unemployment,lower,0.20124320124320125,3.30255910339947,1.0056846269133806
+wine_quality,UCI,Wine Quality,6497,11,0,quality,alcohol,interval,0.21425273203016776,1.2572155390277002,0.987830838962695

@@ -1,0 +1,278 @@
+{
+  "dataset_key": "ames_house",
+  "dataset_label": "Ames House Prices",
+  "feature_rules": {
+    "1stFlrSF": {
+      "lower": {
+        "confidence": 0.75,
+        "direction": -1,
+        "rationale": "As 1stFlrSF decreases below its lowest observed value, SalePrice falls. First floor area is a core component of living space; very small values indicate a tiny home, strongly depressing price.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.75,
+        "direction": 1,
+        "rationale": "First floor area is a core driver of price; positive relationship with decelerating gains at extreme sizes.",
+        "regime": "decelerating"
+      }
+    },
+    "2ndFlrSF": {
+      "lower": {
+        "confidence": 0.5,
+        "direction": 0,
+        "rationale": "As 2ndFlrSF decreases below its lowest observed value, SalePrice has no clear direction. Minimum is zero (single-story homes); below zero is not meaningful.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.65,
+        "direction": 1,
+        "rationale": "Second floor area adds living space and value; diminishing returns expected at very large values.",
+        "regime": "decelerating"
+      }
+    },
+    "3SsnPorch": {
+      "lower": {
+        "confidence": 0.5,
+        "direction": 0,
+        "rationale": "As 3SsnPorch decreases below its lowest observed value, SalePrice has no clear direction. Minimum is zero; below zero is not meaningful.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.4,
+        "direction": 1,
+        "rationale": "Three-season porch adds some value but is rare and the effect is likely small and diminishing.",
+        "regime": "decelerating"
+      }
+    },
+    "BsmtFinSF1": {
+      "lower": {
+        "confidence": 0.5,
+        "direction": 0,
+        "rationale": "As BsmtFinSF1 decreases below its lowest observed value, SalePrice has no clear direction. Minimum is zero (no finished basement area); below zero is not meaningful.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.65,
+        "direction": 1,
+        "rationale": "Finished basement area adds usable living space and value, but marginal gains taper off at very large sizes.",
+        "regime": "decelerating"
+      }
+    },
+    "BsmtFinSF2": {
+      "lower": {
+        "confidence": 0.5,
+        "direction": 0,
+        "rationale": "As BsmtFinSF2 decreases below its lowest observed value, SalePrice has no clear direction. Minimum is zero; below zero is not meaningful.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.45,
+        "direction": 1,
+        "rationale": "Secondary finished basement area is less valued than primary; positive but weak and diminishing effect beyond observed range.",
+        "regime": "decelerating"
+      }
+    },
+    "BsmtUnfSF": {
+      "lower": {
+        "confidence": 0.5,
+        "direction": 0,
+        "rationale": "As BsmtUnfSF decreases below its lowest observed value, SalePrice has no clear direction. Minimum is zero; below zero is not meaningful.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "Unfinished basement area has ambiguous price effect \u2014 it adds potential space but also signals incomplete finishing; abstaining from a directional prior.",
+        "regime": "steady"
+      }
+    },
+    "EnclosedPorch": {
+      "lower": {
+        "confidence": 0.5,
+        "direction": 0,
+        "rationale": "As EnclosedPorch decreases below its lowest observed value, SalePrice has no clear direction. Minimum is zero; below zero is not meaningful.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "Enclosed porch has mixed signals \u2014 could indicate older homes or conversions; no strong directional prior.",
+        "regime": "steady"
+      }
+    },
+    "GarageArea": {
+      "lower": {
+        "confidence": 0.65,
+        "direction": -1,
+        "rationale": "As GarageArea decreases below its lowest observed value, SalePrice falls. No garage or very small garage reduces desirability; prices fall, leveling near zero area.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.7,
+        "direction": 1,
+        "rationale": "Larger garages add value; diminishing returns beyond typical sizes as extra garage space becomes less useful.",
+        "regime": "decelerating"
+      }
+    },
+    "GrLivArea": {
+      "lower": {
+        "confidence": 0.85,
+        "direction": -1,
+        "rationale": "As GrLivArea decreases below its lowest observed value, SalePrice falls. Above-grade living area is one of the strongest predictors of house price; very small values indicate a tiny home with low value.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.8,
+        "direction": 1,
+        "rationale": "Above-grade living area is the strongest continuous predictor of sale price; positive with decelerating gains at very large sizes.",
+        "regime": "decelerating"
+      }
+    },
+    "LotArea": {
+      "lower": {
+        "confidence": 0.65,
+        "direction": -1,
+        "rationale": "As LotArea decreases below its lowest observed value, SalePrice falls. Extremely small lots reduce usability and desirability; prices fall but the effect flattens near zero area.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.65,
+        "direction": 1,
+        "rationale": "More land adds value but the relationship is concave; extremely large lots in a residential context yield diminishing marginal price gains.",
+        "regime": "decelerating"
+      }
+    },
+    "LotFrontage": {
+      "lower": {
+        "confidence": 0.6,
+        "direction": -1,
+        "rationale": "As LotFrontage decreases below its lowest observed value, SalePrice falls. Very small lot frontage limits usability and curb appeal; below the minimum observed, prices would likely be depressed, but the effect levels off as frontage approaches zero.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.6,
+        "direction": 1,
+        "rationale": "Larger lot frontage adds value but with diminishing returns; very large frontages are unusual and the marginal price premium shrinks.",
+        "regime": "decelerating"
+      }
+    },
+    "LowQualFinSF": {
+      "lower": {
+        "confidence": 0.5,
+        "direction": 0,
+        "rationale": "As LowQualFinSF decreases below its lowest observed value, SalePrice has no clear direction. Minimum is zero; below zero is not meaningful.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.5,
+        "direction": -1,
+        "rationale": "Low-quality finished area signals poor construction quality; more of it likely depresses price, though the feature is rare and extreme values are sparse.",
+        "regime": "steady"
+      }
+    },
+    "MasVnrArea": {
+      "lower": {
+        "confidence": 0.5,
+        "direction": 0,
+        "rationale": "As MasVnrArea decreases below its lowest observed value, SalePrice has no clear direction. The minimum is effectively zero (no veneer); going below zero is not meaningful, so there is no extrapolation region.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.6,
+        "direction": 1,
+        "rationale": "Masonry veneer signals higher-end construction; larger areas add value but with diminishing returns at the extreme tail.",
+        "regime": "decelerating"
+      }
+    },
+    "MiscVal": {
+      "lower": {
+        "confidence": 0.5,
+        "direction": 0,
+        "rationale": "As MiscVal decreases below its lowest observed value, SalePrice has no clear direction. Minimum is zero; below zero is not meaningful.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.25,
+        "direction": 0,
+        "rationale": "Miscellaneous feature value is heterogeneous and sparse; no reliable directional prior for extrapolation.",
+        "regime": "steady"
+      }
+    },
+    "OpenPorchSF": {
+      "lower": {
+        "confidence": 0.5,
+        "direction": 0,
+        "rationale": "As OpenPorchSF decreases below its lowest observed value, SalePrice has no clear direction. Minimum is zero; below zero is not meaningful.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.55,
+        "direction": 1,
+        "rationale": "Open porch adds modest value; effect is positive but small and likely levels off quickly.",
+        "regime": "decelerating"
+      }
+    },
+    "PoolArea": {
+      "lower": {
+        "confidence": 0.5,
+        "direction": 0,
+        "rationale": "As PoolArea decreases below its lowest observed value, SalePrice has no clear direction. Minimum is zero (no pool); below zero is not meaningful.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.5,
+        "direction": 1,
+        "rationale": "Pool area is rare and adds luxury value; positive effect but highly context-dependent and likely decelerating.",
+        "regime": "decelerating"
+      }
+    },
+    "ScreenPorch": {
+      "lower": {
+        "confidence": 0.5,
+        "direction": 0,
+        "rationale": "As ScreenPorch decreases below its lowest observed value, SalePrice has no clear direction. Minimum is zero; below zero is not meaningful.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.45,
+        "direction": 1,
+        "rationale": "Screen porch adds modest outdoor living value; positive but weak and diminishing at large sizes.",
+        "regime": "decelerating"
+      }
+    },
+    "TotalBsmtSF": {
+      "lower": {
+        "confidence": 0.7,
+        "direction": -1,
+        "rationale": "As TotalBsmtSF decreases below its lowest observed value, SalePrice falls. Total basement area is a strong proxy for overall home size; very small basements reduce value, with the effect leveling near zero.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.7,
+        "direction": 1,
+        "rationale": "Total basement size is a strong positive predictor; very large basements still add value but with diminishing marginal returns.",
+        "regime": "decelerating"
+      }
+    },
+    "WoodDeckSF": {
+      "lower": {
+        "confidence": 0.5,
+        "direction": 0,
+        "rationale": "As WoodDeckSF decreases below its lowest observed value, SalePrice has no clear direction. Minimum is zero (no deck); below zero is not meaningful.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.6,
+        "direction": 1,
+        "rationale": "Wood deck adds outdoor living value; positive but with diminishing returns at very large deck sizes.",
+        "regime": "decelerating"
+      }
+    }
+  },
+  "target": {
+    "lower": 0.0,
+    "rationale": "Sale price is a non-negative monetary amount by definition; there is no fixed upper bound on house prices.",
+    "support": "lower",
+    "upper": null
+  }
+}

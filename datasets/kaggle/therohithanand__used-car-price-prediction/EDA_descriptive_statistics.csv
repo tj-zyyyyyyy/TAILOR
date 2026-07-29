@@ -1,0 +1,22 @@
+
+dataset_name,used_car_price_dataset_extended
+row_count * column_count,10000 * 12
+
+column_name,inferred_type,missing_values,mean,median,standard_deviation,min,q1,q3,max,range,iqr
+make_year,numeric,0,2009.2069,2009,8.37385840222,1995,2002,2016,2023,28,14
+mileage_kmpl,numeric,0,17.960753,17.97,5.02548648137,5,14.54,21.3525,35,30,6.8125
+engine_cc,numeric,0,2287.13,1800,1291.2769272,800,1200,3000,5000,4200,1800
+fuel_type,categorical,0,,,,,,,,,
+owner_count,numeric,0,3.0035,3,1.41890418243,1,2,4,5,4,2
+price_usd,numeric,0,7179.754532,6961.26,2795.27094034,1000,5176.5475,8993.7325,17647.63,16647.63,3817.185
+brand,categorical,0,,,,,,,,,
+transmission,categorical,0,,,,,,,,,
+color,categorical,0,,,,,,,,,
+service_history,categorical,2038,,,,,,,,,
+accidents_reported,numeric,0,0.4922,0,0.694109025106,0,0,1,5,5,1
+insurance_valid,boolean,0,,,,,,,,,
+
+
+
+
+

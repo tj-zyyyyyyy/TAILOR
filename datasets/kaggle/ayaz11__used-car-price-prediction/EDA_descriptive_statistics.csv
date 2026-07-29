@@ -1,0 +1,16 @@
+
+dataset_name,car_web_scraped_dataset
+row_count * column_count,2840 * 6
+
+column_name,inferred_type,missing_values,mean,median,standard_deviation,min,q1,q3,max,range,iqr
+name,text,0,,,,,,,,,
+year,numeric,0,2018.83380282,2020,3.55758519847,2000,2017,2021,2024,24,4
+miles,text,0,,,,,,,,,
+color,text,0,,,,,,,,,
+condition,categorical,0,,,,,,,,,
+price,text,0,,,,,,,,,
+
+
+
+
+

@@ -1,0 +1,54 @@
+{
+  "dataset_key": "crop_yield_india",
+  "dataset_label": "Crop Yield in Indian States",
+  "feature_rules": {
+    "Annual_Rainfall": {
+      "lower": {
+        "confidence": 0.82,
+        "direction": -1,
+        "rationale": "As Annual_Rainfall decreases below its lowest observed value, Yield falls. Water is a fundamental input for crop growth; as rainfall drops toward zero, yields decline toward zero as well, but the rate of decline slows as yields approach their floor.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.55,
+        "direction": 1,
+        "rationale": "Moderate rainfall increases yield, but excessive rainfall causes waterlogging, flooding, and crop damage, so beyond the observed maximum the relationship likely turns negative.",
+        "regime": "turning"
+      }
+    },
+    "Fertilizer": {
+      "lower": {
+        "confidence": 0.78,
+        "direction": -1,
+        "rationale": "As Fertilizer decreases below its lowest observed value, Yield falls. Fertilizer supplies essential nutrients; reducing it below already-low levels further limits nutrient availability and depresses yield, though the decline slows as yields approach a subsistence floor.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.6,
+        "direction": 1,
+        "rationale": "Fertilizer application increases yield up to a point via nutrient supply, but returns diminish with excess due to nutrient saturation and potential toxicity; at extreme values a turning/plateau is plausible but deceleration is the dominant expected shape.",
+        "regime": "decelerating"
+      }
+    },
+    "Pesticide": {
+      "lower": {
+        "confidence": 0.65,
+        "direction": -1,
+        "rationale": "As Pesticide decreases below its lowest observed value, Yield falls. Pesticides protect crops from pests and disease; reducing them below already-low levels increases crop losses, lowering yield, though the marginal effect diminishes as pest pressure varies.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.5,
+        "direction": 1,
+        "rationale": "Pesticide use reduces crop losses from pests and initially raises yield, but very high doses can be phytotoxic and harm beneficial organisms, suggesting a peak followed by decline beyond the observed range.",
+        "regime": "turning"
+      }
+    }
+  },
+  "target": {
+    "lower": null,
+    "rationale": "identity-transform ablation",
+    "support": "real",
+    "upper": null
+  }
+}

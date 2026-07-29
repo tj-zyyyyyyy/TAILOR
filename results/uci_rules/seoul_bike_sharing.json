@@ -1,0 +1,68 @@
+{
+  "dataset_key": "seoul_bike_sharing",
+  "dataset_label": "Seoul Bike Sharing Demand",
+  "feature_rules": {
+    "Dew point temperature": {
+      "lower": {
+        "confidence": 0.65,
+        "direction": -1,
+        "rationale": "As Dew point temperature decreases below its lowest observed value, Rented Bike Count falls. Very low dew point temperatures correspond to very cold, dry conditions (often winter), which are associated with reduced cycling demand; the decline decelerates as demand approaches zero.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.6,
+        "direction": 1,
+        "rationale": "Dew point correlates with temperature and mild humidity up to a point, but very high dew points indicate oppressive humidity that discourages cycling, so the tail likely turns downward at extremes.",
+        "regime": "turning"
+      }
+    },
+    "Solar Radiation": {
+      "lower": {
+        "confidence": 0.7,
+        "direction": -1,
+        "rationale": "As Solar Radiation decreases below its lowest observed value, Rented Bike Count falls. Solar radiation is bounded below by zero (nighttime/overcast); very low values correspond to darkness or heavy cloud cover, which are associated with lower bike demand. The decline decelerates as demand approaches zero.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.65,
+        "direction": 1,
+        "rationale": "Higher solar radiation signals clear, pleasant daytime conditions that boost bike demand; beyond the observed range this positive effect continues at a roughly constant rate.",
+        "regime": "steady"
+      }
+    },
+    "Temperature": {
+      "lower": {
+        "confidence": 0.82,
+        "direction": -1,
+        "rationale": "As Temperature decreases below its lowest observed value, Rented Bike Count falls. Extremely cold temperatures make cycling uncomfortable and dangerous; demand approaches zero and cannot go below it, so the decline decelerates as it nears the floor.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.75,
+        "direction": -1,
+        "rationale": "In the upper tail of the temperature range, additional heat becomes uncomfortable for cycling, so demand declines steadily as temperature rises beyond the observed max.",
+        "regime": "steady"
+      }
+    },
+    "Wind speed": {
+      "lower": {
+        "confidence": 0.5,
+        "direction": 0,
+        "rationale": "As Wind speed decreases below its lowest observed value, Rented Bike Count has no clear direction. Wind speed is already bounded below by zero; there is no meaningful extrapolation below the minimum observed value, and very calm conditions have no strong directional effect on demand.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.7,
+        "direction": -1,
+        "rationale": "High wind speeds make cycling uncomfortable and unsafe; beyond the observed maximum demand continues to fall but likely levels off near zero as extreme winds already deter most riders.",
+        "regime": "decelerating"
+      }
+    }
+  },
+  "target": {
+    "lower": 0.0,
+    "rationale": "Rented Bike Count is a non-negative integer count; zero is an operative lower bound (no bikes rented), but there is no fixed upper ceiling defined by the measurement scale.",
+    "support": "lower",
+    "upper": null
+  }
+}

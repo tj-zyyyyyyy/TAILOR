@@ -1,0 +1,30 @@
+{
+  "dataset_key": "life_exp",
+  "dataset_label": "Countries Life Expectancy",
+  "types": {
+    "Year": "Categorical",
+    "Population": "Integer",
+    "Hepatitis B": "Continuous",
+    "Measles": "Integer",
+    "Polio": "Continuous",
+    "Diphtheria": "Continuous",
+    "HIV/AIDS": "Continuous",
+    "infant deaths": "Integer",
+    "under-five deaths": "Integer",
+    "Total expenditure": "Continuous",
+    "GDP": "Continuous",
+    "BMI": "Continuous",
+    "thinness  1-19 years": "Continuous",
+    "Alcohol": "Continuous",
+    "Schooling": "Continuous"
+  },
+  "meta": {
+    "model": "global.anthropic.claude-sonnet-4-6",
+    "provider": "aws_bedrock",
+    "prompt_version": "v3-types",
+    "elicited_utc": "2026-07-26T09:26:15+00:00",
+    "saw_target_values": false,
+    "n_continuous": 10,
+    "n_columns": 15
+  }
+}

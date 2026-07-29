@@ -1,0 +1,26 @@
+{
+  "dataset_key": "uae_cars",
+  "dataset_label": "UAE Used Car Prices",
+  "feature_rules": {
+    "Mileage": {
+      "lower": {
+        "confidence": 0.82,
+        "direction": 1,
+        "rationale": "As Mileage decreases below its lowest observed value, Price rises. Lower mileage means less wear and tear, commanding a higher price. As mileage approaches zero (brand-new or nearly new), price rises but gains diminish as it nears the new-car ceiling.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.9,
+        "direction": -1,
+        "rationale": "Higher mileage consistently depresses used car prices; beyond the observed maximum the price continues to fall but at a diminishing rate as it approaches a floor (scrap/parts value), so the decline decelerates rather than accelerating indefinitely.",
+        "regime": "decelerating"
+      }
+    }
+  },
+  "target": {
+    "lower": 0.0,
+    "rationale": "Car prices are non-negative by definition; no fixed upper bound exists on the sale price of a used car.",
+    "support": "lower",
+    "upper": null
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "dataset_key": "energy_efficiency",
+  "dataset_label": "Energy Efficiency",
+  "feature_rules": {
+    "X1_relative_compactness": {
+      "lower": {
+        "confidence": 0.8,
+        "direction": 1,
+        "rationale": "As X1_relative_compactness decreases below its lowest observed value, Heating Load rises. Lower compactness means a more spread-out building with higher surface-area-to-volume ratio, increasing heat loss and thus heating demand. As compactness approaches zero the surface area per unit volume grows rapidly, so heating load accelerates upward.",
+        "regime": "accelerating"
+      },
+      "upper": {
+        "confidence": 0.72,
+        "direction": -1,
+        "rationale": "More compact buildings have lower surface-area-to-volume ratios, reducing heat loss. As compactness increases beyond the observed maximum, approaching the perfect-cube limit, heating load continues to fall but decelerates as the physical limit of compactness is approached.",
+        "regime": "decelerating"
+      }
+    },
+    "X2_surface_area": {
+      "lower": {
+        "confidence": 0.75,
+        "direction": -1,
+        "rationale": "As X2_surface_area decreases below its lowest observed value, Heating Load falls. Less surface area means less envelope through which heat is lost, reducing heating load. However, a smaller building also has less volume to heat, and the relationship levels off as surface area approaches a physical minimum.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.65,
+        "direction": 1,
+        "rationale": "Larger surface area means more envelope through which heat is lost, increasing heating load. Beyond the observed maximum the relationship is expected to continue at a roughly steady rate, though it is partially confounded with compactness and wall/roof area.",
+        "regime": "steady"
+      }
+    },
+    "X3_wall_area": {
+      "lower": {
+        "confidence": 0.7,
+        "direction": -1,
+        "rationale": "As X3_wall_area decreases below its lowest observed value, Heating Load falls. Walls are a major pathway for heat loss; less wall area reduces conductive and convective losses, lowering heating load. The effect decelerates as wall area approaches a structural minimum.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.68,
+        "direction": 1,
+        "rationale": "More wall area increases the envelope exposed to outside temperatures, raising heating load. The relationship is expected to remain roughly linear beyond the observed range.",
+        "regime": "steady"
+      }
+    },
+    "X4_roof_area": {
+      "lower": {
+        "confidence": 0.4,
+        "direction": 0,
+        "rationale": "As X4_roof_area decreases below its lowest observed value, Heating Load has no clear direction. Roof area is geometrically coupled to floor area and building height; a very small roof implies a very tall, narrow building or a very small footprint, making the net effect on heating load ambiguous without knowing the compensating geometry.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.55,
+        "direction": 1,
+        "rationale": "Larger roof area increases heat loss through the roof, raising heating load. However, roof area is geometrically constrained by building footprint and height, so the marginal effect may decelerate as the feature grows beyond its observed range.",
+        "regime": "decelerating"
+      }
+    },
+    "X5_overall_height": {
+      "lower": {
+        "confidence": 0.78,
+        "direction": -1,
+        "rationale": "As X5_overall_height decreases below its lowest observed value, Heating Load falls. Lower buildings have less volume and less wall area, reducing heat loss. As height approaches zero the building volume and heating demand approach zero, so the fall decelerates.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.7,
+        "direction": 1,
+        "rationale": "Taller buildings have greater volume and wall area, generally increasing heating load. The observed heights correspond to low-rise buildings; beyond the observed maximum the load is expected to continue rising at a roughly steady rate.",
+        "regime": "steady"
+      }
+    },
+    "X7_glazing_area": {
+      "lower": {
+        "confidence": 0.4,
+        "direction": 0,
+        "rationale": "As X7_glazing_area decreases below its lowest observed value, Heating Load has no clear direction. Glazing has competing effects: it increases heat loss (poor insulation) but also allows solar gain. At very low glazing the net direction depends on climate and orientation assumptions, making the sign ambiguous.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.55,
+        "direction": 1,
+        "rationale": "Higher glazing fraction increases heat loss through windows (lower insulation than walls), raising heating load. Beyond the observed maximum the proportion of poorly insulating envelope grows, and the effect may accelerate as glazing dominates the envelope.",
+        "regime": "accelerating"
+      }
+    }
+  },
+  "target": {
+    "lower": null,
+    "rationale": "identity-transform ablation",
+    "support": "real",
+    "upper": null
+  }
+}

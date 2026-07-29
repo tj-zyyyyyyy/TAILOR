@@ -1,0 +1,1538 @@
+{
+  "dataset_key": "communities_crime",
+  "dataset_label": "Communities and Crime",
+  "feature_rules": {
+    "AsianPerCap": {
+      "lower": {
+        "confidence": 0.55,
+        "direction": 1,
+        "rationale": "As AsianPerCap decreases below its lowest observed value, ViolentCrimesPerPop rises. Lower Asian per capita income indicates economic disadvantage associated with higher crime.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.5,
+        "direction": -1,
+        "rationale": "Higher Asian per capita income associated with lower crime; effect decelerates.",
+        "regime": "decelerating"
+      }
+    },
+    "FemalePctDiv": {
+      "lower": {
+        "confidence": 0.65,
+        "direction": -1,
+        "rationale": "As FemalePctDiv decreases below its lowest observed value, ViolentCrimesPerPop falls. Lower female divorce rates indicate more stable family structures, associated with lower crime.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.6,
+        "direction": 1,
+        "rationale": "Female divorce rate indicates family instability, positively associated with crime.",
+        "regime": "decelerating"
+      }
+    },
+    "HispPerCap": {
+      "lower": {
+        "confidence": 0.6,
+        "direction": 1,
+        "rationale": "As HispPerCap decreases below its lowest observed value, ViolentCrimesPerPop rises. Lower Hispanic per capita income indicates economic disadvantage associated with higher crime.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.5,
+        "direction": -1,
+        "rationale": "Higher Hispanic per capita income associated with lower crime; effect decelerates.",
+        "regime": "decelerating"
+      }
+    },
+    "HousVacant": {
+      "lower": {
+        "confidence": 0.6,
+        "direction": -1,
+        "rationale": "As HousVacant decreases below its lowest observed value, ViolentCrimesPerPop falls. Fewer vacant houses indicates a more stable, occupied community with lower crime.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.6,
+        "direction": 1,
+        "rationale": "Vacant housing is a sign of neighborhood decline, associated with higher crime.",
+        "regime": "decelerating"
+      }
+    },
+    "LandArea": {
+      "lower": {
+        "confidence": 0.4,
+        "direction": 0,
+        "rationale": "As LandArea decreases below its lowest observed value, ViolentCrimesPerPop has no clear direction. Very small land area communities can be dense urban or small rural; crime relationship is ambiguous.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.4,
+        "direction": -1,
+        "rationale": "Larger land area often means more rural/suburban areas with lower crime density; modest effect.",
+        "regime": "decelerating"
+      }
+    },
+    "LemasPctPolicOnPatr": {
+      "lower": {
+        "confidence": 0.55,
+        "direction": 1,
+        "rationale": "As LemasPctPolicOnPatr decreases below its lowest observed value, ViolentCrimesPerPop rises. Fewer officers on patrol means less visible deterrence, potentially allowing more crime.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.45,
+        "direction": -1,
+        "rationale": "Higher patrol percentage may deter crime; modest negative association.",
+        "regime": "decelerating"
+      }
+    },
+    "LemasSwFTFieldOps": {
+      "lower": {
+        "confidence": 0.52,
+        "direction": 1,
+        "rationale": "As LemasSwFTFieldOps decreases below its lowest observed value, ViolentCrimesPerPop rises. Fewer field operations officers means less patrol presence, potentially allowing more crime.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "Field operations percentage has ambiguous crime relationship; abstaining.",
+        "regime": "steady"
+      }
+    },
+    "LemasSwFTFieldPerPop": {
+      "lower": {
+        "confidence": 0.52,
+        "direction": 1,
+        "rationale": "As LemasSwFTFieldPerPop decreases below its lowest observed value, ViolentCrimesPerPop rises. Fewer field officers per capita means less patrol coverage, potentially allowing more crime.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "Officers per population has mixed effects (deterrence vs. reactive deployment); abstaining.",
+        "regime": "steady"
+      }
+    },
+    "LemasSwornFT": {
+      "lower": {
+        "confidence": 0.55,
+        "direction": 1,
+        "rationale": "As LemasSwornFT decreases below its lowest observed value, ViolentCrimesPerPop rises. Fewer sworn full-time officers means less law enforcement capacity, potentially allowing more crime.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.45,
+        "direction": 1,
+        "rationale": "More sworn officers may reflect higher crime areas (reactive deployment); modest positive association.",
+        "regime": "decelerating"
+      }
+    },
+    "LemasTotReqPerPop": {
+      "lower": {
+        "confidence": 0.6,
+        "direction": -1,
+        "rationale": "As LemasTotReqPerPop decreases below its lowest observed value, ViolentCrimesPerPop falls. Fewer police requests per capita indicates lower crime activity.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.5,
+        "direction": 1,
+        "rationale": "More requests per population reflects higher crime demand; positive association.",
+        "regime": "decelerating"
+      }
+    },
+    "LemasTotalReq": {
+      "lower": {
+        "confidence": 0.55,
+        "direction": -1,
+        "rationale": "As LemasTotalReq decreases below its lowest observed value, ViolentCrimesPerPop falls. Fewer total police requests indicates less crime activity in the community.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.5,
+        "direction": 1,
+        "rationale": "More total requests likely reflects higher crime areas; positive association.",
+        "regime": "decelerating"
+      }
+    },
+    "MalePctDivorce": {
+      "lower": {
+        "confidence": 0.65,
+        "direction": -1,
+        "rationale": "As MalePctDivorce decreases below its lowest observed value, ViolentCrimesPerPop falls. Lower male divorce rates indicate more stable family structures, associated with lower crime.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.65,
+        "direction": 1,
+        "rationale": "Male divorce rate is a strong positive predictor of crime (family instability); effect decelerates.",
+        "regime": "decelerating"
+      }
+    },
+    "MalePctNevMarr": {
+      "lower": {
+        "confidence": 0.65,
+        "direction": -1,
+        "rationale": "As MalePctNevMarr decreases below its lowest observed value, ViolentCrimesPerPop falls. Lower never-married male rates indicate more stable family structures, associated with lower crime.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.6,
+        "direction": 1,
+        "rationale": "Never-married males associated with higher crime rates; effect decelerates.",
+        "regime": "decelerating"
+      }
+    },
+    "MedNumBR": {
+      "lower": {
+        "confidence": 0.55,
+        "direction": 1,
+        "rationale": "As MedNumBR decreases below its lowest observed value, ViolentCrimesPerPop rises. Fewer bedrooms indicates smaller, more crowded housing, associated with poverty and higher crime.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.45,
+        "direction": -1,
+        "rationale": "More bedrooms suggests larger, more affluent housing; modest negative association with crime.",
+        "regime": "decelerating"
+      }
+    },
+    "MedOwnCostPctInc": {
+      "lower": {
+        "confidence": 0.55,
+        "direction": -1,
+        "rationale": "As MedOwnCostPctInc decreases below its lowest observed value, ViolentCrimesPerPop falls. Lower housing cost burden for owners indicates financial stability, associated with lower crime.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.5,
+        "direction": 1,
+        "rationale": "Higher housing cost burden associated with financial stress and potentially higher crime.",
+        "regime": "decelerating"
+      }
+    },
+    "MedRent": {
+      "lower": {
+        "confidence": 0.62,
+        "direction": 1,
+        "rationale": "As MedRent decreases below its lowest observed value, ViolentCrimesPerPop rises. Lower median rent indicates poorer communities with higher crime rates.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.55,
+        "direction": -1,
+        "rationale": "Higher median rent associated with lower crime; effect decelerates.",
+        "regime": "decelerating"
+      }
+    },
+    "MedRentPctHousInc": {
+      "lower": {
+        "confidence": 0.58,
+        "direction": -1,
+        "rationale": "As MedRentPctHousInc decreases below its lowest observed value, ViolentCrimesPerPop falls. Lower rent burden indicates households have more disposable income, associated with lower crime.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.55,
+        "direction": 1,
+        "rationale": "Higher rent burden (rent as % of income) indicates financial stress, associated with higher crime.",
+        "regime": "decelerating"
+      }
+    },
+    "MedYrHousBuilt": {
+      "lower": {
+        "confidence": 0.6,
+        "direction": 1,
+        "rationale": "As MedYrHousBuilt decreases below its lowest observed value, ViolentCrimesPerPop rises. Older housing stock indicates older, potentially declining urban areas with higher crime rates.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.5,
+        "direction": -1,
+        "rationale": "Newer housing stock associated with more affluent, lower-crime areas; modest effect.",
+        "regime": "decelerating"
+      }
+    },
+    "NumImmig": {
+      "lower": {
+        "confidence": 0.4,
+        "direction": 0,
+        "rationale": "As NumImmig decreases below its lowest observed value, ViolentCrimesPerPop has no clear direction. Very few immigrants can characterize both rural low-crime and urban high-crime areas; ambiguous.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "Immigration count has complex relationship with crime; abstaining.",
+        "regime": "steady"
+      }
+    },
+    "NumKindsDrugsSeiz": {
+      "lower": {
+        "confidence": 0.55,
+        "direction": -1,
+        "rationale": "As NumKindsDrugsSeiz decreases below its lowest observed value, ViolentCrimesPerPop falls. Fewer kinds of drugs seized indicates less drug activity, which correlates with less violent crime.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.5,
+        "direction": 1,
+        "rationale": "More kinds of drugs seized indicates higher drug activity, associated with violent crime.",
+        "regime": "decelerating"
+      }
+    },
+    "NumUnderPov": {
+      "lower": {
+        "confidence": 0.65,
+        "direction": -1,
+        "rationale": "As NumUnderPov decreases below its lowest observed value, ViolentCrimesPerPop falls. Fewer people in poverty means less economic distress, associated with lower crime.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.65,
+        "direction": 1,
+        "rationale": "More people under poverty strongly associated with more crime; effect decelerates at extremes.",
+        "regime": "decelerating"
+      }
+    },
+    "OfficAssgnDrugUnits": {
+      "lower": {
+        "confidence": 0.55,
+        "direction": -1,
+        "rationale": "As OfficAssgnDrugUnits decreases below its lowest observed value, ViolentCrimesPerPop falls. Fewer officers assigned to drug units may indicate less drug crime, which correlates with less violent crime.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.5,
+        "direction": 1,
+        "rationale": "More drug unit officers may reflect higher drug/crime areas; positive association.",
+        "regime": "decelerating"
+      }
+    },
+    "OtherPerCap": {
+      "lower": {
+        "confidence": 0.5,
+        "direction": 1,
+        "rationale": "As OtherPerCap decreases below its lowest observed value, ViolentCrimesPerPop rises. Lower per capita income for other racial groups indicates economic disadvantage.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.45,
+        "direction": -1,
+        "rationale": "Higher income generally reduces crime; modest confidence for this group.",
+        "regime": "decelerating"
+      }
+    },
+    "OwnOccHiQuart": {
+      "lower": {
+        "confidence": 0.65,
+        "direction": 1,
+        "rationale": "As OwnOccHiQuart decreases below its lowest observed value, ViolentCrimesPerPop rises. Lower home values at the top quartile indicate poorer communities with higher crime.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.55,
+        "direction": -1,
+        "rationale": "Higher home values associated with lower crime; effect decelerates.",
+        "regime": "decelerating"
+      }
+    },
+    "OwnOccLowQuart": {
+      "lower": {
+        "confidence": 0.65,
+        "direction": 1,
+        "rationale": "As OwnOccLowQuart decreases below its lowest observed value, ViolentCrimesPerPop rises. Lower home values at the bottom quartile indicate poorer communities with higher crime.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.55,
+        "direction": -1,
+        "rationale": "Higher home values associated with wealthier, lower-crime areas.",
+        "regime": "decelerating"
+      }
+    },
+    "OwnOccMedVal": {
+      "lower": {
+        "confidence": 0.68,
+        "direction": 1,
+        "rationale": "As OwnOccMedVal decreases below its lowest observed value, ViolentCrimesPerPop rises. Lower median home values indicate poorer communities with higher crime rates.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.6,
+        "direction": -1,
+        "rationale": "Higher median home values strongly associated with lower crime.",
+        "regime": "decelerating"
+      }
+    },
+    "PctBSorMore": {
+      "lower": {
+        "confidence": 0.68,
+        "direction": 1,
+        "rationale": "As PctBSorMore decreases below its lowest observed value, ViolentCrimesPerPop rises. Lower college education rates indicate less human capital and economic opportunity, associated with higher crime.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.65,
+        "direction": -1,
+        "rationale": "Higher education negatively associated with crime; effect decelerates.",
+        "regime": "decelerating"
+      }
+    },
+    "PctBornSameState": {
+      "lower": {
+        "confidence": 0.4,
+        "direction": 0,
+        "rationale": "As PctBornSameState decreases below its lowest observed value, ViolentCrimesPerPop has no clear direction. Very low same-state birth rates indicate high mobility communities; crime relationship is ambiguous.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.45,
+        "direction": -1,
+        "rationale": "Higher state nativity suggests community stability; modest negative association with crime.",
+        "regime": "decelerating"
+      }
+    },
+    "PctEmplManu": {
+      "lower": {
+        "confidence": 0.4,
+        "direction": 0,
+        "rationale": "As PctEmplManu decreases below its lowest observed value, ViolentCrimesPerPop has no clear direction. Manufacturing employment can reflect both working-class stability and industrial decline; direction is ambiguous at extremes.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "Manufacturing employment has mixed effects on crime; abstaining.",
+        "regime": "steady"
+      }
+    },
+    "PctEmplProfServ": {
+      "lower": {
+        "confidence": 0.55,
+        "direction": 1,
+        "rationale": "As PctEmplProfServ decreases below its lowest observed value, ViolentCrimesPerPop rises. Lower professional service employment indicates less economic development, associated with higher crime.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.5,
+        "direction": -1,
+        "rationale": "Professional services employment suggests higher socioeconomic status, modestly reducing crime.",
+        "regime": "decelerating"
+      }
+    },
+    "PctEmploy": {
+      "lower": {
+        "confidence": 0.68,
+        "direction": 1,
+        "rationale": "As PctEmploy decreases below its lowest observed value, ViolentCrimesPerPop rises. Lower employment rates indicate economic distress, associated with higher crime.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.6,
+        "direction": -1,
+        "rationale": "Higher employment rate associated with lower crime; effect decelerates.",
+        "regime": "decelerating"
+      }
+    },
+    "PctFam2Par": {
+      "lower": {
+        "confidence": 0.78,
+        "direction": 1,
+        "rationale": "As PctFam2Par decreases below its lowest observed value, ViolentCrimesPerPop rises. Fewer two-parent families is one of the strongest predictors of violent crime; the effect intensifies at very low values.",
+        "regime": "accelerating"
+      },
+      "upper": {
+        "confidence": 0.7,
+        "direction": 1,
+        "rationale": "Beyond the observed range the protective effect of two-parent families is largely exhausted, and the residual variation tracks other correlated community factors, leaving a weak, roughly linear positive association with crime.",
+        "regime": "steady"
+      }
+    },
+    "PctForeignBorn": {
+      "lower": {
+        "confidence": 0.4,
+        "direction": 0,
+        "rationale": "As PctForeignBorn decreases below its lowest observed value, ViolentCrimesPerPop has no clear direction. Very low foreign-born rates characterize many different types of communities; ambiguous crime relationship.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "Foreign-born percentage has complex and contested relationship with crime; abstaining.",
+        "regime": "steady"
+      }
+    },
+    "PctHousLess3BR": {
+      "lower": {
+        "confidence": 0.4,
+        "direction": 0,
+        "rationale": "As PctHousLess3BR decreases below its lowest observed value, ViolentCrimesPerPop has no clear direction. Very few small housing units has ambiguous crime implications.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "Smaller housing units have ambiguous crime relationship; abstaining.",
+        "regime": "steady"
+      }
+    },
+    "PctHousNoPhone": {
+      "lower": {
+        "confidence": 0.65,
+        "direction": -1,
+        "rationale": "As PctHousNoPhone decreases below its lowest observed value, ViolentCrimesPerPop falls. Fewer households without phones indicates less poverty and better infrastructure, associated with lower crime.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.6,
+        "direction": 1,
+        "rationale": "No phone access is a poverty indicator, positively associated with crime.",
+        "regime": "decelerating"
+      }
+    },
+    "PctHousOccup": {
+      "lower": {
+        "confidence": 0.62,
+        "direction": 1,
+        "rationale": "As PctHousOccup decreases below its lowest observed value, ViolentCrimesPerPop rises. Lower housing occupancy rates indicate community decline and instability, associated with higher crime.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.55,
+        "direction": -1,
+        "rationale": "Higher occupancy rate indicates healthier neighborhood, associated with lower crime.",
+        "regime": "decelerating"
+      }
+    },
+    "PctHousOwnOcc": {
+      "lower": {
+        "confidence": 0.65,
+        "direction": 1,
+        "rationale": "As PctHousOwnOcc decreases below its lowest observed value, ViolentCrimesPerPop rises. Lower owner-occupancy rates indicate less community stability and investment, associated with higher crime.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.6,
+        "direction": -1,
+        "rationale": "Owner-occupied housing associated with community stability and lower crime.",
+        "regime": "decelerating"
+      }
+    },
+    "PctIlleg": {
+      "lower": {
+        "confidence": 0.72,
+        "direction": -1,
+        "rationale": "As PctIlleg decreases below its lowest observed value, ViolentCrimesPerPop falls. Lower illegitimacy rates indicate more stable family structures, associated with lower crime.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.7,
+        "direction": -1,
+        "rationale": "In the upper tail of the illegitimacy rate the measure saturates alongside correlated socioeconomic indicators already at their extremes, and the residual marginal association with crime is weakly negative and roughly linear.",
+        "regime": "steady"
+      }
+    },
+    "PctImmigRec10": {
+      "lower": {
+        "confidence": 0.4,
+        "direction": 0,
+        "rationale": "As PctImmigRec10 decreases below its lowest observed value, ViolentCrimesPerPop has no clear direction. Low recent immigration share has ambiguous crime implications.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "Immigration recency measure has ambiguous crime relationship; abstaining.",
+        "regime": "steady"
+      }
+    },
+    "PctImmigRec5": {
+      "lower": {
+        "confidence": 0.4,
+        "direction": 0,
+        "rationale": "As PctImmigRec5 decreases below its lowest observed value, ViolentCrimesPerPop has no clear direction. Low recent immigration share has ambiguous crime implications.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "Immigration recency measure has ambiguous crime relationship; abstaining.",
+        "regime": "steady"
+      }
+    },
+    "PctImmigRec8": {
+      "lower": {
+        "confidence": 0.4,
+        "direction": 0,
+        "rationale": "As PctImmigRec8 decreases below its lowest observed value, ViolentCrimesPerPop has no clear direction. Low recent immigration share has ambiguous crime implications.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "Immigration recency measure has ambiguous crime relationship; abstaining.",
+        "regime": "steady"
+      }
+    },
+    "PctImmigRecent": {
+      "lower": {
+        "confidence": 0.4,
+        "direction": 0,
+        "rationale": "As PctImmigRecent decreases below its lowest observed value, ViolentCrimesPerPop has no clear direction. Low recent immigration share has ambiguous crime implications.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "Recent immigration percentage has mixed crime associations; abstaining.",
+        "regime": "steady"
+      }
+    },
+    "PctKids2Par": {
+      "lower": {
+        "confidence": 0.78,
+        "direction": 1,
+        "rationale": "As PctKids2Par decreases below its lowest observed value, ViolentCrimesPerPop rises. Fewer children in two-parent households is a strong predictor of higher violent crime.",
+        "regime": "accelerating"
+      },
+      "upper": {
+        "confidence": 0.7,
+        "direction": -1,
+        "rationale": "A higher share of children in two-parent families is strongly protective against crime; beyond the observed range this reduction intensifies as community stability compounds.",
+        "regime": "accelerating"
+      }
+    },
+    "PctLargHouseFam": {
+      "lower": {
+        "confidence": 0.4,
+        "direction": 0,
+        "rationale": "As PctLargHouseFam decreases below its lowest observed value, ViolentCrimesPerPop has no clear direction. Low large family household rates have ambiguous crime implications.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.5,
+        "direction": 1,
+        "rationale": "Large family households can indicate crowding and poverty; modest positive association.",
+        "regime": "decelerating"
+      }
+    },
+    "PctLargHouseOccup": {
+      "lower": {
+        "confidence": 0.4,
+        "direction": 0,
+        "rationale": "As PctLargHouseOccup decreases below its lowest observed value, ViolentCrimesPerPop has no clear direction. Low large household occupancy rates have ambiguous crime implications.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.5,
+        "direction": 1,
+        "rationale": "Large occupied households indicate crowding; modest positive association with crime.",
+        "regime": "decelerating"
+      }
+    },
+    "PctLess9thGrade": {
+      "lower": {
+        "confidence": 0.65,
+        "direction": -1,
+        "rationale": "As PctLess9thGrade decreases below its lowest observed value, ViolentCrimesPerPop falls. Lower rates of educational deprivation are associated with lower crime.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.65,
+        "direction": 1,
+        "rationale": "Low education associated with higher crime; effect decelerates at high values.",
+        "regime": "decelerating"
+      }
+    },
+    "PctNotHSGrad": {
+      "lower": {
+        "confidence": 0.68,
+        "direction": -1,
+        "rationale": "As PctNotHSGrad decreases below its lowest observed value, ViolentCrimesPerPop falls. Lower non-graduation rates indicate better-educated communities with lower crime.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.65,
+        "direction": 1,
+        "rationale": "Lack of high school graduation positively associated with crime; decelerating effect.",
+        "regime": "decelerating"
+      }
+    },
+    "PctNotSpeakEnglWell": {
+      "lower": {
+        "confidence": 0.4,
+        "direction": 0,
+        "rationale": "As PctNotSpeakEnglWell decreases below its lowest observed value, ViolentCrimesPerPop has no clear direction. Very low non-English-speaking rates have ambiguous crime implications.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.45,
+        "direction": 1,
+        "rationale": "Poor English proficiency may indicate marginalization; modest positive association with crime.",
+        "regime": "decelerating"
+      }
+    },
+    "PctOccupManu": {
+      "lower": {
+        "confidence": 0.4,
+        "direction": 0,
+        "rationale": "As PctOccupManu decreases below its lowest observed value, ViolentCrimesPerPop has no clear direction. Manufacturing occupation share has ambiguous crime relationship at extremes.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "Manufacturing occupation has ambiguous crime relationship; abstaining.",
+        "regime": "steady"
+      }
+    },
+    "PctOccupMgmtProf": {
+      "lower": {
+        "confidence": 0.6,
+        "direction": 1,
+        "rationale": "As PctOccupMgmtProf decreases below its lowest observed value, ViolentCrimesPerPop rises. Fewer management/professional workers indicates less affluent communities with higher crime.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.55,
+        "direction": -1,
+        "rationale": "Management/professional occupations indicate higher SES, associated with lower crime.",
+        "regime": "decelerating"
+      }
+    },
+    "PctPersDenseHous": {
+      "lower": {
+        "confidence": 0.6,
+        "direction": -1,
+        "rationale": "As PctPersDenseHous decreases below its lowest observed value, ViolentCrimesPerPop falls. Lower housing density indicates less crowding and more stable communities with lower crime.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.6,
+        "direction": 1,
+        "rationale": "Dense housing conditions associated with higher crime; effect decelerates.",
+        "regime": "decelerating"
+      }
+    },
+    "PctPersOwnOccup": {
+      "lower": {
+        "confidence": 0.65,
+        "direction": 1,
+        "rationale": "As PctPersOwnOccup decreases below its lowest observed value, ViolentCrimesPerPop rises. Lower homeownership rates indicate less community stability and investment, associated with higher crime.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.6,
+        "direction": -1,
+        "rationale": "Higher home ownership associated with community stability and lower crime.",
+        "regime": "decelerating"
+      }
+    },
+    "PctPolicAsian": {
+      "lower": {
+        "confidence": 0.4,
+        "direction": 0,
+        "rationale": "As PctPolicAsian decreases below its lowest observed value, ViolentCrimesPerPop has no clear direction. The racial composition of police force has ambiguous direct crime implications.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "Asian police percentage has unclear crime relationship; abstaining.",
+        "regime": "steady"
+      }
+    },
+    "PctPolicMinor": {
+      "lower": {
+        "confidence": 0.4,
+        "direction": 0,
+        "rationale": "As PctPolicMinor decreases below its lowest observed value, ViolentCrimesPerPop has no clear direction. The racial composition of police force has ambiguous direct crime implications.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "Minority police percentage has complex relationship with crime; abstaining.",
+        "regime": "steady"
+      }
+    },
+    "PctPolicWhite": {
+      "lower": {
+        "confidence": 0.4,
+        "direction": 0,
+        "rationale": "As PctPolicWhite decreases below its lowest observed value, ViolentCrimesPerPop has no clear direction. The racial composition of police force has ambiguous direct crime implications.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.4,
+        "direction": -1,
+        "rationale": "Higher white police percentage has ambiguous effects; modest negative association in predominantly white communities.",
+        "regime": "decelerating"
+      }
+    },
+    "PctPopUnderPov": {
+      "lower": {
+        "confidence": 0.75,
+        "direction": -1,
+        "rationale": "As PctPopUnderPov decreases below its lowest observed value, ViolentCrimesPerPop falls. Lower poverty rates are strongly associated with lower violent crime rates.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.7,
+        "direction": 1,
+        "rationale": "Poverty rate is a strong positive predictor of violent crime; effect decelerates near upper bound.",
+        "regime": "decelerating"
+      }
+    },
+    "PctRecImmig10": {
+      "lower": {
+        "confidence": 0.4,
+        "direction": 0,
+        "rationale": "As PctRecImmig10 decreases below its lowest observed value, ViolentCrimesPerPop has no clear direction. Low recent immigrant population share has ambiguous crime implications.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "Recent immigrant share has ambiguous crime relationship; abstaining.",
+        "regime": "steady"
+      }
+    },
+    "PctRecImmig5": {
+      "lower": {
+        "confidence": 0.4,
+        "direction": 0,
+        "rationale": "As PctRecImmig5 decreases below its lowest observed value, ViolentCrimesPerPop has no clear direction. Low recent immigrant population share has ambiguous crime implications.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "Recent immigrant share has ambiguous crime relationship; abstaining.",
+        "regime": "steady"
+      }
+    },
+    "PctRecImmig8": {
+      "lower": {
+        "confidence": 0.4,
+        "direction": 0,
+        "rationale": "As PctRecImmig8 decreases below its lowest observed value, ViolentCrimesPerPop has no clear direction. Low recent immigrant population share has ambiguous crime implications.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "Recent immigrant share has ambiguous crime relationship; abstaining.",
+        "regime": "steady"
+      }
+    },
+    "PctRecentImmig": {
+      "lower": {
+        "confidence": 0.4,
+        "direction": 0,
+        "rationale": "As PctRecentImmig decreases below its lowest observed value, ViolentCrimesPerPop has no clear direction. Low recent immigrant population share has ambiguous crime implications.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "Recent immigrants as share of population has mixed crime associations; abstaining.",
+        "regime": "steady"
+      }
+    },
+    "PctSameCity85": {
+      "lower": {
+        "confidence": 0.58,
+        "direction": 1,
+        "rationale": "As PctSameCity85 decreases below its lowest observed value, ViolentCrimesPerPop rises. Lower city-level residential stability indicates community instability, associated with higher crime.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.5,
+        "direction": -1,
+        "rationale": "City residential stability associated with lower crime; modest effect.",
+        "regime": "decelerating"
+      }
+    },
+    "PctSameHouse85": {
+      "lower": {
+        "confidence": 0.62,
+        "direction": 1,
+        "rationale": "As PctSameHouse85 decreases below its lowest observed value, ViolentCrimesPerPop rises. Lower residential stability (fewer people in same house since 1985) indicates community instability, associated with higher crime.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.55,
+        "direction": -1,
+        "rationale": "Residential stability associated with lower crime; effect decelerates.",
+        "regime": "decelerating"
+      }
+    },
+    "PctSameState85": {
+      "lower": {
+        "confidence": 0.4,
+        "direction": 0,
+        "rationale": "As PctSameState85 decreases below its lowest observed value, ViolentCrimesPerPop has no clear direction. Very low state-level residential stability has ambiguous crime implications.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.45,
+        "direction": -1,
+        "rationale": "State residential stability associated with lower crime; modest effect.",
+        "regime": "decelerating"
+      }
+    },
+    "PctSpeakEnglOnly": {
+      "lower": {
+        "confidence": 0.4,
+        "direction": 0,
+        "rationale": "As PctSpeakEnglOnly decreases below its lowest observed value, ViolentCrimesPerPop has no clear direction. Very low English-only speaking rates indicate high immigrant communities; crime relationship is ambiguous.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.45,
+        "direction": -1,
+        "rationale": "English-only speaking communities tend to be less diverse and may have lower crime; modest effect.",
+        "regime": "decelerating"
+      }
+    },
+    "PctTeen2Par": {
+      "lower": {
+        "confidence": 0.7,
+        "direction": 1,
+        "rationale": "As PctTeen2Par decreases below its lowest observed value, ViolentCrimesPerPop rises. Fewer teenagers in two-parent households indicates family instability, associated with higher crime.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.65,
+        "direction": -1,
+        "rationale": "Teens in two-parent families associated with lower crime; decelerating effect.",
+        "regime": "decelerating"
+      }
+    },
+    "PctUnemployed": {
+      "lower": {
+        "confidence": 0.7,
+        "direction": -1,
+        "rationale": "As PctUnemployed decreases below its lowest observed value, ViolentCrimesPerPop falls. Lower unemployment is associated with lower violent crime rates.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.65,
+        "direction": 1,
+        "rationale": "Unemployment is a strong positive predictor of violent crime; effect decelerates.",
+        "regime": "decelerating"
+      }
+    },
+    "PctUsePubTrans": {
+      "lower": {
+        "confidence": 0.55,
+        "direction": -1,
+        "rationale": "As PctUsePubTrans decreases below its lowest observed value, ViolentCrimesPerPop falls. Lower public transit use indicates less urban, more suburban/rural communities with lower crime.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.55,
+        "direction": 1,
+        "rationale": "Public transit use indicates urban density, associated with higher crime; effect decelerates.",
+        "regime": "decelerating"
+      }
+    },
+    "PctVacMore6Mos": {
+      "lower": {
+        "confidence": 0.6,
+        "direction": -1,
+        "rationale": "As PctVacMore6Mos decreases below its lowest observed value, ViolentCrimesPerPop falls. Fewer long-term vacant properties indicates less community decline, associated with lower crime.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.55,
+        "direction": 1,
+        "rationale": "Long-term vacancies indicate neighborhood decline; positive association with crime.",
+        "regime": "decelerating"
+      }
+    },
+    "PctVacantBoarded": {
+      "lower": {
+        "confidence": 0.7,
+        "direction": -1,
+        "rationale": "As PctVacantBoarded decreases below its lowest observed value, ViolentCrimesPerPop falls. Fewer boarded-up vacant properties indicates less community decline, associated with lower crime.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.65,
+        "direction": 1,
+        "rationale": "Boarded-up vacancies are a strong indicator of neighborhood decay and higher crime.",
+        "regime": "decelerating"
+      }
+    },
+    "PctWOFullPlumb": {
+      "lower": {
+        "confidence": 0.62,
+        "direction": -1,
+        "rationale": "As PctWOFullPlumb decreases below its lowest observed value, ViolentCrimesPerPop falls. Fewer households without full plumbing indicates less poverty and better infrastructure, associated with lower crime.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.6,
+        "direction": 1,
+        "rationale": "Lack of full plumbing indicates poverty and poor housing conditions, associated with crime.",
+        "regime": "decelerating"
+      }
+    },
+    "PctWorkMom": {
+      "lower": {
+        "confidence": 0.4,
+        "direction": 0,
+        "rationale": "As PctWorkMom decreases below its lowest observed value, ViolentCrimesPerPop has no clear direction. Working mothers can reflect economic necessity or empowerment; crime relationship is ambiguous at extremes.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "Working mothers have mixed effects on crime; abstaining.",
+        "regime": "steady"
+      }
+    },
+    "PctWorkMomYoungKids": {
+      "lower": {
+        "confidence": 0.4,
+        "direction": 0,
+        "rationale": "As PctWorkMomYoungKids decreases below its lowest observed value, ViolentCrimesPerPop has no clear direction. Working mothers with young kids can reflect both economic necessity (poverty) and economic empowerment; ambiguous.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "Working mothers with young kids has ambiguous crime relationship; abstaining.",
+        "regime": "steady"
+      }
+    },
+    "PctYoungKids2Par": {
+      "lower": {
+        "confidence": 0.72,
+        "direction": 1,
+        "rationale": "As PctYoungKids2Par decreases below its lowest observed value, ViolentCrimesPerPop rises. Fewer young children in two-parent households indicates family instability, associated with higher crime.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.65,
+        "direction": -1,
+        "rationale": "Young kids in two-parent families associated with lower crime; effect decelerates.",
+        "regime": "decelerating"
+      }
+    },
+    "PersPerFam": {
+      "lower": {
+        "confidence": 0.4,
+        "direction": 0,
+        "rationale": "As PersPerFam decreases below its lowest observed value, ViolentCrimesPerPop has no clear direction. Very small family sizes can reflect both affluent small families and fragmented households; ambiguous.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.45,
+        "direction": 1,
+        "rationale": "Larger family size can indicate crowding; modest positive association.",
+        "regime": "decelerating"
+      }
+    },
+    "PersPerOccupHous": {
+      "lower": {
+        "confidence": 0.4,
+        "direction": 0,
+        "rationale": "As PersPerOccupHous decreases below its lowest observed value, ViolentCrimesPerPop has no clear direction. Very low persons per occupied house can reflect affluent single-person households or fragmented communities; ambiguous.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.55,
+        "direction": 1,
+        "rationale": "More persons per occupied house indicates crowding, associated with higher crime.",
+        "regime": "decelerating"
+      }
+    },
+    "PersPerOwnOccHous": {
+      "lower": {
+        "confidence": 0.4,
+        "direction": 0,
+        "rationale": "As PersPerOwnOccHous decreases below its lowest observed value, ViolentCrimesPerPop has no clear direction. Very low persons per owner-occupied house has ambiguous crime implications.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.45,
+        "direction": 1,
+        "rationale": "More persons per owned house; modest positive association with crime.",
+        "regime": "decelerating"
+      }
+    },
+    "PersPerRentOccHous": {
+      "lower": {
+        "confidence": 0.4,
+        "direction": 0,
+        "rationale": "As PersPerRentOccHous decreases below its lowest observed value, ViolentCrimesPerPop has no clear direction. Very low persons per rental unit has ambiguous crime implications.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.5,
+        "direction": 1,
+        "rationale": "Crowding in rental housing associated with higher crime; effect decelerates.",
+        "regime": "decelerating"
+      }
+    },
+    "PolicAveOTWorked": {
+      "lower": {
+        "confidence": 0.52,
+        "direction": -1,
+        "rationale": "As PolicAveOTWorked decreases below its lowest observed value, ViolentCrimesPerPop falls. Less police overtime indicates lower crime burden on the force.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.45,
+        "direction": 1,
+        "rationale": "More police overtime may reflect higher crime demand; modest positive association.",
+        "regime": "decelerating"
+      }
+    },
+    "PolicCars": {
+      "lower": {
+        "confidence": 0.4,
+        "direction": 0,
+        "rationale": "As PolicCars decreases below its lowest observed value, ViolentCrimesPerPop has no clear direction. Fewer police cars may indicate smaller communities with less crime, but also less capacity; ambiguous.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.45,
+        "direction": 1,
+        "rationale": "More police cars may reflect higher crime areas (reactive); modest positive association.",
+        "regime": "decelerating"
+      }
+    },
+    "PolicOperBudg": {
+      "lower": {
+        "confidence": 0.4,
+        "direction": 0,
+        "rationale": "As PolicOperBudg decreases below its lowest observed value, ViolentCrimesPerPop has no clear direction. Lower police budget may indicate smaller communities with less crime; reverse causality makes direction ambiguous.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.45,
+        "direction": 1,
+        "rationale": "Higher police budget may reflect higher crime areas; modest positive association.",
+        "regime": "decelerating"
+      }
+    },
+    "PolicReqPerOffic": {
+      "lower": {
+        "confidence": 0.58,
+        "direction": -1,
+        "rationale": "As PolicReqPerOffic decreases below its lowest observed value, ViolentCrimesPerPop falls. Fewer requests per officer indicates lower crime burden on police.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.5,
+        "direction": 1,
+        "rationale": "More requests per officer indicates higher crime burden; positive association.",
+        "regime": "decelerating"
+      }
+    },
+    "PopDens": {
+      "lower": {
+        "confidence": 0.6,
+        "direction": -1,
+        "rationale": "As PopDens decreases below its lowest observed value, ViolentCrimesPerPop falls. Lower population density indicates rural areas with typically lower violent crime rates.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.6,
+        "direction": 1,
+        "rationale": "Higher population density associated with higher violent crime; effect decelerates at extremes.",
+        "regime": "decelerating"
+      }
+    },
+    "RacialMatchCommPol": {
+      "lower": {
+        "confidence": 0.5,
+        "direction": 1,
+        "rationale": "As RacialMatchCommPol decreases below its lowest observed value, ViolentCrimesPerPop rises. Lower racial match between community and police may indicate less community trust and cooperation, potentially associated with higher crime.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.45,
+        "direction": -1,
+        "rationale": "Better racial match between community and police may improve relations and reduce crime; modest effect.",
+        "regime": "decelerating"
+      }
+    },
+    "RentHighQ": {
+      "lower": {
+        "confidence": 0.6,
+        "direction": 1,
+        "rationale": "As RentHighQ decreases below its lowest observed value, ViolentCrimesPerPop rises. Lower rents at the top quartile indicate poorer communities with higher crime.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.5,
+        "direction": -1,
+        "rationale": "Higher rents indicate affluence; modest negative association with crime.",
+        "regime": "decelerating"
+      }
+    },
+    "RentLowQ": {
+      "lower": {
+        "confidence": 0.6,
+        "direction": 1,
+        "rationale": "As RentLowQ decreases below its lowest observed value, ViolentCrimesPerPop rises. Very low rents at the bottom quartile indicate very poor communities with higher crime.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.5,
+        "direction": -1,
+        "rationale": "Higher rents indicate more affluent areas; modest negative association with crime.",
+        "regime": "decelerating"
+      }
+    },
+    "RentMedian": {
+      "lower": {
+        "confidence": 0.62,
+        "direction": 1,
+        "rationale": "As RentMedian decreases below its lowest observed value, ViolentCrimesPerPop rises. Lower median rents indicate poorer communities with higher crime rates.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.55,
+        "direction": -1,
+        "rationale": "Higher median rent associated with more affluent, lower-crime areas.",
+        "regime": "decelerating"
+      }
+    },
+    "TotalPctDiv": {
+      "lower": {
+        "confidence": 0.68,
+        "direction": -1,
+        "rationale": "As TotalPctDiv decreases below its lowest observed value, ViolentCrimesPerPop falls. Lower overall divorce rates indicate more stable communities with lower crime.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.65,
+        "direction": 1,
+        "rationale": "Total divorce rate is a positive predictor of crime; effect decelerates.",
+        "regime": "decelerating"
+      }
+    },
+    "agePct12t21": {
+      "lower": {
+        "confidence": 0.65,
+        "direction": -1,
+        "rationale": "As agePct12t21 decreases below its lowest observed value, ViolentCrimesPerPop falls. Fewer youth means fewer individuals in the highest-crime-risk age group, reducing violent crime rates.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.6,
+        "direction": 1,
+        "rationale": "Higher proportion of young people (peak crime age) associated with more violent crime; effect decelerates at extremes.",
+        "regime": "decelerating"
+      }
+    },
+    "agePct12t29": {
+      "lower": {
+        "confidence": 0.65,
+        "direction": -1,
+        "rationale": "As agePct12t29 decreases below its lowest observed value, ViolentCrimesPerPop falls. Fewer young adults means fewer individuals in peak crime-committing age groups.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.6,
+        "direction": 1,
+        "rationale": "Similar to agePct12t21; broader young adult range still positively associated with crime.",
+        "regime": "decelerating"
+      }
+    },
+    "agePct16t24": {
+      "lower": {
+        "confidence": 0.65,
+        "direction": -1,
+        "rationale": "As agePct16t24 decreases below its lowest observed value, ViolentCrimesPerPop falls. 16-24 is the peak crime-committing age range; fewer such individuals means lower crime.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.6,
+        "direction": 1,
+        "rationale": "Core crime-prone age group; positive association expected to decelerate at high values.",
+        "regime": "decelerating"
+      }
+    },
+    "agePct65up": {
+      "lower": {
+        "confidence": 0.6,
+        "direction": 1,
+        "rationale": "As agePct65up decreases below its lowest observed value, ViolentCrimesPerPop rises. Fewer elderly means a younger age structure, which is associated with higher crime rates.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.6,
+        "direction": -1,
+        "rationale": "Older populations associated with lower crime rates; negative effect decelerates near upper bound.",
+        "regime": "decelerating"
+      }
+    },
+    "blackPerCap": {
+      "lower": {
+        "confidence": 0.65,
+        "direction": 1,
+        "rationale": "As blackPerCap decreases below its lowest observed value, ViolentCrimesPerPop rises. Lower Black per capita income indicates concentrated poverty, strongly associated with higher violent crime.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.55,
+        "direction": -1,
+        "rationale": "Higher black per capita income associated with lower crime; effect decelerates.",
+        "regime": "decelerating"
+      }
+    },
+    "householdsize": {
+      "lower": {
+        "confidence": 0.6,
+        "direction": 1,
+        "rationale": "As householdsize decreases below its lowest observed value, ViolentCrimesPerPop rises. Smaller household sizes are associated with more single-person or fragmented households, which correlate with higher crime rates.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.5,
+        "direction": 1,
+        "rationale": "Larger households can indicate crowding and stress linked to crime, but effect likely plateaus at extreme values.",
+        "regime": "decelerating"
+      }
+    },
+    "indianPerCap": {
+      "lower": {
+        "confidence": 0.55,
+        "direction": 1,
+        "rationale": "As indianPerCap decreases below its lowest observed value, ViolentCrimesPerPop rises. Lower Native American per capita income indicates economic disadvantage associated with higher crime.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.45,
+        "direction": -1,
+        "rationale": "Higher income for this group associated with lower crime; modest confidence.",
+        "regime": "decelerating"
+      }
+    },
+    "medFamInc": {
+      "lower": {
+        "confidence": 0.75,
+        "direction": 1,
+        "rationale": "As medFamInc decreases below its lowest observed value, ViolentCrimesPerPop rises. Lower family income is a strong predictor of higher violent crime; the effect intensifies at very low incomes.",
+        "regime": "accelerating"
+      },
+      "upper": {
+        "confidence": 0.7,
+        "direction": -1,
+        "rationale": "Higher family income strongly reduces violent crime; effect decelerates at high values.",
+        "regime": "decelerating"
+      }
+    },
+    "medIncome": {
+      "lower": {
+        "confidence": 0.75,
+        "direction": 1,
+        "rationale": "As medIncome decreases below its lowest observed value, ViolentCrimesPerPop rises. Lower median income is strongly associated with higher violent crime rates; at very low incomes the relationship steepens.",
+        "regime": "accelerating"
+      },
+      "upper": {
+        "confidence": 0.7,
+        "direction": -1,
+        "rationale": "Higher median income strongly associated with lower violent crime; effect decelerates at high income levels.",
+        "regime": "decelerating"
+      }
+    },
+    "pctWFarmSelf": {
+      "lower": {
+        "confidence": 0.4,
+        "direction": 0,
+        "rationale": "As pctWFarmSelf decreases below its lowest observed value, ViolentCrimesPerPop has no clear direction. Farm self-employment is a rural indicator; its relationship to crime at extremes is ambiguous.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.45,
+        "direction": -1,
+        "rationale": "Farm/self-employment associated with rural areas with lower crime; modest negative association.",
+        "regime": "decelerating"
+      }
+    },
+    "pctWInvInc": {
+      "lower": {
+        "confidence": 0.6,
+        "direction": 1,
+        "rationale": "As pctWInvInc decreases below its lowest observed value, ViolentCrimesPerPop rises. Lower investment income participation indicates less wealth accumulation, associated with higher crime.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.55,
+        "direction": -1,
+        "rationale": "Investment income indicates wealth, associated with lower crime; effect decelerates.",
+        "regime": "decelerating"
+      }
+    },
+    "pctWPubAsst": {
+      "lower": {
+        "confidence": 0.65,
+        "direction": -1,
+        "rationale": "As pctWPubAsst decreases below its lowest observed value, ViolentCrimesPerPop falls. Lower public assistance rates indicate less poverty and economic distress, associated with lower crime.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.65,
+        "direction": 1,
+        "rationale": "Public assistance receipt is a poverty indicator, positively associated with violent crime; effect decelerates.",
+        "regime": "decelerating"
+      }
+    },
+    "pctWRetire": {
+      "lower": {
+        "confidence": 0.55,
+        "direction": 1,
+        "rationale": "As pctWRetire decreases below its lowest observed value, ViolentCrimesPerPop rises. Fewer retirees suggests a younger population structure, associated with higher crime.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.5,
+        "direction": -1,
+        "rationale": "Retirement income suggests older, more stable population; modest negative association.",
+        "regime": "decelerating"
+      }
+    },
+    "pctWSocSec": {
+      "lower": {
+        "confidence": 0.4,
+        "direction": 0,
+        "rationale": "As pctWSocSec decreases below its lowest observed value, ViolentCrimesPerPop has no clear direction. Social security receipt reflects both elderly population and disability; the crime relationship is ambiguous at extremes.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "Social security receipt reflects older population (lower crime) but also poverty; mixed signals, abstaining on direction.",
+        "regime": "steady"
+      }
+    },
+    "pctWWage": {
+      "lower": {
+        "confidence": 0.6,
+        "direction": 1,
+        "rationale": "As pctWWage decreases below its lowest observed value, ViolentCrimesPerPop rises. Lower wage employment rates indicate economic distress, which correlates with higher crime.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.55,
+        "direction": -1,
+        "rationale": "Higher wage employment share suggests economic stability, modestly reducing crime; effect levels off.",
+        "regime": "decelerating"
+      }
+    },
+    "perCapInc": {
+      "lower": {
+        "confidence": 0.75,
+        "direction": 1,
+        "rationale": "As perCapInc decreases below its lowest observed value, ViolentCrimesPerPop rises. Lower per capita income is a strong predictor of higher violent crime rates.",
+        "regime": "accelerating"
+      },
+      "upper": {
+        "confidence": 0.7,
+        "direction": -1,
+        "rationale": "Per capita income is a strong negative predictor of crime; effect decelerates.",
+        "regime": "decelerating"
+      }
+    },
+    "population": {
+      "lower": {
+        "confidence": 0.4,
+        "direction": 0,
+        "rationale": "As population decreases below its lowest observed value, ViolentCrimesPerPop has no clear direction. Very small communities can have high or low per-capita crime; the relationship is non-monotone at the low end.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.55,
+        "direction": 1,
+        "rationale": "Larger populations tend to have more crime infrastructure and anonymity effects, but the relationship saturates at very large cities; already right-skewed so tail is sparse.",
+        "regime": "decelerating"
+      }
+    },
+    "racePctAsian": {
+      "lower": {
+        "confidence": 0.4,
+        "direction": 0,
+        "rationale": "As racePctAsian decreases below its lowest observed value, ViolentCrimesPerPop has no clear direction. Near-zero Asian population is the norm for many communities; crime rates vary widely regardless.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.5,
+        "direction": -1,
+        "rationale": "Higher Asian percentage tends to correlate with lower crime rates; effect likely levels off.",
+        "regime": "decelerating"
+      }
+    },
+    "racePctHisp": {
+      "lower": {
+        "confidence": 0.4,
+        "direction": 0,
+        "rationale": "As racePctHisp decreases below its lowest observed value, ViolentCrimesPerPop has no clear direction. Near-zero Hispanic population communities vary widely in crime; no clear directional signal at the low end.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.45,
+        "direction": 1,
+        "rationale": "Some positive association with crime in raw data, but confounded by socioeconomic factors; modest confidence.",
+        "regime": "decelerating"
+      }
+    },
+    "racePctWhite": {
+      "lower": {
+        "confidence": 0.6,
+        "direction": 1,
+        "rationale": "As racePctWhite decreases below its lowest observed value, ViolentCrimesPerPop rises. Lower white percentage often corresponds to more disadvantaged minority-majority communities with higher crime rates.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.6,
+        "direction": -1,
+        "rationale": "Higher white percentage negatively correlated with violent crime in this dataset; effect decelerates near upper bound.",
+        "regime": "decelerating"
+      }
+    },
+    "racepctblack": {
+      "lower": {
+        "confidence": 0.65,
+        "direction": -1,
+        "rationale": "As racepctblack decreases below its lowest observed value, ViolentCrimesPerPop falls. Higher proportion of Black residents is empirically correlated with higher violent crime rates (reflecting historical socioeconomic disadvantage), so lower values associate with lower crime.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.65,
+        "direction": 1,
+        "rationale": "Historically correlated with crime in US data due to socioeconomic confounds; effect likely decelerates as it approaches 1.",
+        "regime": "decelerating"
+      }
+    },
+    "whitePerCap": {
+      "lower": {
+        "confidence": 0.6,
+        "direction": 1,
+        "rationale": "As whitePerCap decreases below its lowest observed value, ViolentCrimesPerPop rises. Lower white per capita income indicates economic disadvantage, associated with higher crime.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.6,
+        "direction": -1,
+        "rationale": "Higher white per capita income associated with lower crime; decelerating effect.",
+        "regime": "decelerating"
+      }
+    }
+  },
+  "target": {
+    "lower": 0.0,
+    "rationale": "The target is explicitly normalized into the decimal range 0.00-1.00 using equal-interval binning, making both bounds operative by construction.",
+    "support": "interval",
+    "upper": 1.0
+  }
+}

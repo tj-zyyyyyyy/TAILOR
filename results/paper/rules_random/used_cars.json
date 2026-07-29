@@ -1,0 +1,26 @@
+{
+  "dataset_key": "used_cars",
+  "dataset_label": "Used Car Prices",
+  "feature_rules": {
+    "milage": {
+      "lower": {
+        "confidence": 1.0,
+        "direction": 1,
+        "rationale": "random control",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 1.0,
+        "direction": -1,
+        "rationale": "random control",
+        "regime": "accelerating"
+      }
+    }
+  },
+  "target": {
+    "lower": 0.0,
+    "rationale": "Car prices are non-negative by definition; a price of zero is an operative lower bound (free/salvage cars exist), but there is no fixed upper ceiling.",
+    "support": "lower",
+    "upper": null
+  }
+}

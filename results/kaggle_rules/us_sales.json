@@ -1,0 +1,40 @@
+{
+  "dataset_key": "us_sales",
+  "dataset_label": "US Regional Sales",
+  "feature_rules": {
+    "Discount Applied": {
+      "lower": {
+        "confidence": 0.4,
+        "direction": 0,
+        "rationale": "As Discount Applied decreases below its lowest observed value, Unit Price has no clear direction. Discount is typically bounded at 0% (no discount); below the observed minimum it approaches zero discount, which might imply higher effective price but the relationship between listed unit price and discount applied is not mechanically fixed \u2014 discounts are set independently of the base price.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.65,
+        "direction": -1,
+        "rationale": "Higher discounts reduce the effective unit price; as discount approaches its theoretical maximum of 1.0, the price approaches zero, so the decline decelerates and levels off near zero.",
+        "regime": "decelerating"
+      }
+    },
+    "Unit Cost": {
+      "lower": {
+        "confidence": 0.75,
+        "direction": -1,
+        "rationale": "As Unit Cost decreases below its lowest observed value, Unit Price falls. Unit Price is typically set as a markup over Unit Cost; as cost falls, the price tends to fall proportionally, maintaining a roughly steady markup relationship.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.8,
+        "direction": 1,
+        "rationale": "Unit Price is typically set as a markup over unit cost; as unit cost increases beyond its observed range, unit price is expected to rise at a roughly proportional (steady) rate.",
+        "regime": "steady"
+      }
+    }
+  },
+  "target": {
+    "lower": 0.0,
+    "rationale": "Unit Price is a monetary amount that cannot be negative by definition; no fixed upper bound exists.",
+    "support": "lower",
+    "upper": null
+  }
+}

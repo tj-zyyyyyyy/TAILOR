@@ -1,0 +1,68 @@
+{
+  "dataset_key": "ccpp",
+  "dataset_label": "Combined Cycle Power Plant",
+  "feature_rules": {
+    "AP": {
+      "lower": {
+        "confidence": 0.7,
+        "direction": -1,
+        "rationale": "As AP decreases below its lowest observed value, PE falls. Lower ambient pressure means less dense air entering the gas turbine, reducing mass flow and combustion efficiency, thus lowering output. The effect is roughly proportional to pressure.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.7,
+        "direction": 1,
+        "rationale": "Higher ambient pressure increases air density, improving gas turbine mass flow and output. Beyond the observed max, output would continue to rise but at a decelerating rate as other factors (temperature, humidity) become limiting and atmospheric pressure varies over only a narrow band.",
+        "regime": "decelerating"
+      }
+    },
+    "AT": {
+      "lower": {
+        "confidence": 0.85,
+        "direction": 1,
+        "rationale": "As AT decreases below its lowest observed value, PE rises. Lower ambient temperature improves gas turbine efficiency (denser air, better combustion), increasing net output. The gain decelerates as very cold air approaches the limits of turbine design tolerances.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.85,
+        "direction": -1,
+        "rationale": "Higher ambient temperature reduces gas turbine efficiency (hot air is less dense, reducing mass flow and compressor performance). Beyond the observed max, output continues to fall but the rate likely decelerates as the turbine approaches its minimum stable operating point or control systems compensate.",
+        "regime": "decelerating"
+      }
+    },
+    "RH": {
+      "lower": {
+        "confidence": 0.4,
+        "direction": 0,
+        "rationale": "As RH decreases below its lowest observed value, PE has no clear direction. Relative humidity has competing effects on GT performance (moisture affects air density and combustion) and the relationship is non-monotone and weak; at very low humidity the net direction is unclear.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.55,
+        "direction": -1,
+        "rationale": "Higher relative humidity slightly reduces gas turbine output (water vapor displaces oxygen in the air charge). Relative humidity is bounded above by saturation, so extrapolation beyond the observed range is physically constrained; the effect is modest and would decelerate as RH approaches saturation limits.",
+        "regime": "decelerating"
+      }
+    },
+    "V": {
+      "lower": {
+        "confidence": 0.8,
+        "direction": 1,
+        "rationale": "As V decreases below its lowest observed value, PE rises. Lower exhaust vacuum (higher condenser pressure) reduces steam turbine efficiency, so decreasing V below the minimum means even lower condenser pressure \u2014 wait, lower V means better vacuum, improving ST efficiency and raising output. Gains decelerate as vacuum approaches physical limits.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.75,
+        "direction": -1,
+        "rationale": "Higher exhaust vacuum (lower condenser pressure) generally improves steam turbine efficiency up to a point. Beyond the observed maximum, further increases in vacuum yield diminishing returns or may even slightly reduce output due to physical limits of the condenser; the relationship flattens or turns slightly negative.",
+        "regime": "decelerating"
+      }
+    }
+  },
+  "target": {
+    "lower": null,
+    "rationale": "identity-transform ablation",
+    "support": "real",
+    "upper": null
+  }
+}

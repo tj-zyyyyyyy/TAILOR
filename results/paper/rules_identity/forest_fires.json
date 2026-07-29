@@ -1,0 +1,82 @@
+{
+  "dataset_key": "forest_fires",
+  "dataset_label": "Forest Fires",
+  "feature_rules": {
+    "DC": {
+      "lower": {
+        "confidence": 0.6,
+        "direction": -1,
+        "rationale": "As DC decreases below its lowest observed value, area falls. Very low DC indicates moist deep organic layers, reducing fire severity and burned area, approaching a floor near zero.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.45,
+        "direction": 1,
+        "rationale": "DC reflects deep drought; higher DC generally correlates with larger fires, but the relationship is noisy and at extreme drought levels the marginal effect on burned area tends to plateau as other factors become limiting.",
+        "regime": "decelerating"
+      }
+    },
+    "FFMC": {
+      "lower": {
+        "confidence": 0.6,
+        "direction": -1,
+        "rationale": "As FFMC decreases below its lowest observed value, area falls. FFMC measures fine fuel moisture; very low FFMC means fuels are too wet to sustain fire, so burned area should approach zero and level off there.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.45,
+        "direction": 1,
+        "rationale": "FFMC measures fine fuel moisture; higher values indicate drier, more flammable fuels. Beyond the observed range, further increases keep enlarging burned area at a roughly constant rate.",
+        "regime": "steady"
+      }
+    },
+    "ISI": {
+      "lower": {
+        "confidence": 0.65,
+        "direction": -1,
+        "rationale": "As ISI decreases below its lowest observed value, area falls. ISI combines wind and FFMC to estimate fire spread rate; near zero ISI means minimal spread, so burned area approaches zero.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.35,
+        "direction": 1,
+        "rationale": "ISI combines wind and FFMC to estimate fire spread rate; very high ISI values beyond the observed maximum would represent extreme spread conditions that could drive disproportionately large fires, suggesting an accelerating tail, though confidence is low because such conditions are rare.",
+        "regime": "accelerating"
+      }
+    },
+    "temp": {
+      "lower": {
+        "confidence": 0.6,
+        "direction": -1,
+        "rationale": "As temp decreases below its lowest observed value, area falls. Very low temperatures reduce fuel dryness and fire activity, pushing burned area toward zero.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.4,
+        "direction": 1,
+        "rationale": "Higher temperatures dry fuels and promote fire spread; beyond the observed maximum further increases continue to enlarge burned area at a roughly constant rate, though the overall temperature\u2013area signal is weak and noisy.",
+        "regime": "steady"
+      }
+    },
+    "wind": {
+      "lower": {
+        "confidence": 0.4,
+        "direction": 0,
+        "rationale": "As wind decreases below its lowest observed value, area has no clear direction. Wind near zero removes a spread driver but fire can still burn in calm conditions; the relationship is weak and non-monotone at very low wind speeds.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.4,
+        "direction": 1,
+        "rationale": "Wind drives fire spread, so larger burned areas accompany higher winds beyond the observed maximum; the marginal effect tapers as spread becomes limited by fuel and terrain rather than wind, and the overall wind\u2013area correlation is modest.",
+        "regime": "decelerating"
+      }
+    }
+  },
+  "target": {
+    "lower": null,
+    "rationale": "identity-transform ablation",
+    "support": "real",
+    "upper": null
+  }
+}

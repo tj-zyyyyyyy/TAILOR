@@ -1,0 +1,222 @@
+{
+  "dataset_key": "life_exp_who",
+  "dataset_label": "Life Expectancy (WHO, Updated)",
+  "feature_rules": {
+    "Adult_mortality": {
+      "lower": {
+        "confidence": 0.85,
+        "direction": 1,
+        "rationale": "As Adult_mortality decreases below its lowest observed value, Life_expectancy rises. Lower adult mortality means more people survive to older ages, raising life expectancy; gains decelerate as life expectancy approaches its biological ceiling.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.85,
+        "direction": -1,
+        "rationale": "Higher adult mortality rates reduce life expectancy; the relationship flattens as life expectancy nears its lower bound.",
+        "regime": "decelerating"
+      }
+    },
+    "Alcohol_consumption": {
+      "lower": {
+        "confidence": 0.5,
+        "direction": 0,
+        "rationale": "As Alcohol_consumption decreases below its lowest observed value, Life_expectancy has no clear direction. Very low alcohol consumption is associated with both healthy abstainers and unhealthy abstainers; the relationship is non-monotone at the low end.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.6,
+        "direction": -1,
+        "rationale": "Excessive alcohol consumption is associated with lower life expectancy through disease and accidents; beyond the observed max the effect likely continues but levels off.",
+        "regime": "decelerating"
+      }
+    },
+    "BMI": {
+      "lower": {
+        "confidence": 0.75,
+        "direction": -1,
+        "rationale": "As BMI decreases below its lowest observed value, Life_expectancy falls. Very low population-average BMI indicates widespread undernutrition, which is strongly associated with reduced life expectancy; the harm accelerates at extreme undernutrition.",
+        "regime": "accelerating"
+      },
+      "upper": {
+        "confidence": 0.55,
+        "direction": -1,
+        "rationale": "Beyond the observed maximum, which already lies in overweight territory, increasing BMI reflects growing obesity burden, which accelerates health risks and reduces life expectancy.",
+        "regime": "accelerating"
+      }
+    },
+    "Diphtheria": {
+      "lower": {
+        "confidence": 0.75,
+        "direction": -1,
+        "rationale": "As Diphtheria decreases below its lowest observed value, Life_expectancy falls. Diphtheria vaccination coverage declining below the observed minimum signals deteriorating health infrastructure and higher disease burden, reducing life expectancy.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.7,
+        "direction": 1,
+        "rationale": "Higher diphtheria immunization coverage improves survival; near the ceiling of full coverage, marginal gains are negligible.",
+        "regime": "decelerating"
+      }
+    },
+    "GDP_per_capita": {
+      "lower": {
+        "confidence": 0.85,
+        "direction": -1,
+        "rationale": "As GDP_per_capita decreases below its lowest observed value, Life_expectancy falls. Lower GDP per capita means less resources for healthcare, nutrition, and sanitation; life expectancy falls, decelerating as it approaches its lower bound.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.85,
+        "direction": 1,
+        "rationale": "Wealthier countries have higher life expectancy, but the relationship is logarithmic; beyond the already high observed max, further GDP gains yield diminishing improvements in life expectancy.",
+        "regime": "decelerating"
+      }
+    },
+    "Hepatitis_B": {
+      "lower": {
+        "confidence": 0.75,
+        "direction": -1,
+        "rationale": "As Hepatitis_B decreases below its lowest observed value, Life_expectancy falls. Hepatitis_B here likely represents vaccination coverage; lower coverage means more disease burden and lower life expectancy, decelerating as coverage approaches zero.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.7,
+        "direction": 1,
+        "rationale": "Higher Hepatitis B immunization coverage is associated with better health outcomes; the feature is already near the ceiling of full coverage, so further gains are minimal and the effect decelerates sharply.",
+        "regime": "decelerating"
+      }
+    },
+    "Incidents_HIV": {
+      "lower": {
+        "confidence": 0.5,
+        "direction": 0,
+        "rationale": "As Incidents_HIV decreases below its lowest observed value, Life_expectancy has no clear direction. Near-zero HIV incidence already implies minimal HIV burden; further hypothetical reductions below the minimum offer no additional signal.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.8,
+        "direction": -1,
+        "rationale": "Higher HIV incidence strongly reduces life expectancy; beyond the observed max the effect continues but decelerates as life expectancy approaches its lower bound.",
+        "regime": "decelerating"
+      }
+    },
+    "Infant_deaths": {
+      "lower": {
+        "confidence": 0.5,
+        "direction": 0,
+        "rationale": "As Infant_deaths decreases below its lowest observed value, Life_expectancy has no clear direction. Infant deaths near zero is already an extremely favorable condition; further hypothetical decreases below the minimum observed offer no additional meaningful signal.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.85,
+        "direction": -1,
+        "rationale": "Higher infant mortality strongly depresses life expectancy; beyond the observed max the marginal effect diminishes as life expectancy approaches its lower bound.",
+        "regime": "decelerating"
+      }
+    },
+    "Measles": {
+      "lower": {
+        "confidence": 0.5,
+        "direction": 0,
+        "rationale": "As Measles decreases below its lowest observed value, Life_expectancy has no clear direction. Near-zero measles cases already indicate good vaccination coverage; further hypothetical reductions below the minimum offer no additional signal.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.7,
+        "direction": 1,
+        "rationale": "Higher measles vaccination coverage improves child survival and life expectancy; near the ceiling of full coverage, marginal gains are negligible.",
+        "regime": "decelerating"
+      }
+    },
+    "Polio": {
+      "lower": {
+        "confidence": 0.75,
+        "direction": -1,
+        "rationale": "As Polio decreases below its lowest observed value, Life_expectancy falls. Polio likely represents vaccination coverage; lower coverage signals weaker health systems and higher disease burden, reducing life expectancy.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.7,
+        "direction": 1,
+        "rationale": "Higher polio immunization is associated with better health; already near the ceiling of full coverage, further increases yield diminishing returns.",
+        "regime": "decelerating"
+      }
+    },
+    "Population_mln": {
+      "lower": {
+        "confidence": 0.5,
+        "direction": 0,
+        "rationale": "As Population_mln decreases below its lowest observed value, Life_expectancy has no clear direction. Population size per se has no clear causal mechanism on life expectancy; very small populations could be wealthy or poor.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "Population size has no clear direct causal link to life expectancy; abstracting from confounders, no reliable directional prior can be assigned.",
+        "regime": "steady"
+      }
+    },
+    "Schooling": {
+      "lower": {
+        "confidence": 0.85,
+        "direction": -1,
+        "rationale": "As Schooling decreases below its lowest observed value, Life_expectancy falls. Lower average schooling reflects poor human development, limited health literacy, and weak institutions, all strongly associated with lower life expectancy.",
+        "regime": "accelerating"
+      },
+      "upper": {
+        "confidence": 0.85,
+        "direction": 1,
+        "rationale": "More years of schooling is a strong positive predictor of life expectancy through health literacy and socioeconomic pathways; beyond the observed max the gains continue but decelerate as life expectancy approaches its upper bound.",
+        "regime": "decelerating"
+      }
+    },
+    "Thinness_five_nine_years": {
+      "lower": {
+        "confidence": 0.5,
+        "direction": 0,
+        "rationale": "As Thinness_five_nine_years decreases below its lowest observed value, Life_expectancy has no clear direction. Near-zero thinness in young children already indicates good nutritional status; further hypothetical reductions offer no additional signal.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.75,
+        "direction": -1,
+        "rationale": "Same reasoning as thinness in adolescents; higher prevalence of thinness in young children signals malnutrition and reduces life expectancy with diminishing marginal effect.",
+        "regime": "decelerating"
+      }
+    },
+    "Thinness_ten_nineteen_years": {
+      "lower": {
+        "confidence": 0.5,
+        "direction": 0,
+        "rationale": "As Thinness_ten_nineteen_years decreases below its lowest observed value, Life_expectancy has no clear direction. Near-zero thinness prevalence already indicates good nutritional status; further hypothetical reductions below the minimum offer no additional signal.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.75,
+        "direction": -1,
+        "rationale": "Greater thinness prevalence among adolescents reflects malnutrition and is associated with lower life expectancy; the effect continues beyond the observed range but decelerates near the floor.",
+        "regime": "decelerating"
+      }
+    },
+    "Under_five_deaths": {
+      "lower": {
+        "confidence": 0.5,
+        "direction": 0,
+        "rationale": "As Under_five_deaths decreases below its lowest observed value, Life_expectancy has no clear direction. Near-zero under-five deaths already implies a very high life expectancy; further reductions below the observed minimum provide no additional leverage.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.85,
+        "direction": -1,
+        "rationale": "Closely correlated with infant deaths; further increases past the observed range continue to reduce life expectancy but with diminishing returns as the floor is approached.",
+        "regime": "decelerating"
+      }
+    }
+  },
+  "target": {
+    "lower": null,
+    "rationale": "identity-transform ablation",
+    "support": "real",
+    "upper": null
+  }
+}

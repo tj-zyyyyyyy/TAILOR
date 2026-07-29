@@ -1,0 +1,4 @@
+suite,n_datasets,n_rules,confidence_mean,dir_-1,dir_0,dir_1,steady,decelerating,accelerating,turning,xtab_+1_steady,xtab_+1_decelerating,xtab_+1_accelerating,xtab_+1_turning,xtab_-1_steady,xtab_-1_decelerating,xtab_-1_accelerating,xtab_-1_turning,xtab_0_steady,xtab_0_decelerating,xtab_0_accelerating,xtab_0_turning,support_real,support_lower,support_upper,support_interval
+uci,18,646,0.46594427244582043,191,253,202,316,282,35,13,52,111,28,11,12,171,7,1,252,0,0,1,2,14,0,2
+kaggle,32,732,0.5169535519125683,300,216,216,242,436,45,9,14,180,17,5,15,255,28,2,213,1,0,2,0,28,0,4
+all,50,1378,0.4914489121791944,491,469,418,558,718,80,22,66,291,45,16,27,426,35,3,465,1,0,3,2,42,0,6

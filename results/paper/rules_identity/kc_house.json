@@ -1,0 +1,152 @@
+{
+  "dataset_key": "kc_house",
+  "dataset_label": "King County House Sales",
+  "feature_rules": {
+    "bathrooms": {
+      "lower": {
+        "confidence": 0.7,
+        "direction": -1,
+        "rationale": "As bathrooms decreases below its lowest observed value, price falls. Fewer bathrooms than the minimum observed (approaching zero) signals a very basic or uninhabitable property, pushing price down, but the floor is near zero so the effect decelerates.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.7,
+        "direction": 1,
+        "rationale": "More bathrooms generally increases price, but marginal value diminishes at very high counts; beyond the observed maximum the market is extremely thin and gains level off.",
+        "regime": "decelerating"
+      }
+    },
+    "floors": {
+      "lower": {
+        "confidence": 0.5,
+        "direction": 0,
+        "rationale": "As floors decreases below its lowest observed value, price has no clear direction. The minimum number of floors is 1 (or possibly 0.5 for split-levels); going below the observed minimum leaves the physically meaningful domain.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.55,
+        "direction": 1,
+        "rationale": "Additional floors add living space and some premium, but beyond the observed maximum in a residential context the gains are modest and the market is very thin.",
+        "regime": "decelerating"
+      }
+    },
+    "lat": {
+      "lower": {
+        "confidence": 0.5,
+        "direction": 0,
+        "rationale": "As lat decreases below its lowest observed value, price has no clear direction. Latitude encodes neighborhood location within King County; outside the observed range we leave the county entirely, so the relationship has no clear direction.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.55,
+        "direction": 1,
+        "rationale": "Within King County, higher latitudes (north) tend toward higher-value areas, but at the extreme northern edge of the county the relationship may reverse as locations become more rural/remote.",
+        "regime": "turning"
+      }
+    },
+    "long": {
+      "lower": {
+        "confidence": 0.5,
+        "direction": 0,
+        "rationale": "As long decreases below its lowest observed value, price has no clear direction. Longitude encodes east-west location within King County; outside the observed range we leave the county, making the relationship undefined.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "Longitude within King County reflects east-west position; the relationship with price is non-monotonic (urban Seattle vs. eastside suburbs vs. rural east), making extrapolation beyond the observed range unreliable.",
+        "regime": "steady"
+      }
+    },
+    "sqft_above": {
+      "lower": {
+        "confidence": 0.8,
+        "direction": -1,
+        "rationale": "As sqft_above decreases below its lowest observed value, price falls. Above-ground square footage is a key component of living space value; very small values imply a tiny home and lower price.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.7,
+        "direction": 1,
+        "rationale": "Above-ground square footage is highly valued; at the extreme high end it signals luxury properties where price scales steeply.",
+        "regime": "accelerating"
+      }
+    },
+    "sqft_basement": {
+      "lower": {
+        "confidence": 0.5,
+        "direction": 0,
+        "rationale": "As sqft_basement decreases below its lowest observed value, price has no clear direction. The minimum is zero (no basement); going below zero is physically meaningless, so extrapolation at the lower end is undefined.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.6,
+        "direction": 1,
+        "rationale": "Basement space adds value but is generally valued less per sqft than above-ground space; marginal gains diminish at very large basement sizes.",
+        "regime": "decelerating"
+      }
+    },
+    "sqft_living": {
+      "lower": {
+        "confidence": 0.85,
+        "direction": -1,
+        "rationale": "As sqft_living decreases below its lowest observed value, price falls. Living area is a primary price driver; very small living areas command lower prices, but the floor approaches zero so the decline decelerates.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.75,
+        "direction": 1,
+        "rationale": "Living area is a primary price driver; at the extreme high end (luxury/estate homes) price tends to accelerate with size as buyers are in a premium segment.",
+        "regime": "accelerating"
+      }
+    },
+    "sqft_living15": {
+      "lower": {
+        "confidence": 0.7,
+        "direction": -1,
+        "rationale": "As sqft_living15 decreases below its lowest observed value, price falls. Smaller average living area among the 15 nearest neighbors signals a lower-value neighborhood, pulling price down.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.65,
+        "direction": 1,
+        "rationale": "Neighborhood average living size is a positive signal for price (neighborhood quality proxy), but the effect levels off at very high values as the marginal neighborhood premium diminishes.",
+        "regime": "decelerating"
+      }
+    },
+    "sqft_lot": {
+      "lower": {
+        "confidence": 0.6,
+        "direction": -1,
+        "rationale": "As sqft_lot decreases below its lowest observed value, price falls. Very small lots reduce desirability and land value, but lot size has a weaker effect on price than living area, so the decline is modest and decelerating.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.6,
+        "direction": 1,
+        "rationale": "Larger lots add value but with diminishing returns; very large lots in King County are often rural/agricultural and the marginal price per sqft falls sharply.",
+        "regime": "decelerating"
+      }
+    },
+    "sqft_lot15": {
+      "lower": {
+        "confidence": 0.5,
+        "direction": -1,
+        "rationale": "As sqft_lot15 decreases below its lowest observed value, price falls. Very small neighboring lot sizes suggest dense, lower-value areas, mildly depressing price, but the effect is weak.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.5,
+        "direction": 1,
+        "rationale": "Larger neighborhood lot sizes suggest more spacious/suburban areas which can command a premium, but at extreme values it may indicate rural areas where prices plateau or decline.",
+        "regime": "decelerating"
+      }
+    }
+  },
+  "target": {
+    "lower": null,
+    "rationale": "identity-transform ablation",
+    "support": "real",
+    "upper": null
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "dataset_key": "paris_house",
+  "dataset_label": "Paris Housing Prices",
+  "feature_rules": {
+    "attic": {
+      "lower": {
+        "confidence": 0.4,
+        "direction": 0,
+        "rationale": "As attic decreases below its lowest observed value, price has no clear direction. Attic is likely binary or bounded at zero; going below the minimum leaves the meaningful domain with no interpretable signal.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.6,
+        "direction": 1,
+        "rationale": "Attic space adds value similarly to basement but with diminishing returns at extreme sizes as utility plateaus.",
+        "regime": "decelerating"
+      }
+    },
+    "basement": {
+      "lower": {
+        "confidence": 0.4,
+        "direction": 0,
+        "rationale": "As basement decreases below its lowest observed value, price has no clear direction. Basement is likely a binary or small-integer feature; going below its minimum (e.g., below 0) leaves the meaningful domain.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.6,
+        "direction": 1,
+        "rationale": "Additional basement area adds value but is typically less valued per unit than main living space; marginal contribution likely diminishes at very large sizes.",
+        "regime": "decelerating"
+      }
+    },
+    "garage": {
+      "lower": {
+        "confidence": 0.4,
+        "direction": 0,
+        "rationale": "As garage decreases below its lowest observed value, price has no clear direction. Garage is likely binary or a small count; below its minimum (e.g., below 0) the feature is outside its meaningful domain.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.55,
+        "direction": 1,
+        "rationale": "Garage size positively affects price but with diminishing marginal value beyond practical utility; very large garages add little incremental value to residential price.",
+        "regime": "decelerating"
+      }
+    },
+    "squareMeters": {
+      "lower": {
+        "confidence": 0.9,
+        "direction": -1,
+        "rationale": "As squareMeters decreases below its lowest observed value, price falls. Smaller living area means less usable space and lower market value; as size approaches zero the price approaches its floor and the rate of decline slows.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.95,
+        "direction": 1,
+        "rationale": "Square meters is the primary driver of housing price; larger properties command proportionally higher prices with roughly linear scaling well beyond observed range.",
+        "regime": "steady"
+      }
+    }
+  },
+  "target": {
+    "lower": 0.0,
+    "rationale": "Housing price is a monetary amount that cannot be negative by definition, but has no fixed upper bound.",
+    "support": "lower",
+    "upper": null
+  }
+}

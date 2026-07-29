@@ -1,0 +1,26 @@
+{
+  "dataset_key": "bd_house",
+  "dataset_label": "Bangladesh House Prices",
+  "feature_rules": {
+    "Floor_area": {
+      "lower": {
+        "confidence": 1.0,
+        "direction": -1,
+        "rationale": "random control",
+        "regime": "turning"
+      },
+      "upper": {
+        "confidence": 1.0,
+        "direction": -1,
+        "rationale": "random control",
+        "regime": "accelerating"
+      }
+    }
+  },
+  "target": {
+    "lower": 0.0,
+    "rationale": "House prices are non-negative monetary amounts by definition; no upper bound is operatively fixed.",
+    "support": "lower",
+    "upper": null
+  }
+}

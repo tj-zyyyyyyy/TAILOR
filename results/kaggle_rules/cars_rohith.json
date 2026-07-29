@@ -1,0 +1,54 @@
+{
+  "dataset_key": "cars_rohith",
+  "dataset_label": "Used Car Prices (USD)",
+  "feature_rules": {
+    "engine_cc": {
+      "lower": {
+        "confidence": 0.72,
+        "direction": -1,
+        "rationale": "As engine_cc decreases below its lowest observed value, price_usd falls. Very small engines are found in the cheapest micro-cars; prices fall as displacement shrinks further, but approach a floor as the market for such vehicles is limited.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.65,
+        "direction": 1,
+        "rationale": "Larger engines are associated with higher-end or performance vehicles and higher prices, but beyond the observed maximum the market is very thin and price gains slow; the relationship flattens at extreme displacements.",
+        "regime": "decelerating"
+      }
+    },
+    "make_year": {
+      "lower": {
+        "confidence": 0.82,
+        "direction": -1,
+        "rationale": "As make_year decreases below its lowest observed value, price_usd falls. Older cars are generally worth less; as the model year goes further back, prices continue to fall but approach a floor (classic/antique cars aside, which are outside the typical used-car dataset range).",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.85,
+        "direction": 1,
+        "rationale": "Newer cars command higher prices; as make_year approaches the present, prices rise and the premium for near-new vehicles tends to grow faster (depreciation curve is steepest early, so very recent years carry disproportionately high prices).",
+        "regime": "accelerating"
+      }
+    },
+    "mileage_kmpl": {
+      "lower": {
+        "confidence": 0.65,
+        "direction": -1,
+        "rationale": "As mileage_kmpl decreases below its lowest observed value, price_usd falls. Very low fuel efficiency (poor mileage) is associated with higher running costs and less desirable vehicles, pushing prices down further as efficiency drops below already-low observed values.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.6,
+        "direction": 1,
+        "rationale": "Higher fuel efficiency is generally valued positively, but beyond the observed range the marginal price premium for additional efficiency tends to level off as buyers' willingness to pay saturates.",
+        "regime": "decelerating"
+      }
+    }
+  },
+  "target": {
+    "lower": 0.0,
+    "rationale": "Car prices are non-negative monetary amounts by definition; no upper bound is fixed by the scale itself.",
+    "support": "lower",
+    "upper": null
+  }
+}

@@ -1,0 +1,166 @@
+{
+  "dataset_key": "wine_quality",
+  "dataset_label": "Wine Quality",
+  "feature_rules": {
+    "alcohol": {
+      "lower": {
+        "confidence": 0.7,
+        "direction": -1,
+        "rationale": "As alcohol decreases below its lowest observed value, quality falls. Very low alcohol wines tend to be thin, watery, and less complex; below observed minimums quality declines.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.7,
+        "direction": 1,
+        "rationale": "Higher alcohol is consistently associated with higher quality ratings in this dataset; beyond the observed maximum the positive effect likely decelerates as quality approaches its upper bound and very high alcohol may introduce harshness.",
+        "regime": "decelerating"
+      }
+    },
+    "chlorides": {
+      "lower": {
+        "confidence": 0.4,
+        "direction": 0,
+        "rationale": "As chlorides decreases below its lowest observed value, quality has no clear direction. Very low salt content is generally neutral to slightly positive but the effect is minimal and unclear at extremes.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.65,
+        "direction": -1,
+        "rationale": "High chloride levels impart saltiness and off-flavors, reducing quality; the negative effect likely decelerates as quality approaches its lower bound.",
+        "regime": "decelerating"
+      }
+    },
+    "citric_acid": {
+      "lower": {
+        "confidence": 0.4,
+        "direction": 0,
+        "rationale": "As citric_acid decreases below its lowest observed value, quality has no clear direction. Citric acid adds freshness but its absence alone does not clearly determine quality; other acids compensate.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.5,
+        "direction": 1,
+        "rationale": "Moderate citric acid adds freshness and improves quality, but very high levels beyond observed range may introduce excessive sourness, eventually turning the effect negative.",
+        "regime": "turning"
+      }
+    },
+    "density": {
+      "lower": {
+        "confidence": 0.6,
+        "direction": 1,
+        "rationale": "As density decreases below its lowest observed value, quality rises. Lower density correlates with higher alcohol and lower residual sugar, both associated with higher quality in Vinho Verde; the effect likely levels off.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.55,
+        "direction": -1,
+        "rationale": "Higher density correlates with lower alcohol and higher sugar content, generally associated with lower quality in dry wine styles; the negative trend likely continues steadily.",
+        "regime": "steady"
+      }
+    },
+    "fixed_acidity": {
+      "lower": {
+        "confidence": 0.4,
+        "direction": 0,
+        "rationale": "As fixed_acidity decreases below its lowest observed value, quality has no clear direction. Very low fixed acidity produces flat, insipid wine, but the relationship is non-monotone and depends on wine type; no clear directional signal at the extreme low end.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Fixed acidity has a weak and non-monotonic relationship with quality; very high acidity beyond observed range could slightly depress quality but evidence is ambiguous.",
+        "regime": "steady"
+      }
+    },
+    "free_sulfur_dioxide": {
+      "lower": {
+        "confidence": 0.6,
+        "direction": -1,
+        "rationale": "As free_sulfur_dioxide decreases below its lowest observed value, quality falls. Free SO2 protects wine from oxidation and microbial spoilage; very low levels leave wine unprotected, reducing quality.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.5,
+        "direction": -1,
+        "rationale": "Free SO2 protects wine up to a point, but very high levels beyond observed range produce detectable sulfur off-notes, reducing quality; the relationship turns negative at extremes.",
+        "regime": "turning"
+      }
+    },
+    "pH": {
+      "lower": {
+        "confidence": 0.6,
+        "direction": -1,
+        "rationale": "As pH decreases below its lowest observed value, quality falls. Extremely low pH (very high acidity) makes wine harsh and unpleasant; beyond observed lows quality deteriorates.",
+        "regime": "accelerating"
+      },
+      "upper": {
+        "confidence": 0.45,
+        "direction": -1,
+        "rationale": "Very high pH (low acidity) beyond observed range tends to make wine flat and microbiologically unstable, reducing quality; effect decelerates as quality approaches its floor.",
+        "regime": "decelerating"
+      }
+    },
+    "residual_sugar": {
+      "lower": {
+        "confidence": 0.35,
+        "direction": 0,
+        "rationale": "As residual_sugar decreases below its lowest observed value, quality has no clear direction. Very dry wines can be excellent or poor depending on style; no clear directional signal at extreme low sugar.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Residual sugar effect on quality is style-dependent (dry vs. sweet wines); beyond the observed range the relationship is highly uncertain and non-monotonic.",
+        "regime": "steady"
+      }
+    },
+    "sulphates": {
+      "lower": {
+        "confidence": 0.6,
+        "direction": -1,
+        "rationale": "As sulphates decreases below its lowest observed value, quality falls. Sulphates contribute to SO2 levels and antimicrobial protection; very low sulphates leave wine vulnerable, reducing quality.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.5,
+        "direction": 1,
+        "rationale": "Sulphates contribute to wine preservation and some flavor complexity up to a point, but excessive levels beyond observed range may introduce off-flavors, eventually reversing the positive effect.",
+        "regime": "turning"
+      }
+    },
+    "total_sulfur_dioxide": {
+      "lower": {
+        "confidence": 0.4,
+        "direction": 0,
+        "rationale": "As total_sulfur_dioxide decreases below its lowest observed value, quality has no clear direction. Very low total SO2 may indicate under-protection but the signal is confounded with free SO2; direction unclear.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.6,
+        "direction": -1,
+        "rationale": "Very high total SO2 is associated with lower quality due to sensory thresholds being exceeded; the negative effect likely decelerates as quality floors out.",
+        "regime": "decelerating"
+      }
+    },
+    "volatile_acidity": {
+      "lower": {
+        "confidence": 0.4,
+        "direction": 0,
+        "rationale": "As volatile_acidity decreases below its lowest observed value, quality has no clear direction. Very low volatile acidity is generally positive, but near-zero levels may not further improve quality; the relationship likely plateaus.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.75,
+        "direction": -1,
+        "rationale": "Volatile acidity (acetic acid) imparts vinegar off-flavors; higher levels consistently reduce quality, but the scale is bounded above so the effect decelerates as quality approaches its floor.",
+        "regime": "decelerating"
+      }
+    }
+  },
+  "target": {
+    "lower": null,
+    "rationale": "identity-transform ablation",
+    "support": "real",
+    "upper": null
+  }
+}

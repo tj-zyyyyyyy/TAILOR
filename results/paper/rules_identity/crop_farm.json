@@ -1,0 +1,82 @@
+{
+  "dataset_key": "crop_farm",
+  "dataset_label": "Farm Crop Yield",
+  "feature_rules": {
+    "farm_size_hectares": {
+      "lower": {
+        "confidence": 0.78,
+        "direction": -1,
+        "rationale": "As farm_size_hectares decreases below its lowest observed value, crop_yield falls. If yield is total production, smaller farm area directly reduces total output roughly proportionally; the relationship is approximately linear at the low end.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "Farm size affects total production but yield per hectare is largely scale-neutral beyond the observed range; management diseconomies at very large scale could slightly reduce per-hectare yield, but the effect is uncertain enough to abstain.",
+        "regime": "steady"
+      }
+    },
+    "fertilizer_kg": {
+      "lower": {
+        "confidence": 0.8,
+        "direction": -1,
+        "rationale": "As fertilizer_kg decreases below its lowest observed value, crop_yield falls. Nutrients are essential for plant growth; reducing fertilizer below already-low levels further limits yield, though the decline slows as yield approaches the unfertilized baseline.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.75,
+        "direction": 1,
+        "rationale": "Fertilizer increases yield up to an agronomic optimum, but beyond the observed maximum over-fertilization causes nutrient toxicity, soil acidification, and osmotic stress, eventually reducing yield.",
+        "regime": "turning"
+      }
+    },
+    "rainfall_mm": {
+      "lower": {
+        "confidence": 0.85,
+        "direction": -1,
+        "rationale": "As rainfall_mm decreases below its lowest observed value, crop_yield falls. Water is essential for plant growth; as rainfall approaches zero, yield declines toward zero and cannot go below it, so the decline decelerates as it floors out.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.72,
+        "direction": 1,
+        "rationale": "Moderate rainfall increases yield, but beyond the observed maximum excess water causes waterlogging, root disease, and nutrient leaching, eventually reducing yield \u2014 a classic hump-shaped response.",
+        "regime": "turning"
+      }
+    },
+    "soil_quality_index": {
+      "lower": {
+        "confidence": 0.88,
+        "direction": -1,
+        "rationale": "As soil_quality_index decreases below its lowest observed value, crop_yield falls. Lower soil quality means fewer nutrients, worse structure, and reduced water retention; yield declines and floors near zero as soil becomes essentially infertile.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.8,
+        "direction": 1,
+        "rationale": "Higher soil quality consistently improves yield, but the scale is bounded at 10 and gains diminish as soil approaches optimal fertility; the relationship levels off near the top of the scale.",
+        "regime": "decelerating"
+      }
+    },
+    "sunlight_hours": {
+      "lower": {
+        "confidence": 0.82,
+        "direction": -1,
+        "rationale": "As sunlight_hours decreases below its lowest observed value, crop_yield falls. Photosynthesis requires sunlight; very low sunlight severely limits growth and yield, with the decline flattening as yield approaches zero.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.65,
+        "direction": 1,
+        "rationale": "More sunlight generally increases photosynthesis and yield, but beyond the observed maximum heat stress and evapotranspiration losses dampen further gains, causing the response to level off or slightly reverse.",
+        "regime": "decelerating"
+      }
+    }
+  },
+  "target": {
+    "lower": null,
+    "rationale": "identity-transform ablation",
+    "support": "real",
+    "upper": null
+  }
+}

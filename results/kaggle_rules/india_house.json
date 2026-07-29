@@ -1,0 +1,54 @@
+{
+  "dataset_key": "india_house",
+  "dataset_label": "India House Price Prediction Challenge",
+  "feature_rules": {
+    "LATITUDE": {
+      "lower": {
+        "confidence": 0.5,
+        "direction": 0,
+        "rationale": "As LATITUDE decreases below its lowest observed value, TARGET(PRICE_IN_LACS) has no clear direction. Moving south beyond the southernmost observed Indian location exits the geographic domain; price is driven by local urban factors, not raw latitude.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.1,
+        "direction": 0,
+        "rationale": "Latitudes recorded for Indian properties are prone to geocoding errors that place them far outside the country. No reliable directional prior can be assigned for extrapolation beyond the observed range.",
+        "regime": "steady"
+      }
+    },
+    "LONGITUDE": {
+      "lower": {
+        "confidence": 0.5,
+        "direction": 0,
+        "rationale": "As LONGITUDE decreases below its lowest observed value, TARGET(PRICE_IN_LACS) has no clear direction. Moving west beyond the observed range of Indian longitudes exits the geographic domain of the dataset; price has no monotone relationship with raw longitude outside the sampled region.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.1,
+        "direction": 0,
+        "rationale": "Longitudes recorded for Indian properties are prone to erroneous geocoding that places them far outside the country. No reliable directional prior can be assigned for extrapolation beyond the observed range.",
+        "regime": "steady"
+      }
+    },
+    "SQUARE_FT": {
+      "lower": {
+        "confidence": 0.82,
+        "direction": -1,
+        "rationale": "As SQUARE_FT decreases below its lowest observed value, TARGET(PRICE_IN_LACS) falls. Smaller area means less usable space and lower market value; as area approaches zero the price also approaches zero, so the decline decelerates toward a floor.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.7,
+        "direction": 1,
+        "rationale": "Larger homes command higher prices, but the marginal value of additional square footage typically diminishes at very large sizes; the observed distribution is heavily right-skewed with extreme outliers suggesting data quality issues, so confidence is moderate.",
+        "regime": "decelerating"
+      }
+    }
+  },
+  "target": {
+    "lower": 0.0,
+    "rationale": "House prices are non-negative by definition (a price cannot be negative), but have no fixed upper bound.",
+    "support": "lower",
+    "upper": null
+  }
+}

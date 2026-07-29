@@ -1,0 +1,23 @@
+{
+  "dataset_key": "ca_housing",
+  "dataset_label": "California Housing Prices",
+  "types": {
+    "longitude": "Continuous",
+    "latitude": "Continuous",
+    "housing_median_age": "Continuous",
+    "total_rooms": "Integer",
+    "total_bedrooms": "Integer",
+    "population": "Integer",
+    "households": "Integer",
+    "median_income": "Continuous"
+  },
+  "meta": {
+    "model": "global.anthropic.claude-sonnet-4-6",
+    "provider": "aws_bedrock",
+    "prompt_version": "v3-types",
+    "elicited_utc": "2026-07-26T09:25:53+00:00",
+    "saw_target_values": false,
+    "n_continuous": 4,
+    "n_columns": 8
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "dataset_key": "tehran_house",
+  "dataset_label": "Tehran House Prices",
+  "feature_rules": {
+    "Area": {
+      "lower": {
+        "confidence": 1.0,
+        "direction": -1,
+        "rationale": "random control",
+        "regime": "turning"
+      },
+      "upper": {
+        "confidence": 1.0,
+        "direction": -1,
+        "rationale": "random control",
+        "regime": "steady"
+      }
+    }
+  },
+  "target": {
+    "lower": 0.0,
+    "rationale": "House prices are non-negative monetary amounts by definition; no fixed upper bound exists.",
+    "support": "lower",
+    "upper": null
+  }
+}

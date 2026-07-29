@@ -1,0 +1,348 @@
+{
+  "dataset_key": "appliances_energy",
+  "dataset_label": "Appliances Energy Prediction",
+  "feature_rules": {
+    "Press_mm_hg": {
+      "lower": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "As Press_mm_hg decreases below its lowest observed value, Appliances has no clear direction. Atmospheric pressure has no strong direct causal link to household appliance energy consumption.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.15,
+        "direction": 0,
+        "rationale": "Atmospheric pressure has no direct causal link to appliance energy consumption; any correlation is likely indirect and weak.",
+        "regime": "steady"
+      }
+    },
+    "RH_1": {
+      "lower": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "As RH_1 decreases below its lowest observed value, Appliances has no clear direction. Humidity in a room has no strong direct causal link to appliance energy consumption.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Indoor humidity in kitchen area has weak and ambiguous relationship with appliance energy; no strong directional prior.",
+        "regime": "steady"
+      }
+    },
+    "RH_2": {
+      "lower": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "As RH_2 decreases below its lowest observed value, Appliances has no clear direction. Room humidity has no strong direct causal link to appliance energy.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Living room humidity has weak and uncertain relationship with appliance energy beyond observed range.",
+        "regime": "steady"
+      }
+    },
+    "RH_3": {
+      "lower": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "As RH_3 decreases below its lowest observed value, Appliances has no clear direction. Room humidity has no strong direct causal link to appliance energy.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Laundry room humidity has uncertain relationship with appliance energy beyond observed range.",
+        "regime": "steady"
+      }
+    },
+    "RH_4": {
+      "lower": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "As RH_4 decreases below its lowest observed value, Appliances has no clear direction. Room humidity has no strong direct causal link to appliance energy.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Office room humidity has weak and uncertain relationship with appliance energy.",
+        "regime": "steady"
+      }
+    },
+    "RH_5": {
+      "lower": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "As RH_5 decreases below its lowest observed value, Appliances has no clear direction. Room humidity has no strong direct causal link to appliance energy.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Bathroom humidity is bounded above by saturation, so further increases are physically constrained and relationship with appliance energy is unclear.",
+        "regime": "steady"
+      }
+    },
+    "RH_6": {
+      "lower": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "As RH_6 decreases below its lowest observed value, Appliances has no clear direction. Humidity in an outdoor-adjacent space has no strong direct causal link to appliance energy.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Relative humidity is bounded above by saturation; no meaningful extrapolation possible beyond observed maximum.",
+        "regime": "steady"
+      }
+    },
+    "RH_7": {
+      "lower": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "As RH_7 decreases below its lowest observed value, Appliances has no clear direction. Room humidity has no strong direct causal link to appliance energy.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Ironing room humidity has weak and uncertain relationship with appliance energy.",
+        "regime": "steady"
+      }
+    },
+    "RH_8": {
+      "lower": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "As RH_8 decreases below its lowest observed value, Appliances has no clear direction. Room humidity has no strong direct causal link to appliance energy.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Teenager room humidity has weak and uncertain relationship with appliance energy.",
+        "regime": "steady"
+      }
+    },
+    "RH_9": {
+      "lower": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "As RH_9 decreases below its lowest observed value, Appliances has no clear direction. Room humidity has no strong direct causal link to appliance energy.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Parents room humidity has weak and uncertain relationship with appliance energy.",
+        "regime": "steady"
+      }
+    },
+    "RH_out": {
+      "lower": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "As RH_out decreases below its lowest observed value, Appliances has no clear direction. Outdoor humidity has no strong direct causal link to household appliance energy consumption.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Outdoor humidity is bounded above by saturation; relationship with appliance energy is weak and uncertain beyond observed maximum.",
+        "regime": "steady"
+      }
+    },
+    "T1": {
+      "lower": {
+        "confidence": 0.55,
+        "direction": 1,
+        "rationale": "As T1 decreases below its lowest observed value, Appliances rises. Very cold indoor temperatures suggest heating appliances running harder, increasing energy use, though T1 is a living-room sensor and the relationship is indirect.",
+        "regime": "accelerating"
+      },
+      "upper": {
+        "confidence": 0.25,
+        "direction": 0,
+        "rationale": "Kitchen/living area temperature has a complex, non-monotonic relationship with appliance use; higher indoor temps may reduce heating appliances but increase cooling; no clear directional prior beyond observed range.",
+        "regime": "steady"
+      }
+    },
+    "T2": {
+      "lower": {
+        "confidence": 0.5,
+        "direction": 1,
+        "rationale": "As T2 decreases below its lowest observed value, Appliances rises. Very cold temperatures in another room suggest heating demand increases, driving up appliance energy.",
+        "regime": "accelerating"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Living room temperature relationship with appliance energy is ambiguous; higher temps could reduce heating but increase cooling appliances.",
+        "regime": "steady"
+      }
+    },
+    "T3": {
+      "lower": {
+        "confidence": 0.5,
+        "direction": 1,
+        "rationale": "As T3 decreases below its lowest observed value, Appliances rises. Very cold indoor temperatures in any room suggest heating appliances running harder.",
+        "regime": "accelerating"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Laundry room temperature has ambiguous relationship with appliance energy; no strong directional prior.",
+        "regime": "steady"
+      }
+    },
+    "T4": {
+      "lower": {
+        "confidence": 0.5,
+        "direction": 1,
+        "rationale": "As T4 decreases below its lowest observed value, Appliances rises. Very cold indoor temperatures suggest heating demand increases.",
+        "regime": "accelerating"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Office room temperature has ambiguous relationship with appliance energy; no strong directional prior.",
+        "regime": "steady"
+      }
+    },
+    "T5": {
+      "lower": {
+        "confidence": 0.5,
+        "direction": 1,
+        "rationale": "As T5 decreases below its lowest observed value, Appliances rises. Very cold indoor temperatures suggest heating demand increases.",
+        "regime": "accelerating"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Bathroom temperature has ambiguous relationship with appliance energy; no strong directional prior.",
+        "regime": "steady"
+      }
+    },
+    "T6": {
+      "lower": {
+        "confidence": 0.55,
+        "direction": 1,
+        "rationale": "As T6 decreases below its lowest observed value, Appliances rises. T6 is likely an outdoor-adjacent or unheated space sensor; very low values indicate cold outdoor conditions driving heating appliance use.",
+        "regime": "accelerating"
+      },
+      "upper": {
+        "confidence": 0.45,
+        "direction": -1,
+        "rationale": "T6 is an outside-facing or unheated area; higher outdoor-adjacent temperatures reduce heating appliance demand, but effect likely levels off as heating need approaches zero.",
+        "regime": "decelerating"
+      }
+    },
+    "T7": {
+      "lower": {
+        "confidence": 0.5,
+        "direction": 1,
+        "rationale": "As T7 decreases below its lowest observed value, Appliances rises. Very cold indoor temperatures suggest heating demand increases.",
+        "regime": "accelerating"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Ironing room temperature has ambiguous relationship with appliance energy; no strong directional prior.",
+        "regime": "steady"
+      }
+    },
+    "T8": {
+      "lower": {
+        "confidence": 0.5,
+        "direction": 1,
+        "rationale": "As T8 decreases below its lowest observed value, Appliances rises. Very cold indoor temperatures suggest heating demand increases.",
+        "regime": "accelerating"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Teenager room temperature has ambiguous relationship with appliance energy; no strong directional prior.",
+        "regime": "steady"
+      }
+    },
+    "T9": {
+      "lower": {
+        "confidence": 0.5,
+        "direction": 1,
+        "rationale": "As T9 decreases below its lowest observed value, Appliances rises. Very cold indoor temperatures suggest heating demand increases.",
+        "regime": "accelerating"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Parents room temperature has ambiguous relationship with appliance energy; no strong directional prior.",
+        "regime": "steady"
+      }
+    },
+    "T_out": {
+      "lower": {
+        "confidence": 0.72,
+        "direction": 1,
+        "rationale": "As T_out decreases below its lowest observed value, Appliances rises. Colder outdoor temperatures increase heating demand, driving up appliance energy consumption in a Belgian home.",
+        "regime": "accelerating"
+      },
+      "upper": {
+        "confidence": 0.5,
+        "direction": -1,
+        "rationale": "Higher outdoor temperatures reduce heating appliance demand; effect decelerates as heating need approaches zero and cooling appliances may partially offset the reduction.",
+        "regime": "decelerating"
+      }
+    },
+    "Tdewpoint": {
+      "lower": {
+        "confidence": 0.55,
+        "direction": 1,
+        "rationale": "As Tdewpoint decreases below its lowest observed value, Appliances rises. Very low dew point temperatures correlate with cold, dry outdoor conditions, increasing heating demand.",
+        "regime": "accelerating"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Dew point temperature is correlated with outdoor temperature and humidity but has ambiguous direct relationship with appliance energy beyond observed range.",
+        "regime": "steady"
+      }
+    },
+    "Visibility": {
+      "lower": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "As Visibility decreases below its lowest observed value, Appliances has no clear direction. Low visibility (fog, overcast) may correlate with lighting use but the link to total appliance energy is weak and indirect.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.15,
+        "direction": 0,
+        "rationale": "Visibility is a proxy for weather conditions but has no direct causal link to appliance energy; any correlation is indirect and uncertain.",
+        "regime": "steady"
+      }
+    },
+    "Windspeed": {
+      "lower": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "As Windspeed decreases below its lowest observed value, Appliances has no clear direction. Very low wind speed has ambiguous effects; wind chill is minimal and infiltration losses are reduced.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.35,
+        "direction": 1,
+        "rationale": "Higher wind speeds increase building heat loss, potentially increasing heating appliance demand; effect likely decelerates as insulation limits further heat loss at extreme wind speeds.",
+        "regime": "decelerating"
+      }
+    }
+  },
+  "target": {
+    "lower": 0.0,
+    "rationale": "Appliance energy consumption in Wh is physically non-negative (cannot consume negative energy), with no fixed upper bound by definition.",
+    "support": "lower",
+    "upper": null
+  }
+}

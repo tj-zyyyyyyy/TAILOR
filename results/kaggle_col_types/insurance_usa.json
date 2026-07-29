@@ -1,0 +1,30 @@
+{
+  "dataset_key": "insurance_usa",
+  "dataset_label": "Medical Insurance Cost USA",
+  "types": {
+    "year": "Categorical",
+    "quarter": "Categorical",
+    "age": "Integer",
+    "sex_female": "Binary",
+    "bmi": "Continuous",
+    "children": "Integer",
+    "smoker": "Binary",
+    "smoker_flag": "Binary",
+    "is_high_risk": "Binary",
+    "risk_score": "Continuous",
+    "region_northeast": "Binary",
+    "region_northwest": "Binary",
+    "region_southeast": "Binary",
+    "region_southwest": "Binary",
+    "bmi_age_interaction": "Continuous"
+  },
+  "meta": {
+    "model": "global.anthropic.claude-sonnet-4-6",
+    "provider": "aws_bedrock",
+    "prompt_version": "v3-types",
+    "elicited_utc": "2026-07-26T09:26:08+00:00",
+    "saw_target_values": false,
+    "n_continuous": 3,
+    "n_columns": 15
+  }
+}

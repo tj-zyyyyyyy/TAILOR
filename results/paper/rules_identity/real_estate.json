@@ -1,0 +1,82 @@
+{
+  "dataset_key": "real_estate",
+  "dataset_label": "Real Estate Valuation",
+  "feature_rules": {
+    "distance_to_mrt": {
+      "lower": {
+        "confidence": 0.8,
+        "direction": 1,
+        "rationale": "As distance_to_mrt decreases below its lowest observed value, Y house price of unit area rises. Proximity to MRT stations is a strong positive amenity; prices rise as distance shrinks, but the gain levels off very close to the station where noise/congestion may offset benefits.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.8,
+        "direction": -1,
+        "rationale": "Proximity to MRT strongly drives prices; as distance increases beyond the observed maximum, the marginal negative effect diminishes because at very large distances the MRT premium is already fully eroded and prices stabilize around a baseline.",
+        "regime": "decelerating"
+      }
+    },
+    "house_age": {
+      "lower": {
+        "confidence": 0.7,
+        "direction": 1,
+        "rationale": "As house_age decreases below its lowest observed value, Y house price of unit area rises. Newer properties command higher prices; as age approaches zero (brand new), prices peak and the marginal gain from being even newer diminishes.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.65,
+        "direction": -1,
+        "rationale": "Older properties tend to be worth less, but depreciation slows as buildings age further; very old properties may also gain heritage or land-value premium, so the decline decelerates and could level off.",
+        "regime": "decelerating"
+      }
+    },
+    "latitude": {
+      "lower": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "As latitude decreases below its lowest observed value, Y house price of unit area has no clear direction. Latitude within Sindian District reflects local neighborhood effects that are non-monotone; moving further south could enter less desirable or more desirable sub-areas depending on local geography.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Latitude encodes geographic location within a small district; the relationship is non-monotonic and driven by neighborhood effects rather than latitude per se. Extrapolating beyond the observed range leaves the study area entirely, making any directional claim unreliable.",
+        "regime": "steady"
+      }
+    },
+    "longitude": {
+      "lower": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "As longitude decreases below its lowest observed value, Y house price of unit area has no clear direction. Moving further west within or beyond Sindian could enter different urban or rural zones; no clear monotone price gradient can be assumed from longitude alone.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Same reasoning as latitude \u2014 longitude captures local neighborhood variation within a narrow band; extrapolation beyond the observed range exits the study area and no reliable directional prior can be stated.",
+        "regime": "steady"
+      }
+    },
+    "transaction_date": {
+      "lower": {
+        "confidence": 0.4,
+        "direction": 0,
+        "rationale": "As transaction_date decreases below its lowest observed value, Y house price of unit area has no clear direction. Real estate prices in Taiwan before the observed period could have been rising or falling depending on macroeconomic cycles; no monotone direction can be assumed outside the sample window.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.4,
+        "direction": 1,
+        "rationale": "Real estate prices in Taiwan's New Taipei City were generally trending upward during this period; extrapolating beyond the observed period would likely continue upward, but market cycles introduce uncertainty.",
+        "regime": "steady"
+      }
+    }
+  },
+  "target": {
+    "lower": null,
+    "rationale": "identity-transform ablation",
+    "support": "real",
+    "upper": null
+  }
+}

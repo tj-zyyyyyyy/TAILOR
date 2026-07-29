@@ -1,0 +1,68 @@
+{
+  "dataset_key": "bike_sharing",
+  "dataset_label": "Bike Sharing",
+  "feature_rules": {
+    "atemp": {
+      "lower": {
+        "confidence": 0.75,
+        "direction": -1,
+        "rationale": "As atemp decreases below its lowest observed value, cnt falls. Feeling temperature below the already-cold lower bound would further deter riders; demand continues to fall but decelerates as it approaches zero.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.7,
+        "direction": 1,
+        "rationale": "Felt temperature follows a similar pattern to actual temperature \u2014 rentals rise with warmer perceived conditions but would fall at extreme heat. The normalized scale is already at its maximum (1.0), so extrapolation beyond implies extreme heat where demand turns downward.",
+        "regime": "turning"
+      }
+    },
+    "hum": {
+      "lower": {
+        "confidence": 0.4,
+        "direction": 0,
+        "rationale": "As hum decreases below its lowest observed value, cnt has no clear direction. Very low humidity is generally comfortable for cycling, but the relationship is weak and non-monotone at extremes; no strong directional signal below the observed minimum.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.65,
+        "direction": -1,
+        "rationale": "High humidity discourages cycling; as humidity rises toward and beyond its observed maximum, the decline in rentals intensifies as conditions become oppressive.",
+        "regime": "accelerating"
+      }
+    },
+    "temp": {
+      "lower": {
+        "confidence": 0.75,
+        "direction": -1,
+        "rationale": "As temp decreases below its lowest observed value, cnt falls. Very cold temperatures strongly discourage cycling; below the already-cold lower end of the observed range, demand would continue to fall but is already near its floor, so the decline decelerates toward zero.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.72,
+        "direction": -1,
+        "rationale": "In the upper tail of the temperature range (observed max near the normalized ceiling), additional heat makes cycling uncomfortable, so rentals decline steadily as temperature rises.",
+        "regime": "steady"
+      }
+    },
+    "windspeed": {
+      "lower": {
+        "confidence": 0.4,
+        "direction": 0,
+        "rationale": "As windspeed decreases below its lowest observed value, cnt has no clear direction. Near-zero wind is generally neutral or slightly favorable for cycling, but the effect is weak and the lower bound is already near zero, leaving no clear directional signal.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.62,
+        "direction": -1,
+        "rationale": "Higher wind speeds make cycling more difficult and less appealing, so rentals decline as wind increases beyond the observed range. The decline likely decelerates as only the most committed riders remain, approaching a lower floor.",
+        "regime": "decelerating"
+      }
+    }
+  },
+  "target": {
+    "lower": 0.0,
+    "rationale": "Count of rental bikes is a non-negative integer by definition; zero is an operative lower bound (no rentals possible below zero), but there is no fixed upper cap on total rentals.",
+    "support": "lower",
+    "upper": null
+  }
+}

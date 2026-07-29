@@ -1,0 +1,96 @@
+{
+  "dataset_key": "concrete",
+  "dataset_label": "Concrete Compressive Strength",
+  "feature_rules": {
+    "Cement": {
+      "lower": {
+        "confidence": 0.9,
+        "direction": -1,
+        "rationale": "As Cement decreases below its lowest observed value, Concrete compressive strength falls. Cement is the primary binder; less cement means fewer hydration products and lower strength. As cement approaches zero the strength approaches a floor (near zero), so the decline decelerates.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.85,
+        "direction": 1,
+        "rationale": "Higher cement content increases compressive strength, but the relationship follows a diminishing-returns curve as hydration products fill available space; gains slow at very high cement contents.",
+        "regime": "decelerating"
+      }
+    },
+    "Coarse Aggregate": {
+      "lower": {
+        "confidence": 0.45,
+        "direction": 0,
+        "rationale": "As Coarse Aggregate decreases below its lowest observed value, Concrete compressive strength has no clear direction. Coarse aggregate content interacts with paste volume and mix proportions in complex ways; very low coarse aggregate changes the mix type fundamentally, making strength direction unclear.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "The effect of coarse aggregate content on strength is complex and mix-dependent; beyond the observed range the direction is uncertain without knowing the compensating changes in other components, so abstaining.",
+        "regime": "steady"
+      }
+    },
+    "Fine Aggregate": {
+      "lower": {
+        "confidence": 0.4,
+        "direction": 0,
+        "rationale": "As Fine Aggregate decreases below its lowest observed value, Concrete compressive strength has no clear direction. Fine aggregate fills voids and affects workability; very low fine aggregate changes the grading curve in complex ways whose net effect on strength is not clearly signed.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.3,
+        "direction": -1,
+        "rationale": "Beyond the observed range, additional fine aggregate raises water demand and dilutes the binder paste, lowering compressive strength at a roughly constant rate.",
+        "regime": "steady"
+      }
+    },
+    "Fly Ash": {
+      "lower": {
+        "confidence": 0.5,
+        "direction": 0,
+        "rationale": "As Fly Ash decreases below its lowest observed value, Concrete compressive strength has no clear direction. Fly ash partially replaces cement; at very low or zero fly ash the mix composition changes in complex ways depending on what compensates, making the direction ambiguous.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.6,
+        "direction": 1,
+        "rationale": "Fly ash as a partial cement replacement can improve strength up to an optimal substitution level via pozzolanic reaction, but excessive fly ash beyond the observed range dilutes the clinker content and may reduce strength.",
+        "regime": "turning"
+      }
+    },
+    "Superplasticizer": {
+      "lower": {
+        "confidence": 0.5,
+        "direction": 0,
+        "rationale": "As Superplasticizer decreases below its lowest observed value, Concrete compressive strength has no clear direction. At very low or zero superplasticizer the mix may simply have lower workability without a clear strength penalty if water content is also low; the direction depends on mix design context.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.7,
+        "direction": 1,
+        "rationale": "Superplasticizer improves workability and allows water reduction, boosting strength, but beyond an optimal dosage the marginal benefit diminishes and retardation or segregation effects can limit further gains.",
+        "regime": "decelerating"
+      }
+    },
+    "Water": {
+      "lower": {
+        "confidence": 0.75,
+        "direction": 1,
+        "rationale": "As Water decreases below its lowest observed value, Concrete compressive strength rises. Lower water-to-binder ratio generally increases strength, but below a minimum water content workability and hydration are compromised, eventually causing strength to drop \u2014 a turning regime.",
+        "regime": "turning"
+      },
+      "upper": {
+        "confidence": 0.85,
+        "direction": 1,
+        "rationale": "In the upper tail of water content the richest mixes also carry the most binder, so beyond the observed range higher water tracks higher compressive strength at a roughly constant rate.",
+        "regime": "steady"
+      }
+    }
+  },
+  "target": {
+    "lower": 0.0,
+    "rationale": "Compressive strength is a physically non-negative quantity (a material cannot have negative compressive strength), and zero is an operative lower bound. There is no fixed upper bound by definition.",
+    "support": "lower",
+    "upper": null
+  }
+}

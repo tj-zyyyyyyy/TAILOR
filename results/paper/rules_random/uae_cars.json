@@ -1,0 +1,26 @@
+{
+  "dataset_key": "uae_cars",
+  "dataset_label": "UAE Used Car Prices",
+  "feature_rules": {
+    "Mileage": {
+      "lower": {
+        "confidence": 1.0,
+        "direction": 1,
+        "rationale": "random control",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 1.0,
+        "direction": 1,
+        "rationale": "random control",
+        "regime": "steady"
+      }
+    }
+  },
+  "target": {
+    "lower": 0.0,
+    "rationale": "Car prices are non-negative by definition; no fixed upper bound exists on the sale price of a used car.",
+    "support": "lower",
+    "upper": null
+  }
+}

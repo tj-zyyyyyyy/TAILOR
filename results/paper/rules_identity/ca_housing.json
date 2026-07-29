@@ -1,0 +1,68 @@
+{
+  "dataset_key": "ca_housing",
+  "dataset_label": "California Housing Prices",
+  "feature_rules": {
+    "housing_median_age": {
+      "lower": {
+        "confidence": 0.55,
+        "direction": 1,
+        "rationale": "As housing_median_age decreases below its lowest observed value, median_house_value rises. Newer housing stock (lower median age) tends to command higher prices due to modern construction, amenities, and energy efficiency, though the effect plateaus for very new homes.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "Older housing stock can be in desirable established neighborhoods (positive) or reflect depreciation (negative). The net effect beyond the observed maximum is ambiguous; abstaining from a directional claim is prudent.",
+        "regime": "steady"
+      }
+    },
+    "latitude": {
+      "lower": {
+        "confidence": 0.5,
+        "direction": 0,
+        "rationale": "As latitude decreases below its lowest observed value, median_house_value has no clear direction. Latitude below southern California moves into Mexico, outside the domain; the latitude-value relationship within California is non-monotone (high values near SF and LA at different latitudes).",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.45,
+        "direction": -1,
+        "rationale": "Higher latitudes in California move away from the expensive coastal metros (LA, Bay Area) toward less dense northern regions. Beyond the observed maximum, house values would likely be lower and level off, though the relationship is noisy.",
+        "regime": "decelerating"
+      }
+    },
+    "longitude": {
+      "lower": {
+        "confidence": 0.5,
+        "direction": 0,
+        "rationale": "As longitude decreases below its lowest observed value, median_house_value has no clear direction. Longitude below California's western coast moves into the Pacific Ocean, leaving the domain entirely; no meaningful housing market exists there.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.5,
+        "direction": 0,
+        "rationale": "Longitude in California is a geographic proxy for coastal vs. inland location. The relationship is non-monotonic (coastal areas near both ends can be expensive), so extrapolation beyond the observed range has no clear directional prior.",
+        "regime": "turning"
+      }
+    },
+    "median_income": {
+      "lower": {
+        "confidence": 0.85,
+        "direction": -1,
+        "rationale": "As median_income decreases below its lowest observed value, median_house_value falls. Lower income areas have reduced purchasing power and demand for housing, driving prices down; the effect decelerates as prices approach a floor near zero.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.75,
+        "direction": 1,
+        "rationale": "Higher median income is strongly positively associated with house values, but at very high income levels, well beyond the observed max, the marginal effect on median house value likely diminishes as the market becomes thin and prices are already at a ceiling for the median measure.",
+        "regime": "decelerating"
+      }
+    }
+  },
+  "target": {
+    "lower": null,
+    "rationale": "identity-transform ablation",
+    "support": "real",
+    "upper": null
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "dataset_key": "bd_house",
+  "dataset_label": "Bangladesh House Prices",
+  "feature_rules": {
+    "Floor_area": {
+      "lower": {
+        "confidence": 0.9,
+        "direction": -1,
+        "rationale": "As Floor_area decreases below its lowest observed value, Price_in_taka falls. Smaller floor area means less usable space, directly reducing property value; as area approaches zero the price also approaches zero, so the decline decelerates toward a floor.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.75,
+        "direction": 1,
+        "rationale": "Larger floor areas command higher prices, but the marginal value per additional square foot tends to diminish at very large sizes due to thinner buyer pools and market saturation at the luxury end.",
+        "regime": "decelerating"
+      }
+    }
+  },
+  "target": {
+    "lower": null,
+    "rationale": "identity-transform ablation",
+    "support": "real",
+    "upper": null
+  }
+}

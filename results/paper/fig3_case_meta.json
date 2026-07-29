@@ -1,0 +1,242 @@
+{
+  "win": {
+    "dataset": "insurance_usa",
+    "source_fold": 4,
+    "mechanism_only": true,
+    "shown_window_outcome": "win",
+    "shown_window_definition": {
+      "lower": "tau_ood",
+      "upper": "max(tau_ood + 3, max_synthetic_route)",
+      "route_upper_value": 5.745245397912444,
+      "n_held_out_ood": 25
+    },
+    "route": "risk_score",
+    "n_features": 32,
+    "n_fold_ood": 25,
+    "ice_design": "anchor_aligned_routing_only",
+    "n_ice_seeds": 20,
+    "n_synthetic": 388,
+    "n_unique_synthetic_x": 388,
+    "n_unique_synthetic_y": 388,
+    "cause": "inject",
+    "prior": {
+      "direction": 1,
+      "regime": "accelerating",
+      "confidence": 0.75,
+      "support": "lower"
+    },
+    "slope_evidence": {
+      "global": {
+        "link_scale": 0.22852135654110778,
+        "target_direction": 0.22852135654110778
+      },
+      "threshold": {
+        "link_scale": 0.2843249966991936,
+        "target_direction": 0.2843249966991936
+      }
+    },
+    "shown_window_ratios": {
+      "LightGBM": 1.0,
+      "TAILOR": 0.7498281279062673,
+      "Ridge corr.": 0.8884510413586761,
+      "Linear-tree corr.": 0.8394256563712859,
+      "Polynomial corr.": 1.1576281990925366,
+      "MLP corr.": 1.3144645591464228,
+      "Engression": 0.7188619266741034,
+      "RERF": 1.1778538941145047,
+      "Xtrapolation": 1.5362015308487011
+    },
+    "shown_window_moves": {
+      "LightGBM": 0.0,
+      "TAILOR": 0.3666604150499701,
+      "Ridge corr.": 0.24228141075629608,
+      "Linear-tree corr.": 0.14954093066067015,
+      "Polynomial corr.": 0.2840879522336172,
+      "MLP corr.": -0.23667624453693234,
+      "Engression": 0.32038188026946834,
+      "RERF": 0.0204110889254941,
+      "Xtrapolation": -0.0035211804564068603,
+      "truth": 0.5534980281053933
+    },
+    "visual_qa": {
+      "n_border_seeds": 97,
+      "n_shown_routing_only_ice_paths_per_model": 6,
+      "lgbm_max_ood_range_across_ice_paths": 0.0,
+      "lgbm_ood_median_range": 0.0,
+      "lgbm_ood_q10_range": 0.0,
+      "lgbm_ood_q90_range": 0.0,
+      "n_shown_synthetic": 80,
+      "tree_median_levels_ood": {
+        "LightGBM": 1,
+        "TAILOR": 21
+      },
+      "n_curve_summary_values_outside_y_axis": 0,
+      "n_soft_clipped_summary_values_outside_y_axis": {
+        "Engression": 0,
+        "RERF": 0,
+        "Xtrapolation": 0
+      },
+      "n_ood_points_outside_axes": 0
+    }
+  },
+  "tie": {
+    "dataset": "airfoil",
+    "source_fold": 2,
+    "mechanism_only": true,
+    "shown_window_outcome": "tie",
+    "shown_window_definition": {
+      "lower": "tau_ood",
+      "upper": "max(tau_ood + 3, max_synthetic_route)",
+      "route_upper_value": 6.499920430665841,
+      "n_held_out_ood": 21
+    },
+    "route": "suction-side-displacement-thickness",
+    "n_features": 5,
+    "n_fold_ood": 26,
+    "ice_design": "anchor_aligned_routing_only",
+    "n_ice_seeds": 20,
+    "n_synthetic": 0,
+    "n_unique_synthetic_x": 0,
+    "n_unique_synthetic_y": 0,
+    "cause": "slope_veto",
+    "prior": {
+      "direction": 1,
+      "regime": "decelerating",
+      "confidence": 0.6,
+      "support": "real"
+    },
+    "slope_evidence": {
+      "global": {
+        "link_scale": -1.1377210025108033,
+        "target_direction": -1.1377210025108033
+      },
+      "threshold": {
+        "link_scale": -1.1545059041708856,
+        "target_direction": -1.1545059041708856
+      }
+    },
+    "shown_window_ratios": {
+      "LightGBM": 1.0,
+      "TAILOR": 1.0,
+      "Ridge corr.": 0.9399266292334031,
+      "Linear-tree corr.": 0.759503834980397,
+      "Polynomial corr.": 1.50879383098426,
+      "MLP corr.": 1.1871262597971337,
+      "Engression": 0.650160926438306,
+      "RERF": 0.8046375680699636,
+      "Xtrapolation": 1.0381424875450722
+    },
+    "shown_window_moves": {
+      "LightGBM": 0.0,
+      "TAILOR": 0.0,
+      "Ridge corr.": -0.5951862444556457,
+      "Linear-tree corr.": -0.41677085917807816,
+      "Polynomial corr.": -1.3704716030965998,
+      "MLP corr.": 0.17033209533683072,
+      "Engression": -0.6346909836658996,
+      "RERF": -0.6015070296817505,
+      "Xtrapolation": -0.8364574866804817,
+      "truth": -0.48971815666917856
+    },
+    "visual_qa": {
+      "n_border_seeds": 111,
+      "n_shown_routing_only_ice_paths_per_model": 6,
+      "lgbm_max_ood_range_across_ice_paths": 0.0,
+      "lgbm_ood_median_range": 0.0,
+      "lgbm_ood_q10_range": 0.0,
+      "lgbm_ood_q90_range": 0.0,
+      "n_shown_synthetic": 0,
+      "tree_median_levels_ood": {
+        "LightGBM": 1,
+        "TAILOR": 1
+      },
+      "n_curve_summary_values_outside_y_axis": 0,
+      "n_soft_clipped_summary_values_outside_y_axis": {
+        "Engression": 0,
+        "RERF": 0,
+        "Xtrapolation": 0
+      },
+      "n_ood_points_outside_axes": 0
+    }
+  },
+  "loss": {
+    "dataset": "life_exp_wb",
+    "source_fold": 2,
+    "mechanism_only": true,
+    "shown_window_outcome": "loss",
+    "shown_window_definition": {
+      "lower": "tau_ood",
+      "upper": "max(tau_ood + 3, max_synthetic_route)",
+      "route_upper_value": 9.3861565494504,
+      "n_held_out_ood": 33
+    },
+    "route": "Communicable",
+    "n_features": 22,
+    "n_fold_ood": 54,
+    "ice_design": "anchor_aligned_routing_only",
+    "n_ice_seeds": 20,
+    "n_synthetic": 900,
+    "n_unique_synthetic_x": 900,
+    "n_unique_synthetic_y": 900,
+    "cause": "inject",
+    "prior": {
+      "direction": -1,
+      "regime": "decelerating",
+      "confidence": 0.6,
+      "support": "interval"
+    },
+    "slope_evidence": {
+      "global": {
+        "link_scale": -0.21193386775136666,
+        "target_direction": -0.21193386775136666
+      },
+      "threshold": {
+        "link_scale": -0.08809106890646458,
+        "target_direction": -0.08809106890646458
+      }
+    },
+    "shown_window_ratios": {
+      "LightGBM": 1.0,
+      "TAILOR": 1.1212073997805379,
+      "Ridge corr.": 2.850746754878455,
+      "Linear-tree corr.": 4.043580822823559,
+      "Polynomial corr.": 18.733025648706207,
+      "MLP corr.": 3.127956192171437,
+      "Engression": 2.479632279898012,
+      "RERF": 0.9411441511193065,
+      "Xtrapolation": 18.858750819969224
+    },
+    "shown_window_moves": {
+      "LightGBM": 0.0,
+      "TAILOR": -0.196894438230275,
+      "Ridge corr.": -0.041114407593139474,
+      "Linear-tree corr.": 0.18636423218167833,
+      "Polynomial corr.": -0.3449888937775361,
+      "MLP corr.": -0.43735671408282006,
+      "Engression": 0.03678664223566726,
+      "RERF": -0.14143493502909868,
+      "Xtrapolation": -6.258080273273998,
+      "truth": 0.11890554976177514
+    },
+    "visual_qa": {
+      "n_border_seeds": 225,
+      "n_shown_routing_only_ice_paths_per_model": 6,
+      "lgbm_max_ood_range_across_ice_paths": 0.0,
+      "lgbm_ood_median_range": 0.0,
+      "lgbm_ood_q10_range": 0.0,
+      "lgbm_ood_q90_range": 0.0,
+      "n_shown_synthetic": 80,
+      "tree_median_levels_ood": {
+        "LightGBM": 1,
+        "TAILOR": 35
+      },
+      "n_curve_summary_values_outside_y_axis": 0,
+      "n_soft_clipped_summary_values_outside_y_axis": {
+        "Engression": 0,
+        "RERF": 0,
+        "Xtrapolation": 723
+      },
+      "n_ood_points_outside_axes": 0
+    }
+  }
+}

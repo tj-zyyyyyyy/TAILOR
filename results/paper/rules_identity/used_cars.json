@@ -1,0 +1,26 @@
+{
+  "dataset_key": "used_cars",
+  "dataset_label": "Used Car Prices",
+  "feature_rules": {
+    "milage": {
+      "lower": {
+        "confidence": 0.85,
+        "direction": 1,
+        "rationale": "As milage decreases below its lowest observed value, price rises. Lower mileage means less wear, so buyers pay a premium; however, near-zero mileage cars are already priced close to new-car levels, so further decreases yield diminishing additional price gains.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.92,
+        "direction": -1,
+        "rationale": "Higher mileage depreciates a used car's value; the price-mileage relationship is well-established and the rate of depreciation slows at very high mileage as the car approaches scrap/floor value.",
+        "regime": "decelerating"
+      }
+    }
+  },
+  "target": {
+    "lower": null,
+    "rationale": "identity-transform ablation",
+    "support": "real",
+    "upper": null
+  }
+}

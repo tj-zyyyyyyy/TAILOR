@@ -1,0 +1,68 @@
+{
+  "dataset_key": "auto_mpg",
+  "dataset_label": "Auto MPG",
+  "feature_rules": {
+    "acceleration": {
+      "lower": {
+        "confidence": 0.5,
+        "direction": 0,
+        "rationale": "As acceleration decreases below its lowest observed value, mpg has no clear direction. Very low acceleration (0-60 mph time) implies a powerful, heavy vehicle which tends toward low mpg, but the relationship is confounded by weight and displacement; the sign is not reliably fixed at this end.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.6,
+        "direction": 1,
+        "rationale": "Higher acceleration time (slower acceleration) tends to indicate less powerful, lighter, more fuel-efficient engines, so MPG generally rises. Beyond the observed maximum, the relationship likely levels off as other factors dominate.",
+        "regime": "decelerating"
+      }
+    },
+    "displacement": {
+      "lower": {
+        "confidence": 0.82,
+        "direction": 1,
+        "rationale": "As displacement decreases below its lowest observed value, mpg rises. Smaller engine displacement generally means less fuel consumption and higher mpg. The relationship flattens at very small displacements as other losses dominate, so the gain decelerates.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.85,
+        "direction": -1,
+        "rationale": "Larger displacement engines consume more fuel, reducing MPG. Beyond the observed max, further increases yield diminishing additional MPG losses as the relationship flattens near the lower bound of fuel efficiency.",
+        "regime": "decelerating"
+      }
+    },
+    "horsepower": {
+      "lower": {
+        "confidence": 0.78,
+        "direction": 1,
+        "rationale": "As horsepower decreases below its lowest observed value, mpg rises. Lower horsepower typically corresponds to smaller, more efficient engines with better fuel economy, though gains level off at very low power outputs.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.82,
+        "direction": -1,
+        "rationale": "Higher horsepower correlates strongly with lower MPG. Past the observed maximum, MPG is already low and further increases in horsepower produce smaller absolute MPG reductions as the floor is approached.",
+        "regime": "decelerating"
+      }
+    },
+    "weight": {
+      "lower": {
+        "confidence": 0.88,
+        "direction": 1,
+        "rationale": "As weight decreases below its lowest observed value, mpg rises. Lighter vehicles require less energy to move, improving fuel economy. The benefit decelerates as structural minimums are approached.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.88,
+        "direction": -1,
+        "rationale": "Heavier vehicles require more energy to move, reducing MPG. Beyond the observed maximum, MPG is already quite low and the relationship decelerates as it asymptotes toward a physical minimum.",
+        "regime": "decelerating"
+      }
+    }
+  },
+  "target": {
+    "lower": 0.0,
+    "rationale": "MPG is a physical ratio of distance to fuel volume; it cannot be negative. There is no fixed upper bound by definition \u2014 very efficient vehicles can achieve arbitrarily high MPG in principle.",
+    "support": "lower",
+    "upper": null
+  }
+}

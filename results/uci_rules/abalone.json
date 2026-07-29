@@ -1,0 +1,110 @@
+{
+  "dataset_key": "abalone",
+  "dataset_label": "Abalone",
+  "feature_rules": {
+    "Diameter": {
+      "lower": {
+        "confidence": 0.72,
+        "direction": -1,
+        "rationale": "As Diameter decreases below its lowest observed value, Rings falls. Diameter is highly correlated with size and age; very small diameter implies very young abalone with few rings, decelerating toward the minimum count.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.65,
+        "direction": 1,
+        "rationale": "Diameter is highly correlated with length and age; the relationship flattens at large sizes as shell growth asymptotes.",
+        "regime": "decelerating"
+      }
+    },
+    "Height": {
+      "lower": {
+        "confidence": 0.65,
+        "direction": -1,
+        "rationale": "As Height decreases below its lowest observed value, Rings falls. Very flat shells indicate juvenile abalone with few rings; the count approaches its minimum as height approaches zero.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.55,
+        "direction": 1,
+        "rationale": "Height increases with age but has a narrower range and more variability; beyond the observed max the positive trend likely continues but at a diminishing rate.",
+        "regime": "decelerating"
+      }
+    },
+    "Length": {
+      "lower": {
+        "confidence": 0.72,
+        "direction": -1,
+        "rationale": "As Length decreases below its lowest observed value, Rings falls. Smaller shells correspond to younger, fewer-ringed abalone. As length approaches zero the ring count must also approach its minimum, so the relationship decelerates toward the lower bound.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.65,
+        "direction": 1,
+        "rationale": "Larger shells generally indicate older abalones, but growth slows with age; beyond the observed maximum, additional length gains yield diminishing increases in ring count.",
+        "regime": "decelerating"
+      }
+    },
+    "Shell_weight": {
+      "lower": {
+        "confidence": 0.75,
+        "direction": -1,
+        "rationale": "As Shell_weight decreases below its lowest observed value, Rings falls. Shell weight is closely tied to shell size and thickness, both of which increase with age; very low shell weight implies very few rings.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.7,
+        "direction": 1,
+        "rationale": "Shell weight is one of the stronger predictors of age; shells continue to accumulate mass with rings, but the rate of increase slows as the animal ages and growth decelerates.",
+        "regime": "decelerating"
+      }
+    },
+    "Shucked_weight": {
+      "lower": {
+        "confidence": 0.65,
+        "direction": -1,
+        "rationale": "As Shucked_weight decreases below its lowest observed value, Rings falls. Very little meat implies a very young, small abalone with few rings.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.45,
+        "direction": 0,
+        "rationale": "Meat weight increases with age up to maturity but may plateau or even decline in very old individuals as the ratio of shell to meat increases; direction is uncertain beyond the observed range.",
+        "regime": "turning"
+      }
+    },
+    "Viscera_weight": {
+      "lower": {
+        "confidence": 0.65,
+        "direction": -1,
+        "rationale": "As Viscera_weight decreases below its lowest observed value, Rings falls. Very low gut weight indicates a very young, small abalone with few rings.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.5,
+        "direction": 1,
+        "rationale": "Gut weight generally scales with body size and age, but the relationship is noisy and expected to flatten at large values.",
+        "regime": "decelerating"
+      }
+    },
+    "Whole_weight": {
+      "lower": {
+        "confidence": 0.75,
+        "direction": -1,
+        "rationale": "As Whole_weight decreases below its lowest observed value, Rings falls. Very low whole weight corresponds to very small, young abalone with few rings; the count approaches its minimum as weight approaches zero.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.6,
+        "direction": 1,
+        "rationale": "Heavier abalones tend to be older, but weight gain slows as the animal matures; the relationship is expected to level off at very high weights.",
+        "regime": "decelerating"
+      }
+    }
+  },
+  "target": {
+    "lower": 1.0,
+    "rationale": "Rings is a count of growth rings (non-negative integer), with a minimum of 1 ring being physically meaningful. There is no fixed upper bound \u2014 very old abalones can have many rings.",
+    "support": "lower",
+    "upper": null
+  }
+}

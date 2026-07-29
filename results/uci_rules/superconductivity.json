@@ -1,0 +1,1104 @@
+{
+  "dataset_key": "superconductivity",
+  "dataset_label": "Superconductivity Data",
+  "feature_rules": {
+    "entropy_Density": {
+      "lower": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "As entropy_Density decreases below its lowest observed value, critical_temp has no clear direction. No clear mechanism at the low end of entropy of density.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Entropy of density: no clear monotonic Tc relationship.",
+        "regime": "steady"
+      }
+    },
+    "entropy_ElectronAffinity": {
+      "lower": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "As entropy_ElectronAffinity decreases below its lowest observed value, critical_temp has no clear direction. No clear mechanism at the low end of entropy of electron affinity.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Entropy of electron affinity: no clear monotonic Tc relationship.",
+        "regime": "steady"
+      }
+    },
+    "entropy_FusionHeat": {
+      "lower": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "As entropy_FusionHeat decreases below its lowest observed value, critical_temp has no clear direction. No clear mechanism at the low end of entropy of fusion heat.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Entropy of fusion heat: no clear monotonic Tc relationship.",
+        "regime": "steady"
+      }
+    },
+    "entropy_ThermalConductivity": {
+      "lower": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "As entropy_ThermalConductivity decreases below its lowest observed value, critical_temp has no clear direction. No clear mechanism at the low end of entropy of thermal conductivity.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Entropy of thermal conductivity: no clear monotonic Tc relationship.",
+        "regime": "steady"
+      }
+    },
+    "entropy_Valence": {
+      "lower": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "As entropy_Valence decreases below its lowest observed value, critical_temp has no clear direction. Low entropy in valence (all elements have similar valence) does not clearly predict Tc.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.3,
+        "direction": 1,
+        "rationale": "Higher valence diversity may support complex electronic structures; weak positive, saturating near max entropy.",
+        "regime": "decelerating"
+      }
+    },
+    "entropy_atomic_mass": {
+      "lower": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "As entropy_atomic_mass decreases below its lowest observed value, critical_temp has no clear direction. Low entropy means elements have similar atomic masses; this does not clearly predict Tc direction.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.35,
+        "direction": 1,
+        "rationale": "Higher compositional diversity (entropy) is weakly associated with complex structures that can support higher Tc, but effect saturates; already near max entropy.",
+        "regime": "decelerating"
+      }
+    },
+    "entropy_atomic_radius": {
+      "lower": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "As entropy_atomic_radius decreases below its lowest observed value, critical_temp has no clear direction. Low entropy in atomic radius does not clearly predict Tc.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.3,
+        "direction": 1,
+        "rationale": "Higher diversity in atomic radii may support complex structures; weak positive, saturating.",
+        "regime": "decelerating"
+      }
+    },
+    "entropy_fie": {
+      "lower": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "As entropy_fie decreases below its lowest observed value, critical_temp has no clear direction. Low entropy in ionization energy (homogeneous elements) does not clearly predict Tc.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.3,
+        "direction": 1,
+        "rationale": "Higher FIE diversity may correlate with complex electronic structures; weak positive association, saturating.",
+        "regime": "decelerating"
+      }
+    },
+    "gmean_Density": {
+      "lower": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "As gmean_Density decreases below its lowest observed value, critical_temp has no clear direction. No clear mechanism at the low end of geometric mean density.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Geometric mean density: no clear monotonic Tc relationship.",
+        "regime": "steady"
+      }
+    },
+    "gmean_ElectronAffinity": {
+      "lower": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "As gmean_ElectronAffinity decreases below its lowest observed value, critical_temp has no clear direction. No clear mechanism at the low end of geometric mean electron affinity.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.25,
+        "direction": 1,
+        "rationale": "Geometric mean electron affinity: weak positive, decelerating.",
+        "regime": "decelerating"
+      }
+    },
+    "gmean_FusionHeat": {
+      "lower": {
+        "confidence": 0.38,
+        "direction": -1,
+        "rationale": "As gmean_FusionHeat decreases below its lowest observed value, critical_temp falls. Very low geometric mean fusion heat implies weak bonding across all elements, reducing Tc.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.25,
+        "direction": 1,
+        "rationale": "Geometric mean fusion heat: weak positive, decelerating.",
+        "regime": "decelerating"
+      }
+    },
+    "gmean_ThermalConductivity": {
+      "lower": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "As gmean_ThermalConductivity decreases below its lowest observed value, critical_temp has no clear direction. No clear mechanism at the low end of geometric mean thermal conductivity.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.25,
+        "direction": -1,
+        "rationale": "Geometric mean thermal conductivity: weak negative, decelerating.",
+        "regime": "decelerating"
+      }
+    },
+    "gmean_Valence": {
+      "lower": {
+        "confidence": 0.42,
+        "direction": -1,
+        "rationale": "As gmean_Valence decreases below its lowest observed value, critical_temp falls. Very low geometric mean valence implies elements with few electrons available for conduction, reducing Tc.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.3,
+        "direction": 1,
+        "rationale": "Geometric mean valence: similar non-monotonic relationship.",
+        "regime": "turning"
+      }
+    },
+    "gmean_atomic_mass": {
+      "lower": {
+        "confidence": 0.35,
+        "direction": 0,
+        "rationale": "As gmean_atomic_mass decreases below its lowest observed value, critical_temp has no clear direction. Geometric mean of atomic mass at very low values does not have a clear directional effect on Tc.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.25,
+        "direction": 0,
+        "rationale": "Geometric mean atomic mass shows no clear monotonic trend with Tc across diverse superconductor classes.",
+        "regime": "steady"
+      }
+    },
+    "gmean_atomic_radius": {
+      "lower": {
+        "confidence": 0.35,
+        "direction": 0,
+        "rationale": "As gmean_atomic_radius decreases below its lowest observed value, critical_temp has no clear direction. No clear monotone relationship at the low end of geometric mean atomic radius.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.25,
+        "direction": 1,
+        "rationale": "Geometric mean atomic radius: weak positive association, decelerating.",
+        "regime": "decelerating"
+      }
+    },
+    "gmean_fie": {
+      "lower": {
+        "confidence": 0.4,
+        "direction": -1,
+        "rationale": "As gmean_fie decreases below its lowest observed value, critical_temp falls. Very low geometric mean ionization energy suggests elements that are too metallic/reactive, not typically high-Tc superconductors.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.3,
+        "direction": -1,
+        "rationale": "Geometric mean FIE: higher values suggest less metallic character, weakly negative association with Tc.",
+        "regime": "decelerating"
+      }
+    },
+    "mean_Density": {
+      "lower": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "As mean_Density decreases below its lowest observed value, critical_temp has no clear direction. Very low density elements (light gases/alkali metals) span a wide range of Tc; no clear monotone relationship.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Density relationship with Tc is non-monotonic across superconductor families; abstaining.",
+        "regime": "steady"
+      }
+    },
+    "mean_ElectronAffinity": {
+      "lower": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "As mean_ElectronAffinity decreases below its lowest observed value, critical_temp has no clear direction. Very low electron affinity (noble-gas-like elements) does not clearly predict Tc.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.3,
+        "direction": 1,
+        "rationale": "Higher electron affinity loosely associated with elements that participate in charge-transfer superconductivity; weak positive, decelerating.",
+        "regime": "decelerating"
+      }
+    },
+    "mean_FusionHeat": {
+      "lower": {
+        "confidence": 0.4,
+        "direction": -1,
+        "rationale": "As mean_FusionHeat decreases below its lowest observed value, critical_temp falls. Fusion heat relates to bond strength and lattice cohesion; very low fusion heat implies weak bonding, which tends to reduce phonon-mediated superconductivity.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.3,
+        "direction": 1,
+        "rationale": "Higher fusion heat loosely associated with stronger bonding and some high-Tc materials; weak positive, decelerating.",
+        "regime": "decelerating"
+      }
+    },
+    "mean_ThermalConductivity": {
+      "lower": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "As mean_ThermalConductivity decreases below its lowest observed value, critical_temp has no clear direction. Very low thermal conductivity elements (insulators/semiconductors) can be components of high-Tc cuprates; no clear monotone relationship.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.3,
+        "direction": -1,
+        "rationale": "Very high thermal conductivity elements (e.g., Cu, Ag) are often poor superconductors; weak negative association beyond observed range, decelerating.",
+        "regime": "decelerating"
+      }
+    },
+    "mean_Valence": {
+      "lower": {
+        "confidence": 0.45,
+        "direction": -1,
+        "rationale": "As mean_Valence decreases below its lowest observed value, critical_temp falls. Very low mean valence (near 0 or 1) implies few conduction electrons, reducing carrier density and electron-phonon coupling, which lowers Tc.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.35,
+        "direction": 1,
+        "rationale": "Valence has a non-monotonic relationship with Tc; intermediate valence electrons (d-band filling) favor superconductivity, so very high mean valence may decrease Tc.",
+        "regime": "turning"
+      }
+    },
+    "mean_atomic_mass": {
+      "lower": {
+        "confidence": 0.4,
+        "direction": 0,
+        "rationale": "As mean_atomic_mass decreases below its lowest observed value, critical_temp has no clear direction. Very light elements (H, Li, Be) can be high-Tc superconductors (e.g., H3S) or low-Tc; no monotone relationship at the low end.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.25,
+        "direction": 0,
+        "rationale": "Relationship between mean atomic mass and Tc is non-monotonic across superconductor families; no reliable directional prior beyond observed range.",
+        "regime": "steady"
+      }
+    },
+    "mean_atomic_radius": {
+      "lower": {
+        "confidence": 0.35,
+        "direction": 0,
+        "rationale": "As mean_atomic_radius decreases below its lowest observed value, critical_temp has no clear direction. Very small atomic radii (light elements) can be high-Tc (e.g., hydrogen-rich compounds) or low-Tc; no clear monotone relationship.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.3,
+        "direction": 1,
+        "rationale": "Larger atomic radii loosely associated with softer lattices and some high-Tc families; weak positive, decelerating.",
+        "regime": "decelerating"
+      }
+    },
+    "mean_fie": {
+      "lower": {
+        "confidence": 0.45,
+        "direction": -1,
+        "rationale": "As mean_fie decreases below its lowest observed value, critical_temp falls. First ionization energy (fie) relates to electron binding; very low fie means very loosely bound electrons, which may not favor conventional superconductivity.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.35,
+        "direction": -1,
+        "rationale": "Higher first ionization energy generally indicates less metallic, less conductive character, weakly associated with lower Tc; effect likely decelerates.",
+        "regime": "decelerating"
+      }
+    },
+    "range_Density": {
+      "lower": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "As range_Density decreases below its lowest observed value, critical_temp has no clear direction. No clear mechanism at the low end of range of density.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Range of density: no clear monotonic Tc relationship.",
+        "regime": "steady"
+      }
+    },
+    "range_ElectronAffinity": {
+      "lower": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "As range_ElectronAffinity decreases below its lowest observed value, critical_temp has no clear direction. No clear mechanism at the low end of range of electron affinity.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Range of electron affinity: no clear monotonic Tc relationship.",
+        "regime": "steady"
+      }
+    },
+    "range_FusionHeat": {
+      "lower": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "As range_FusionHeat decreases below its lowest observed value, critical_temp has no clear direction. No clear mechanism at the low end of range of fusion heat.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Range of fusion heat: no clear monotonic Tc relationship.",
+        "regime": "steady"
+      }
+    },
+    "range_ThermalConductivity": {
+      "lower": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "As range_ThermalConductivity decreases below its lowest observed value, critical_temp has no clear direction. No clear mechanism at the low end of range of thermal conductivity.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Range of thermal conductivity: no clear monotonic Tc relationship.",
+        "regime": "steady"
+      }
+    },
+    "range_atomic_mass": {
+      "lower": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "As range_atomic_mass decreases below its lowest observed value, critical_temp has no clear direction. Small range means elements have similar masses; this is not a clear predictor of Tc.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Range of atomic mass reflects compositional spread; no clear monotonic Tc relationship.",
+        "regime": "steady"
+      }
+    },
+    "range_fie": {
+      "lower": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "As range_fie decreases below its lowest observed value, critical_temp has no clear direction. Small range in ionization energy does not clearly predict Tc.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Range of FIE: no clear monotonic Tc relationship.",
+        "regime": "steady"
+      }
+    },
+    "std_Density": {
+      "lower": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "As std_Density decreases below its lowest observed value, critical_temp has no clear direction. No clear mechanism at the low end of std of density.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Std of density: no clear monotonic Tc relationship.",
+        "regime": "steady"
+      }
+    },
+    "std_ElectronAffinity": {
+      "lower": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "As std_ElectronAffinity decreases below its lowest observed value, critical_temp has no clear direction. No clear mechanism at the low end of std of electron affinity.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Std of electron affinity: no clear monotonic Tc relationship.",
+        "regime": "steady"
+      }
+    },
+    "std_FusionHeat": {
+      "lower": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "As std_FusionHeat decreases below its lowest observed value, critical_temp has no clear direction. No clear mechanism at the low end of std of fusion heat.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Std of fusion heat: no clear monotonic Tc relationship.",
+        "regime": "steady"
+      }
+    },
+    "std_ThermalConductivity": {
+      "lower": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "As std_ThermalConductivity decreases below its lowest observed value, critical_temp has no clear direction. No clear mechanism at the low end of std of thermal conductivity.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Std of thermal conductivity: no clear monotonic Tc relationship.",
+        "regime": "steady"
+      }
+    },
+    "std_Valence": {
+      "lower": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "As std_Valence decreases below its lowest observed value, critical_temp has no clear direction. Low std in valence does not clearly predict Tc.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Std of valence: no clear monotonic Tc relationship.",
+        "regime": "steady"
+      }
+    },
+    "std_atomic_mass": {
+      "lower": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "As std_atomic_mass decreases below its lowest observed value, critical_temp has no clear direction. Low standard deviation in atomic mass (homogeneous composition) does not clearly predict Tc.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Standard deviation of atomic mass: no clear monotonic Tc relationship.",
+        "regime": "steady"
+      }
+    },
+    "std_atomic_radius": {
+      "lower": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "As std_atomic_radius decreases below its lowest observed value, critical_temp has no clear direction. Low std in atomic radius does not clearly predict Tc.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Std of atomic radius: no reliable directional prior.",
+        "regime": "steady"
+      }
+    },
+    "std_fie": {
+      "lower": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "As std_fie decreases below its lowest observed value, critical_temp has no clear direction. Low std in ionization energy does not clearly predict Tc.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Std of FIE: no clear monotonic Tc relationship.",
+        "regime": "steady"
+      }
+    },
+    "wtd_entropy_Density": {
+      "lower": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "As wtd_entropy_Density decreases below its lowest observed value, critical_temp has no clear direction. No clear mechanism at the low end of weighted entropy of density.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Weighted entropy of density: no reliable directional prior.",
+        "regime": "steady"
+      }
+    },
+    "wtd_entropy_ElectronAffinity": {
+      "lower": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "As wtd_entropy_ElectronAffinity decreases below its lowest observed value, critical_temp has no clear direction. No clear mechanism at the low end of weighted entropy of electron affinity.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Weighted entropy of electron affinity: no reliable directional prior.",
+        "regime": "steady"
+      }
+    },
+    "wtd_entropy_FusionHeat": {
+      "lower": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "As wtd_entropy_FusionHeat decreases below its lowest observed value, critical_temp has no clear direction. No clear mechanism at the low end of weighted entropy of fusion heat.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Weighted entropy of fusion heat: no reliable directional prior.",
+        "regime": "steady"
+      }
+    },
+    "wtd_entropy_ThermalConductivity": {
+      "lower": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "As wtd_entropy_ThermalConductivity decreases below its lowest observed value, critical_temp has no clear direction. No clear mechanism at the low end of weighted entropy of thermal conductivity.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Weighted entropy of thermal conductivity: no reliable directional prior.",
+        "regime": "steady"
+      }
+    },
+    "wtd_entropy_Valence": {
+      "lower": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "As wtd_entropy_Valence decreases below its lowest observed value, critical_temp has no clear direction. No clear mechanism at the low end of weighted entropy of valence.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.25,
+        "direction": 1,
+        "rationale": "Weighted entropy of valence: similar weak positive association.",
+        "regime": "decelerating"
+      }
+    },
+    "wtd_entropy_atomic_mass": {
+      "lower": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "As wtd_entropy_atomic_mass decreases below its lowest observed value, critical_temp has no clear direction. Weighted entropy of atomic mass at low values does not clearly predict Tc.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.3,
+        "direction": 1,
+        "rationale": "Similar reasoning to entropy_atomic_mass; effect likely saturates near maximum entropy.",
+        "regime": "decelerating"
+      }
+    },
+    "wtd_entropy_atomic_radius": {
+      "lower": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "As wtd_entropy_atomic_radius decreases below its lowest observed value, critical_temp has no clear direction. No clear mechanism at the low end of weighted entropy of atomic radius.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.25,
+        "direction": 1,
+        "rationale": "Weighted entropy of atomic radius: similar reasoning.",
+        "regime": "decelerating"
+      }
+    },
+    "wtd_entropy_fie": {
+      "lower": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "As wtd_entropy_fie decreases below its lowest observed value, critical_temp has no clear direction. No clear mechanism at the low end of weighted entropy of ionization energy.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.25,
+        "direction": 1,
+        "rationale": "Weighted FIE entropy: similar weak positive association.",
+        "regime": "decelerating"
+      }
+    },
+    "wtd_gmean_Density": {
+      "lower": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "As wtd_gmean_Density decreases below its lowest observed value, critical_temp has no clear direction. No clear mechanism at the low end of weighted geometric mean density.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Weighted geometric mean density: no reliable directional prior.",
+        "regime": "steady"
+      }
+    },
+    "wtd_gmean_ElectronAffinity": {
+      "lower": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "As wtd_gmean_ElectronAffinity decreases below its lowest observed value, critical_temp has no clear direction. No clear mechanism at the low end of weighted geometric mean electron affinity.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.25,
+        "direction": 1,
+        "rationale": "Weighted geometric mean electron affinity: similar reasoning.",
+        "regime": "decelerating"
+      }
+    },
+    "wtd_gmean_FusionHeat": {
+      "lower": {
+        "confidence": 0.38,
+        "direction": -1,
+        "rationale": "As wtd_gmean_FusionHeat decreases below its lowest observed value, critical_temp falls. Same reasoning as gmean_FusionHeat.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.25,
+        "direction": 1,
+        "rationale": "Weighted geometric mean fusion heat: similar reasoning.",
+        "regime": "decelerating"
+      }
+    },
+    "wtd_gmean_ThermalConductivity": {
+      "lower": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "As wtd_gmean_ThermalConductivity decreases below its lowest observed value, critical_temp has no clear direction. No clear mechanism at the low end of weighted geometric mean thermal conductivity.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.25,
+        "direction": -1,
+        "rationale": "Weighted geometric mean thermal conductivity: similar reasoning.",
+        "regime": "decelerating"
+      }
+    },
+    "wtd_gmean_Valence": {
+      "lower": {
+        "confidence": 0.42,
+        "direction": -1,
+        "rationale": "As wtd_gmean_Valence decreases below its lowest observed value, critical_temp falls. Same reasoning as gmean_Valence.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.3,
+        "direction": 1,
+        "rationale": "Weighted geometric mean valence: similar reasoning.",
+        "regime": "turning"
+      }
+    },
+    "wtd_gmean_atomic_mass": {
+      "lower": {
+        "confidence": 0.35,
+        "direction": 0,
+        "rationale": "As wtd_gmean_atomic_mass decreases below its lowest observed value, critical_temp has no clear direction. No clear monotone relationship at the low end of weighted geometric mean atomic mass.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.25,
+        "direction": 0,
+        "rationale": "Weighted geometric mean atomic mass: no reliable directional prior.",
+        "regime": "steady"
+      }
+    },
+    "wtd_gmean_atomic_radius": {
+      "lower": {
+        "confidence": 0.35,
+        "direction": 0,
+        "rationale": "As wtd_gmean_atomic_radius decreases below its lowest observed value, critical_temp has no clear direction. No clear mechanism at the low end of weighted geometric mean atomic radius.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.25,
+        "direction": 1,
+        "rationale": "Weighted geometric mean atomic radius: similar reasoning.",
+        "regime": "decelerating"
+      }
+    },
+    "wtd_gmean_fie": {
+      "lower": {
+        "confidence": 0.4,
+        "direction": -1,
+        "rationale": "As wtd_gmean_fie decreases below its lowest observed value, critical_temp falls. Same reasoning as gmean_fie.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.3,
+        "direction": -1,
+        "rationale": "Weighted geometric mean FIE: similar reasoning.",
+        "regime": "decelerating"
+      }
+    },
+    "wtd_mean_Density": {
+      "lower": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "As wtd_mean_Density decreases below its lowest observed value, critical_temp has no clear direction. No clear mechanism at the low end of weighted mean density.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Weighted mean density: no reliable directional prior.",
+        "regime": "steady"
+      }
+    },
+    "wtd_mean_ElectronAffinity": {
+      "lower": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "As wtd_mean_ElectronAffinity decreases below its lowest observed value, critical_temp has no clear direction. No clear mechanism at the low end of weighted mean electron affinity.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.3,
+        "direction": 1,
+        "rationale": "Weighted mean electron affinity: similar weak positive association.",
+        "regime": "decelerating"
+      }
+    },
+    "wtd_mean_FusionHeat": {
+      "lower": {
+        "confidence": 0.4,
+        "direction": -1,
+        "rationale": "As wtd_mean_FusionHeat decreases below its lowest observed value, critical_temp falls. Same reasoning as mean_FusionHeat.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.3,
+        "direction": 1,
+        "rationale": "Weighted mean fusion heat: similar weak positive association.",
+        "regime": "decelerating"
+      }
+    },
+    "wtd_mean_ThermalConductivity": {
+      "lower": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "As wtd_mean_ThermalConductivity decreases below its lowest observed value, critical_temp has no clear direction. No clear mechanism at the low end of weighted mean thermal conductivity.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.3,
+        "direction": -1,
+        "rationale": "Weighted mean thermal conductivity: similar weak negative association.",
+        "regime": "decelerating"
+      }
+    },
+    "wtd_mean_Valence": {
+      "lower": {
+        "confidence": 0.45,
+        "direction": -1,
+        "rationale": "As wtd_mean_Valence decreases below its lowest observed value, critical_temp falls. Same reasoning as mean_Valence; very low weighted mean valence implies few conduction electrons.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.35,
+        "direction": 1,
+        "rationale": "Weighted mean valence: similar non-monotonic relationship expected.",
+        "regime": "turning"
+      }
+    },
+    "wtd_mean_atomic_mass": {
+      "lower": {
+        "confidence": 0.35,
+        "direction": 0,
+        "rationale": "As wtd_mean_atomic_mass decreases below its lowest observed value, critical_temp has no clear direction. Stoichiometry-weighted mean atomic mass at very low values (light-element-dominated compounds) does not have a clear monotone relationship with Tc.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.25,
+        "direction": 0,
+        "rationale": "Weighted mean atomic mass has complex, family-dependent relationship with Tc; abstaining.",
+        "regime": "steady"
+      }
+    },
+    "wtd_mean_atomic_radius": {
+      "lower": {
+        "confidence": 0.35,
+        "direction": 0,
+        "rationale": "As wtd_mean_atomic_radius decreases below its lowest observed value, critical_temp has no clear direction. Very small weighted mean atomic radius does not clearly predict Tc direction.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.3,
+        "direction": 1,
+        "rationale": "Weighted mean atomic radius: similar weak positive association.",
+        "regime": "decelerating"
+      }
+    },
+    "wtd_mean_fie": {
+      "lower": {
+        "confidence": 0.4,
+        "direction": -1,
+        "rationale": "As wtd_mean_fie decreases below its lowest observed value, critical_temp falls. Same reasoning as mean_fie; very low weighted mean ionization energy is not favorable for superconductivity.",
+        "regime": "decelerating"
+      },
+      "upper": {
+        "confidence": 0.3,
+        "direction": -1,
+        "rationale": "Weighted mean FIE: similar reasoning to mean_fie.",
+        "regime": "decelerating"
+      }
+    },
+    "wtd_range_Density": {
+      "lower": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "As wtd_range_Density decreases below its lowest observed value, critical_temp has no clear direction. No clear mechanism at the low end of weighted range of density.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Weighted range of density: no reliable directional prior.",
+        "regime": "steady"
+      }
+    },
+    "wtd_range_ElectronAffinity": {
+      "lower": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "As wtd_range_ElectronAffinity decreases below its lowest observed value, critical_temp has no clear direction. No clear mechanism at the low end of weighted range of electron affinity.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Weighted range of electron affinity: no reliable directional prior.",
+        "regime": "steady"
+      }
+    },
+    "wtd_range_FusionHeat": {
+      "lower": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "As wtd_range_FusionHeat decreases below its lowest observed value, critical_temp has no clear direction. No clear mechanism at the low end of weighted range of fusion heat.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Weighted range of fusion heat: no reliable directional prior.",
+        "regime": "steady"
+      }
+    },
+    "wtd_range_ThermalConductivity": {
+      "lower": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "As wtd_range_ThermalConductivity decreases below its lowest observed value, critical_temp has no clear direction. No clear mechanism at the low end of weighted range of thermal conductivity.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Weighted range of thermal conductivity: no reliable directional prior.",
+        "regime": "steady"
+      }
+    },
+    "wtd_range_Valence": {
+      "lower": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "As wtd_range_Valence decreases below its lowest observed value, critical_temp has no clear direction. No clear mechanism at the low end of weighted range of valence.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Weighted range of valence: no clear monotonic Tc relationship.",
+        "regime": "steady"
+      }
+    },
+    "wtd_range_atomic_mass": {
+      "lower": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "As wtd_range_atomic_mass decreases below its lowest observed value, critical_temp has no clear direction. No clear mechanism at the low end of weighted range of atomic mass.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Weighted range of atomic mass: no reliable directional prior.",
+        "regime": "steady"
+      }
+    },
+    "wtd_range_atomic_radius": {
+      "lower": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "As wtd_range_atomic_radius decreases below its lowest observed value, critical_temp has no clear direction. No clear mechanism at the low end of weighted range of atomic radius.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Weighted range of atomic radius: no clear monotonic Tc relationship.",
+        "regime": "steady"
+      }
+    },
+    "wtd_range_fie": {
+      "lower": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "As wtd_range_fie decreases below its lowest observed value, critical_temp has no clear direction. No clear mechanism at the low end of weighted range of ionization energy.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Weighted range of FIE: no reliable directional prior.",
+        "regime": "steady"
+      }
+    },
+    "wtd_std_Density": {
+      "lower": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "As wtd_std_Density decreases below its lowest observed value, critical_temp has no clear direction. No clear mechanism at the low end of weighted std of density.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Weighted std of density: no reliable directional prior.",
+        "regime": "steady"
+      }
+    },
+    "wtd_std_ElectronAffinity": {
+      "lower": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "As wtd_std_ElectronAffinity decreases below its lowest observed value, critical_temp has no clear direction. No clear mechanism at the low end of weighted std of electron affinity.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Weighted std of electron affinity: no reliable directional prior.",
+        "regime": "steady"
+      }
+    },
+    "wtd_std_FusionHeat": {
+      "lower": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "As wtd_std_FusionHeat decreases below its lowest observed value, critical_temp has no clear direction. No clear mechanism at the low end of weighted std of fusion heat.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Weighted std of fusion heat: no reliable directional prior.",
+        "regime": "steady"
+      }
+    },
+    "wtd_std_ThermalConductivity": {
+      "lower": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "As wtd_std_ThermalConductivity decreases below its lowest observed value, critical_temp has no clear direction. No clear mechanism at the low end of weighted std of thermal conductivity.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Weighted std of thermal conductivity: no reliable directional prior.",
+        "regime": "steady"
+      }
+    },
+    "wtd_std_Valence": {
+      "lower": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "As wtd_std_Valence decreases below its lowest observed value, critical_temp has no clear direction. No clear mechanism at the low end of weighted std of valence.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Weighted std of valence: no reliable directional prior.",
+        "regime": "steady"
+      }
+    },
+    "wtd_std_atomic_mass": {
+      "lower": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "As wtd_std_atomic_mass decreases below its lowest observed value, critical_temp has no clear direction. No clear mechanism at the low end of weighted std of atomic mass.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Weighted std of atomic mass: no reliable directional prior.",
+        "regime": "steady"
+      }
+    },
+    "wtd_std_atomic_radius": {
+      "lower": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "As wtd_std_atomic_radius decreases below its lowest observed value, critical_temp has no clear direction. No clear mechanism at the low end of weighted std of atomic radius.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Weighted std of atomic radius: no reliable directional prior.",
+        "regime": "steady"
+      }
+    },
+    "wtd_std_fie": {
+      "lower": {
+        "confidence": 0.3,
+        "direction": 0,
+        "rationale": "As wtd_std_fie decreases below its lowest observed value, critical_temp has no clear direction. No clear mechanism at the low end of weighted std of ionization energy.",
+        "regime": "steady"
+      },
+      "upper": {
+        "confidence": 0.2,
+        "direction": 0,
+        "rationale": "Weighted std of FIE: no reliable directional prior.",
+        "regime": "steady"
+      }
+    }
+  },
+  "target": {
+    "lower": 0.0,
+    "rationale": "Critical temperature is a physical temperature measured in Kelvin; it cannot be negative (absolute zero is the hard lower bound). There is no fixed upper bound from definition \u2014 record Tc values keep being discovered.",
+    "support": "lower",
+    "upper": null
+  }
+}
