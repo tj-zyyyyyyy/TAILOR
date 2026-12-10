@@ -1,6 +1,7 @@
 # TAILOR: Tailoring Tree Ensembles with LLM-Elicited Tail Priors
 
-Code, datasets, and the frozen LLM-elicited priors for the anonymous AAAI submission.
+Official code, datasets, and frozen LLM-elicited priors for our AAAI 2027 paper: *"TAILOR: Tailoring Tree Ensembles with LLM-Elicited Tail Priors"*, Yi Zhou, Xuan Yao, Shuping Li, Basil Kuok Zi Xi, Kelvin J.L. Koa, Ke-Wei Huang.  
+*Asian Institute of Digital Finance, National University of Singapore*
 
 TAILOR improves LightGBM's beyond-range (feature-range OOD) predictions: an LLM supplies a
 qualitative tail prior per dataset, the prior is compiled into a support-preserving smooth
